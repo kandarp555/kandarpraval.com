@@ -1,0 +1,40 @@
+---
+import { NAV, SITE } from '@/site.config';
+const path = Astro.url.pathname;
+const isActive = (href: string) => path.startsWith(href.split('#')[0]) && href !== '/';
+---
+<header class="site-header">
+  <div class="container bar">
+    <a href="/" class="logo" aria-label={`${SITE.name} — home`}>{SITE.name}<i aria-hidden="true"></i></a>
+
+    <nav class="desktop" aria-label="Main">
+      {NAV.map((item) => <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>)}
+      <a href="/contact" class="ct ul">Contact ↗</a>
+    </nav>
+
+    <!-- Mobile: bina JavaScript ka menu -->
+    <details class="mobile">
+      <summary aria-label="Menu">Menu</summary>
+      <nav aria-label="Mobile">
+        {NAV.map((item) => <a href={item.href}>{item.label}</a>)}
+        <a href="/contact">Contact ↗</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 1rem; }
+  .logo { font-weight: 600; letter-spacing: -.01em; }
+  .logo i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-left: 3px; vertical-align: 2px; }
+  .desktop { display: none; gap: 2rem; font-size: .94rem; color: var(--ink-2); }
+  .desktop a:hover, .desktop a[aria-current='page'] { color: var(--ink); }
+  .desktop .ct { color: var(--ink); font-weight: 500; }
+  .mobile summary { list-style: none; cursor: pointer; font-size: .94rem; font-weight: 500; padding: .6rem 0 .6rem 1rem; }
+  .mobile summary::-webkit-details-marker { display: none; }
+  .mobile[open] summary { color: var(--accent); }
+  .mobile nav { position: absolute; left: 0; right: 0; top: 68px; background: var(--bg); border-bottom: 1px solid var(--line); padding: .5rem 1.25rem 1.5rem; display: grid; }
+  .mobile nav a { padding: .9rem 0; border-top: 1px solid var(--line); font-size: 1.1rem; font-weight: 500; }
+  @media (min-width: 860px) { .desktop { display: flex; } .mobile { display: none; } }
+</style>

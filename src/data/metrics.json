@@ -1,0 +1,20 @@
+{
+  "_note": "Ye file `npm run metrics` se update hoti hai (PageSpeed). Search Console numbers KD haath se ya baad mein API se daalega. null = abhi data nahi, site 'pending' dikhayegi. Kabhi fake number mat daalna.",
+  "pagespeed": {
+    "checkedAt": null,
+    "mobile": { "performance": null, "accessibility": null, "bestPractices": null, "seo": null, "lcpMs": null, "cls": null, "inpMs": null },
+    "desktop": { "performance": null, "accessibility": null, "bestPractices": null, "seo": null }
+  },
+  "searchConsole": {
+    "updatedAt": null,
+    "periodDays": 28,
+    "clicks": null,
+    "impressions": null,
+    "avgPosition": null,
+    "indexedPages": null,
+    "brandQueryPosition": null
+  },
+  "milestones": [
+    { "date": "2026-12-15", "event": "Planning and build started" }
+  ]
+}

@@ -1,0 +1,31 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import { breadcrumbSchema } from '@/lib/schema';
+import { getLab } from '@/lib/content';
+
+const crumbs = [{ name: 'Lab', path: '/lab' }];
+const projects = await getLab();
+---
+<Base title="Lab — experiments & products" description="The Lab of Kandarp Raval: small products and experiments built in public, including Kalol King and Buy a Moment. What worked, what didn't and why." schema={[breadcrumbSchema(crumbs)]}>
+  <PageHeader tone="lab" eyebrow="Lab" title="Things I'm building" lead="Small bets, built fast, tested on real people. I share what worked and what didn't." crumbs={crumbs} />
+  <section class="section">
+    <div class="container grid grid-2">
+      {projects.map((p) => (
+        <a href={`/lab/${p.id}`} class="card proj">
+          <div class="row"><span class="tag lab">{p.data.status}</span>{p.data.stack.length > 0 && <span class="muted small">{p.data.stack.join(' · ')}</span>}</div>
+          <h2>{p.data.title}</h2>
+          <p class="muted">{p.data.description}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .proj { border-top: 1px solid var(--ink); }
+  .row { display: flex; justify-content: space-between; gap: var(--space-3); align-items: center; }
+  .small { font-size: var(--step--1); }
+  .proj h2 { font-size: var(--step-2); margin-top: var(--space-3); }
+  .proj p { margin-top: var(--space-2); }
+</style>

@@ -1,0 +1,86 @@
+---
+/**
+ * BASE LAYOUT — har page isi ke andar banta hai.
+ * Saara SEO (title, description, canonical, Open Graph, schema) yahin handle hota hai.
+ * Page sirf title + description deta hai, baaki sab automatic.
+ */
+import '@/styles/global.css';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { SITE } from '@/site.config';
+import { graph, personSchema, websiteSchema } from '@/lib/schema';
+
+interface Props {
+  title: string;              // page title (brand automatic jud jayega)
+  description: string;
+  image?: string;             // OG image path
+  type?: 'website' | 'article' | 'profile';
+  schema?: object[];          // extra JSON-LD nodes
+  noindex?: boolean;
+  publishedTime?: Date;
+  modifiedTime?: Date;
+  rawTitle?: boolean;         // true = title as-is (homepage)
+}
+
+const {
+  title,
+  description,
+  image = SITE.defaultOgImage,
+  type = 'website',
+  schema = [],
+  noindex = false,
+  publishedTime,
+  modifiedTime,
+  rawTitle = false,
+} = Astro.props;
+
+const fullTitle = rawTitle ? title : `${title} — ${SITE.name}`;
+const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', SITE.url).toString();
+const ogImage = new URL(image, SITE.url).toString();
+const jsonLd = graph(personSchema(), websiteSchema(), ...schema);
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />}
+    <meta name="author" content={SITE.name} />
+    <meta name="theme-color" content={SITE.themeColor} />
+
+    <!-- Open Graph (WhatsApp, LinkedIn, Facebook preview) -->
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={fullTitle} />
+    {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+    {modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}
+
+    <!-- X / Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    {SITE.twitterHandle && <meta name="twitter:creator" content={SITE.twitterHandle} />}
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} — Writing`} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

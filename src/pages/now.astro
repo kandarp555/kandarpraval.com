@@ -1,0 +1,19 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import { breadcrumbSchema } from '@/lib/schema';
+
+// KD: har 2-4 hafte mein update karo. Date bhi badlo — Google fresh page pasand karta hai.
+const updated = '15 December 2026';
+const now = [
+  'Building kandarpraval.com in the open, as a live SEO case study.',
+  'Looking for a remote SEO / growth role with a small, serious team.',
+  'Preparing Buy a Moment for its first real test.',
+  '[KD: kya padh rahe ho / seekh rahe ho]',
+];
+---
+<Base title="Now — what I'm focused on" description="What Kandarp Raval is working on right now: current projects, learning and focus. Updated regularly." schema={[breadcrumbSchema([{ name: 'Now', path: '/now' }])]}>
+  <PageHeader eyebrow={`Updated ${updated}`} title="What I'm doing now" lead="A snapshot of where my time and attention go at the moment." crumbs={[{ name: 'Now', path: '/now' }]} />
+  <section class="section"><div class="narrow prose"><ul>{now.map((n) => <li>{n}</li>)}</ul>
+    <p class="muted">Inspired by the <a href="https://nownownow.com/about" rel="noopener">/now page movement</a>.</p></div></section>
+</Base>

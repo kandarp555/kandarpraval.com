@@ -1,0 +1,38 @@
+---
+/**
+ * PORTRAIT — src/assets/portrait.jpg (ya .png/.webp) daalte hi asli photo dikhegi,
+ * Astro use AVIF/WebP mein optimise karega. Tab tak ek saaf monogram dikhta hai.
+ */
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props { size?: number; eager?: boolean; }
+const { size = 360, eager = false } = Astro.props;
+
+const found = import.meta.glob<{ default: ImageMetadata }>('/src/assets/portrait.{jpg,jpeg,png,webp}', { eager: true });
+const img = Object.values(found)[0]?.default;
+---
+{img ? (
+  <Picture
+    src={img}
+    alt="Kandarp Raval"
+    formats={['avif', 'webp']}
+    width={size}
+    height={Math.round(size * 1.2)}
+    widths={[size, size * 2]}
+    sizes={`(max-width: 640px) 70vw, ${size}px`}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'auto'}
+    class="portrait"
+  />
+) : (
+  <div class="portrait placeholder" style={`width:min(100%, ${size}px)`} role="img" aria-label="Kandarp Raval">
+    <span>KD</span>
+  </div>
+)}
+
+<style>
+  .portrait { border-radius: 14px; object-fit: cover; object-position: 50% 75%; aspect-ratio: 4 / 5; width: 100%; background: var(--surface-2); }
+  .placeholder { display: grid; place-items: center; border: 1px solid var(--line); background: linear-gradient(160deg, var(--surface-2), var(--accent-soft)); }
+  .placeholder span { font-family: var(--font-serif); font-size: 4rem; color: var(--accent); opacity: .7; }
+</style>

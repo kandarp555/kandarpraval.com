@@ -1,0 +1,39 @@
+---
+import { render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import { articleSchema, breadcrumbSchema } from '@/lib/schema';
+import { getWritings, fmtDate, readingTime } from '@/lib/content';
+
+export async function getStaticPaths() {
+  const posts = await getWritings();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const path = `/life/thoughts/${post.id}`;
+const crumbs = [{ name: 'Life', path: '/life' }, { name: 'Thoughts', path: '/life#thoughts' }, { name: post.data.title, path }];
+const mins = readingTime(post.body);
+---
+<Base
+  title={post.data.title}
+  description={post.data.description}
+  type="article"
+  publishedTime={post.data.pubDate}
+  modifiedTime={post.data.updatedDate}
+  noindex={post.data.draft}
+  schema={[
+    articleSchema({ path, title: post.data.title, description: post.data.description, pubDate: post.data.pubDate, updatedDate: post.data.updatedDate }),
+    breadcrumbSchema(crumbs),
+  ]}
+>
+  <PageHeader tone="life" eyebrow={`${post.data.category} · ${fmtDate(post.data.pubDate)} · ${mins} min read`} title={post.data.title} lead={post.data.description} crumbs={crumbs} />
+  <section class="section">
+    <article class="narrow prose">
+      <Content />
+      <hr />
+      <p class="muted">Written by <a href="/about">Kandarp Raval</a>{post.data.updatedDate && ` · updated ${fmtDate(post.data.updatedDate)}`}.</p>
+    </article>
+  </section>
+</Base>

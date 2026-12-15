@@ -1,0 +1,63 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import { breadcrumbSchema } from '@/lib/schema';
+import { getWritings, fmtDate } from '@/lib/content';
+
+const crumbs = [{ name: 'Life', path: '/life' }];
+const writings = await getWritings();
+
+const doors = [
+  { href: '/life/philosophy', title: 'Philosophy', text: 'The few principles I actually live and work by.' },
+  { href: '/life/trading-journey', title: 'Trading journey', text: 'What markets taught me about discipline, risk and myself. Journey only, no tips.' },
+  { href: '#thoughts', title: 'Thoughts', text: 'Essays and notes on work, creativity, Gujarat, travel and building things.' },
+];
+---
+<Base title="Life — thoughts, philosophy & journey" description="The Life side of Kandarp Raval: philosophy, personal essays, creative work and an honest trading journey. How KD thinks, decides and builds." schema={[breadcrumbSchema(crumbs)]}>
+  <PageHeader tone="life" eyebrow="Life" title="How I think" lead="Work shows what I can do. This side shows why, and how my mind works when nobody is grading it." crumbs={crumbs} />
+
+  <section class="section">
+    <div class="container grid grid-3">
+      {doors.map((d) => (
+        <a href={d.href} class="card door">
+          <h2>{d.title}</h2>
+          <p class="muted">{d.text}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" id="thoughts">
+    <div class="narrow">
+      <h2>Thoughts</h2>
+      {writings.length === 0 ? (
+        <p class="muted" style="margin-top:1rem">First essays are on the way.</p>
+      ) : (
+        <ul class="list">
+          {writings.map((w) => (
+            <li>
+              <a href={`/life/thoughts/${w.id}`}>
+                <span class="t">{w.data.title}{w.data.draft && ' (draft)'}</span>
+                <span class="d">{fmtDate(w.data.pubDate)}</span>
+              </a>
+              <p class="muted">{w.data.description}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .door { border-top: 1px solid var(--ink); }
+  .door h2 { font-size: var(--step-2); }
+  .door p { margin-top: var(--space-2); }
+  .list { list-style: none; padding: 0; margin-top: var(--space-5); }
+  .list li { padding-block: var(--space-4); border-bottom: 1px solid var(--line); }
+  .list a { display: flex; justify-content: space-between; gap: var(--space-4); text-decoration: none; color: var(--ink); }
+  .list a:hover .t { color: var(--accent); }
+  .t { font-family: var(--font-serif); font-size: var(--step-1); font-weight: 600; }
+  .d { color: var(--ink-3); font-size: var(--step--1); white-space: nowrap; }
+  .list p { margin-top: .25rem; font-size: .95rem; }
+</style>

@@ -1,0 +1,78 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import { breadcrumbSchema } from '@/lib/schema';
+import { getWork } from '@/lib/content';
+
+const crumbs = [{ name: 'Work', path: '/work' }];
+const cases = await getWork();
+
+const skills = [
+  { group: 'SEO', items: ['Technical SEO audits', 'Local SEO & Google Business Profile', 'On-page & content structure', 'Schema / structured data', 'AEO / GEO (AI search visibility)', 'Search Console & indexing'] },
+  { group: 'Web', items: ['HTML, CSS, JavaScript', 'Fast static sites (Astro)', 'Core Web Vitals', 'Multi-site networks'] },
+  { group: 'Growth', items: ['Organic lead generation', 'Landing pages', 'Small-budget Meta ad creative tests', 'Tracking calls & leads'] },
+];
+
+const industries = ['Car rentals', 'Real estate', 'Hospitals & clinics', 'Dentists', 'Lawyers', 'Plumbing', 'Rehab', 'Astrology'];
+---
+<Base title="Work — SEO & web skills" description="Kandarp Raval's work: technical and local SEO across 100+ websites, organic lead generation, fast web builds and a live SEO case study." schema={[breadcrumbSchema(crumbs)]}>
+  <PageHeader tone="work" eyebrow="Work" title="What I do" lead="2.5+ years of hands-on SEO across 100+ websites. Here's what I can do, and the proof I'm allowed to show." crumbs={crumbs} />
+
+  <section class="section">
+    <div class="container grid grid-3">
+      {skills.map((s) => (
+        <div class="card skill">
+          <h2>{s.group}</h2>
+          <ul>{s.items.map((i) => <li>{i}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Industries I've worked in</h2>
+      <p class="tags">{industries.map((i) => <span class="tag work">{i}</span>)}</p>
+      <p class="note" style="margin-top:1.5rem">
+        Most of my client work was done as an employee, so I don't link to those sites or share their private data.
+        Instead, <a href="/work/this-site">this website is my open case study</a>: every SEO decision and every result is visible.
+      </p>
+    </div>
+  </section>
+
+  {cases.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <h2>Case studies</h2>
+        <div class="grid grid-2" style="margin-top:1.5rem">
+          {cases.map((c) => (
+            <a href={`/work/${c.id}`} class="card">
+              <p class="eyebrow">{c.data.period} · {c.data.role}</p>
+              <h3>{c.data.title}</h3>
+              <p class="muted">{c.data.description}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="container cta card">
+      <div><h2>Need search to work for your business?</h2><p class="muted">Open to remote roles and focused SEO projects.</p></div>
+      <a href="/contact" class="btn">Get in touch</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .skill { border-top: 1px solid var(--ink); }
+  .skill h2 { font-size: var(--step-2); }
+  .skill ul { margin-top: var(--space-3); padding-left: 1.1em; color: var(--ink-2); }
+  .skill li + li { margin-top: .3rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: var(--space-4); }
+  .card h3 { font-size: var(--step-1); margin-top: var(--space-2); }
+  .card .muted { margin-top: var(--space-2); }
+  .cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); background: var(--indigo-soft); border-color: transparent; }
+  .cta h2 { font-size: var(--step-2); }
+</style>

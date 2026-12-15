@@ -1,0 +1,139 @@
+---
+import Base from '@/layouts/Base.astro';
+import Portrait from '@/components/Portrait.astro';
+import { SITE } from '@/site.config';
+import { getWritings, getLab, getWork, fmtDate } from '@/lib/content';
+
+const writings = (await getWritings()).slice(0, 4);
+const lab = (await getLab()).slice(0, 2);
+const cases = (await getWork()).slice(0, 3);
+
+// Key numbers — sirf verified facts. Badalna ho to yahin.
+const numbers = [
+  ['2.5+', 'years of hands-on SEO'],
+  ['100+', 'websites managed'],
+  ['8', 'industries, from rentals to healthcare'],
+  ['1', 'site built and measured in public'],
+];
+
+// Selected work — case study files aate hi wo yahan dikhenge, tab tak ye summary
+const fallbackWork = [
+  { t: 'SEO for a lead-gen network', d: 'Car rentals and real estate, 60+ sites', y: 'In-house', href: '/work' },
+  { t: 'Local SEO for healthcare', d: 'Hospitals, dentists, eye care', y: 'In-house', href: '/work' },
+  { t: 'Service business growth', d: 'Lawyers, plumbing, rehab', y: 'In-house', href: '/work' },
+];
+const workRows = [
+  ...(cases.length ? cases.map((c) => ({ t: c.data.title, d: c.data.role, y: c.data.period, href: `/work/${c.id}` })) : fallbackWork),
+  { t: 'kandarpraval.com', d: 'This site: speed, schema, rankings, live', y: '2026', href: '/work/this-site' },
+];
+---
+<Base title={`${SITE.name} — ${SITE.tagline}`} rawTitle description={SITE.description}>
+  <section class="hero">
+    <div class="container hg">
+      <div>
+        <p class="eyebrow">SEO and organic growth · Kalol, Gujarat</p>
+        <h1>Kandarp Raval.<br /><em>I help good work get found.</em></h1>
+        <p class="lead">For 2.5+ years I've done hands-on SEO across more than 100 websites, from car rental networks to hospitals and law firms. Now I build my own products, and I write down what I learn.</p>
+        <div class="cta"><a class="btn" href="/work">View selected work</a><a class="ul" href="/about">Read my story →</a></div>
+        <div class="meta"><span class="av"><b>Open to</b> remote SEO and growth roles</span><span><b>Speaks</b> Gujarati, Hindi, English</span></div>
+      </div>
+      <div class="photo"><Portrait size={460} eager /></div>
+    </div>
+  </section>
+
+  <div class="container nums">
+    {numbers.map(([b, s]) => <div><b>{b}</b><span>{s}</span></div>)}
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><h2>Selected work</h2><a class="ul" href="/work">All work →</a></div>
+      <ul class="index work">
+        {workRows.map((w) => (
+          <li><a href={w.href}><span class="t">{w.t}</span><span class="d">{w.d}</span><span class="y">{w.y}</span><span aria-hidden="true">→</span></a></li>
+        ))}
+      </ul>
+      <p class="muted small" style="margin-top:1rem">Client names are left out until permission is confirmed.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container duo">
+      <div>
+        <p class="eyebrow">Work</p>
+        <h2>What I do, <em>and the proof.</em></h2>
+        <p>Technical and local SEO, structured data, AI-search visibility, and fast websites. This site is my open case study: every score is published.</p>
+        <ul><li><a href="/work">Skills and experience<span>→</span></a></li><li><a href="/work/this-site">This site, measured live<span>→</span></a></li></ul>
+      </div>
+      <div>
+        <p class="eyebrow">Life</p>
+        <h2>How I think, <em>off the clock.</em></h2>
+        <p>Philosophy, essays, creative work and an honest trading journal: the mind behind the work. Lessons only, never tips.</p>
+        <ul><li><a href="/life/philosophy">Philosophy<span>→</span></a></li><li><a href="/life#thoughts">Thoughts and essays<span>→</span></a></li><li><a href="/life/trading-journey">Trading journey<span>→</span></a></li></ul>
+      </div>
+    </div>
+  </section>
+
+  {lab.length > 0 && (
+    <section class="section band">
+      <div class="container">
+        <div class="section-head"><h2>Lab</h2><a class="ul" href="/lab">All experiments →</a></div>
+        <div class="grid grid-2">
+          {lab.map((p) => (
+            <a href={`/lab/${p.id}`} class="card">
+              <p class="tag" style="text-transform:capitalize">{p.data.status}</p>
+              <h3 style="margin-top:2rem">{p.data.title}</h3>
+              <p class="muted" style="margin-top:.5rem;max-width:32em">{p.data.description}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {writings.length > 0 && (
+    <section class="section">
+      <div class="narrow">
+        <div class="section-head"><h2>Writing</h2><a class="ul" href="/life#thoughts">All writing →</a></div>
+        <ul class="index">
+          {writings.map((w) => <li><a href={`/life/thoughts/${w.id}`}><span class="t serif">{w.data.title}</span><span class="y">{fmtDate(w.data.pubDate)}</span></a></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+</Base>
+
+<style>
+  .hero { padding-block: clamp(3rem, 7vw, 6rem) clamp(3rem, 6vw, 5rem); }
+  .hg { display: grid; gap: clamp(2.5rem, 5vw, 5rem); align-items: end; }
+  @media (min-width: 900px) { .hg { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } }
+  h1 { margin-top: 1.25rem; font-size: clamp(2.6rem, 1.6rem + 4vw, 4.6rem); }
+  .lead { margin-top: 1.75rem; }
+  .cta { display: flex; flex-wrap: wrap; gap: 1.75rem; align-items: center; margin-top: 2.5rem; font-weight: 500; }
+  .meta { display: flex; flex-wrap: wrap; gap: .6rem 2rem; margin-top: 2.5rem; font-size: .92rem; color: var(--ink-2); }
+  .meta b { font-weight: 500; color: var(--ink); }
+  .av::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-right: .5rem; vertical-align: 1px; }
+
+  .nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); border-block: 1px solid var(--line); }
+  .nums div { padding: 2rem 1.5rem 2rem 0; }
+  .nums div + div { border-left: 1px solid var(--line); padding-left: 1.5rem; }
+  @media (max-width: 820px) { .nums div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); } }
+  .nums b { display: block; font-size: clamp(2rem, 1.6rem + 1.4vw, 2.8rem); font-weight: 500; letter-spacing: -.03em; line-height: 1; }
+  .nums span { display: block; margin-top: .6rem; font-size: .92rem; color: var(--ink-2); }
+
+  .work a { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 6rem 1.5rem; }
+  .work .d { margin: 0; }
+  @media (max-width: 700px) {
+    .work a { grid-template-columns: minmax(0, 1fr) 1.5rem; }
+    .work .d { grid-column: 1; grid-row: 2; }
+    .work .y { display: none; }
+  }
+
+  .duo { display: grid; gap: 3rem; border-top: 1px solid var(--line); padding-top: 3rem; }
+  @media (min-width: 860px) { .duo { grid-template-columns: 1fr 1fr; gap: 0; } .duo > div:first-child { padding-right: 3rem; } .duo > div + div { border-left: 1px solid var(--line); padding-left: 3rem; } }
+  .duo h2 { margin-top: .75rem; }
+  .duo > div > p:not(.eyebrow) { color: var(--ink-2); margin-top: 1rem; max-width: 30em; }
+  .duo ul { list-style: none; padding: 0; margin-top: 2rem; }
+  .duo li a { display: flex; justify-content: space-between; padding: .85rem 0; border-top: 1px solid var(--line); font-weight: 500; }
+  .duo li a:hover { color: var(--accent); }
+</style>

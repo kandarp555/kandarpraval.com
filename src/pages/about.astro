@@ -1,0 +1,75 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Portrait from '@/components/Portrait.astro';
+import { profilePageSchema, breadcrumbSchema } from '@/lib/schema';
+
+const crumbs = [{ name: 'About', path: '/about' }];
+const schema = [profilePageSchema('/about'), breadcrumbSchema(crumbs)];
+
+// Timeline — sirf sach. Saal/details KD confirm karega.
+const timeline = [
+  { when: 'Early years', what: 'Grew up in Kalol, Gujarat.' },
+  { when: 'College', what: 'Studied ICT at Adani Institute.' },
+  { when: '2.5+ years', what: 'SEO and organic lead generation: 100+ websites across car rentals, real estate, healthcare, legal and local services.' },
+  { when: 'Now', what: 'Building my own products in public and writing down what I learn.' },
+];
+---
+<Base title="About — my story" description="Who is Kandarp Raval? The story of KD, an SEO and web builder from Kalol, Gujarat: background, education, work and what drives him." type="profile" schema={schema}>
+  <PageHeader eyebrow="About" title="Hi, I'm Kandarp Raval" lead="Most people call me KD. This is the longer version of who I am and how I got here." crumbs={crumbs} />
+
+  <section class="section">
+    <div class="container about-grid">
+      <aside class="side">
+        <Portrait size={320} eager />
+        <dl class="facts">
+          <div><dt>Based in</dt><dd>Kalol, Gujarat, India</dd></div>
+          <div><dt>Focus</dt><dd>SEO · Organic growth · Web</dd></div>
+          <div><dt>Languages</dt><dd>Gujarati, Hindi, English</dd></div>
+          <div><dt>Education</dt><dd>ICT, Adani Institute</dd></div>
+        </dl>
+      </aside>
+
+      <article class="prose">
+        <p class="todo">KD: neeche ki story apne shabdon mein likho. Ye sirf structure hai. Jo sach hai wahi rakhna, aur first person mein ("I").</p>
+
+        <h2>Where I come from</h2>
+        <p>I'm from Kalol, a town near Gandhinagar in Gujarat. [KD: bachpan, ghar, kis cheez ne curious banaya.]</p>
+
+        <h2>How I found SEO</h2>
+        <p>[KD: pehli baar SEO kab aur kaise mila. Pehla website jo rank hua.]</p>
+        <p>Over 2.5+ years I worked hands-on on more than 100 websites: car rental networks, real estate, hospitals, dentists, lawyers and local service businesses. I learned that ranking isn't magic. It's structure, patience and honest content.</p>
+
+        <h2>What I believe</h2>
+        <p>[KD: 2-3 lines. Poori philosophy <a href="/life/philosophy">Philosophy page</a> pe.]</p>
+
+        <h2>What I'm doing now</h2>
+        <p>I'm building my own products in the <a href="/lab">Lab</a> and keeping this site as a public, measurable SEO project. Current focus is always on the <a href="/now">Now page</a>.</p>
+
+        <h2>Say hello</h2>
+        <p>If you're working on something where search, web or growth matters, <a href="/contact">write to me</a>.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="narrow">
+      <h2>Timeline</h2>
+      <ol class="timeline">
+        {timeline.map((t) => <li><span class="when">{t.when}</span><span>{t.what}</span></li>)}
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .about-grid { display: grid; gap: var(--space-7); }
+  @media (min-width: 900px) { .about-grid { grid-template-columns: 320px 1fr; } .side { position: sticky; top: 90px; align-self: start; } }
+  .facts { margin-top: var(--space-5); display: grid; gap: var(--space-3); font-size: var(--step--1); }
+  .facts dt { color: var(--ink-3); }
+  .facts dd { margin: 0; font-weight: 500; }
+  .timeline { list-style: none; padding: 0; margin-top: var(--space-5); border-left: 2px solid var(--line); }
+  .timeline li { display: grid; gap: .2rem; padding: 0 0 var(--space-5) var(--space-5); position: relative; }
+  .timeline li::before { content: ''; position: absolute; left: -7px; top: .55rem; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+  .when { font-weight: 600; font-size: var(--step--1); color: var(--accent); }
+</style>
