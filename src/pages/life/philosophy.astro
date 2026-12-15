@@ -13,7 +13,7 @@ const principles = [
   { title: 'Be truthful in work too', body: 'The same rule applies at my desk: never invent results, verify before you publish. Small honest numbers beat big fake ones.' },
 ];
 
-const teachers = ['Vedanta and the Upanishads', 'Gautam Buddha', 'Kabir Saheb', 'Osho', 'Acharya Prashant'];
+const teachers = ['Krishna', 'Vedanta and the Upanishads', 'Gautam Buddha', 'Kabir Saheb', 'J. Krishnamurti', 'Osho', 'Sadhguru', 'Acharya Prashant'];
 ---
 <Base title="Philosophy — walking toward the truth" description="Kandarp Raval's philosophy: walking toward the ultimate truth, asking “Who am I?”, reducing the ego. Learned from Vedanta, Buddha, Kabir and others."
   schema={[breadcrumbSchema(crumbs), articleSchema({ path: '/life/philosophy', title: 'Philosophy — walking toward the truth', description: 'The philosophy of Kandarp Raval: truth, self-inquiry and a smaller ego.', pubDate: new Date('2026-12-15') })]}>
@@ -22,6 +22,8 @@ const teachers = ['Vedanta and the Upanishads', 'Gautam Buddha', 'Kabir Saheb', 
   <section class="section">
     <div class="narrow">
       <blockquote class="pull">“Who am I? I may never fully answer it. But walking toward that answer is the most worthwhile way to live.”</blockquote>
+      <h2 class="learn" style="margin-top:0">How I found this path</h2>
+      <p class="story">In 2022 I went through a heartbreak. Looking for a way through it, I started asking bigger questions: what is the truth of life, who am I, and why do we suffer? The answer I kept meeting was the ego. Most of our pain comes from it, and no one has ever fully pinned down what it is. That question has stayed with me ever since.</p>
       <ol class="principles">
         {principles.map((p) => <li><h2>{p.title}</h2><p>{p.body}</p></li>)}
       </ol>
@@ -38,5 +40,6 @@ const teachers = ['Vedanta and the Upanishads', 'Gautam Buddha', 'Kabir Saheb', 
   .principles h2 { font-size: var(--step-2); }
   .principles p { margin-top: var(--space-3); color: var(--ink-2); max-width: var(--measure); }
   .learn { font-size: var(--step-1); margin-top: var(--space-7); }
+  .story { margin-top: var(--space-3); color: var(--ink-2); max-width: var(--measure); padding-bottom: var(--space-5); }
   .learn + p { margin-top: var(--space-3); }
 </style>

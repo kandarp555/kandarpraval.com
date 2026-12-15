@@ -9,14 +9,14 @@ const cases = await getWork();
 
 const skills = [
   { group: 'SEO', items: ['Technical SEO audits', 'Local SEO & Google Business Profile', 'On-page & content structure', 'Schema / structured data', 'AEO / GEO (AI search visibility)', 'Search Console & indexing'] },
-  { group: 'Web', items: ['HTML, CSS, JavaScript', 'Fast static sites (Astro)', 'Core Web Vitals', 'Multi-site networks'] },
-  { group: 'Growth', items: ['Organic lead generation', 'Landing pages', 'Small-budget Meta ad creative tests', 'Tracking calls & leads'] },
+  { group: 'Web', items: ['HTML, CSS, JavaScript', 'Fast static sites (Astro)', 'Core Web Vitals', 'Multi-site networks', 'Programmatic pages'] },
+  { group: 'Growth', items: ['Organic lead generation', 'Call quality checks', 'Landing pages & enquiry forms', 'Meta ad creative tests', 'On-ground client sales'] },
 ];
 
-const industries = ['Car rentals', 'Real estate', 'Hospitals & clinics', 'Dentists', 'Lawyers', 'Plumbing', 'Rehab', 'Astrology'];
+const industries = ['Car rentals', 'Real estate', 'Hospitals & clinics', 'Addiction rehab', 'Plumbing', 'Electricians', 'Manufacturing & packaging', 'Astrology', 'Insurance', 'Lawyers'];
 ---
 <Base title="Work — SEO & web skills" description="Kandarp Raval's work: technical and local SEO across 100+ websites, organic lead generation, fast web builds and a live SEO case study." schema={[breadcrumbSchema(crumbs)]}>
-  <PageHeader tone="work" eyebrow="Work" title="What I do" lead="2.5+ years of hands-on SEO across 100+ websites. Here's what I can do, and the proof I'm allowed to show." crumbs={crumbs} />
+  <PageHeader tone="work" eyebrow="Work" title="What I do" lead="Almost three years of hands-on SEO across 100+ websites and 10+ industries. Here's what I can do, and the proof." crumbs={crumbs} />
 
   <section class="section">
     <div class="container grid grid-3">
@@ -31,11 +31,31 @@ const industries = ['Car rentals', 'Real estate', 'Hospitals & clinics', 'Dentis
 
   <section class="section">
     <div class="container">
+      <h2>Experience</h2>
+      <div class="job">
+        <div><p class="eyebrow">Dec 2023 – Aug 2026</p><h3>Digital Marketing &amp; Growth Executive</h3><p class="muted">NoovaTek, Ahmedabad · US-based startup</p></div>
+        <ul>
+          <li>Built and managed 100+ websites, including networks of 30+ sites each, bringing in close to 100 inbound calls a day.</li>
+          <li>Mapped customer searches to service and location pages; refined titles and internal links; tracked results in Search Console.</li>
+          <li>Wrote content, turned client briefs into landing pages and working enquiry forms.</li>
+          <li>Signed local clients on the ground and handled revisions and support directly.</li>
+          <li>Tested Meta ad creatives on small budgets and kept only what worked.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div><p class="eyebrow">2020 – 2024</p><h3>B.Tech, Information &amp; Communication Technology</h3><p class="muted">Adani Institute of Infrastructure Engineering, Ahmedabad</p></div>
+        <ul><li>Hired through campus placement in the final year.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
       <h2>Industries I've worked in</h2>
       <p class="tags">{industries.map((i) => <span class="tag work">{i}</span>)}</p>
       <p class="note" style="margin-top:1.5rem">
-        Most of my client work was done as an employee, so I don't link to those sites or share their private data.
-        Instead, <a href="/work/this-site">this website is my open case study</a>: every SEO decision and every result is visible.
+        Most of this work was done as an employee, and many of those networks are no longer online.
+        You can browse <a href="/work/archive">every domain I worked on</a>, and <a href="/work/this-site">this website is my open case study</a>: every SEO decision and every result is visible.
       </p>
     </div>
   </section>
@@ -70,6 +90,11 @@ const industries = ['Car rentals', 'Real estate', 'Hospitals & clinics', 'Dentis
   .skill h2 { font-size: var(--step-2); }
   .skill ul { margin-top: var(--space-3); padding-left: 1.1em; color: var(--ink-2); }
   .skill li + li { margin-top: .3rem; }
+  .job { display: grid; gap: var(--space-4); padding-block: var(--space-5); border-top: 1px solid var(--line); margin-top: var(--space-5); }
+  @media (min-width: 860px) { .job { grid-template-columns: 1fr 1.4fr; gap: var(--space-7); } }
+  .job h3 { font-size: var(--step-1); margin-top: .3rem; }
+  .job ul { padding-left: 1.1em; color: var(--ink-2); }
+  .job li + li { margin-top: .4rem; }
   .tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: var(--space-4); }
   .card h3 { font-size: var(--step-1); margin-top: var(--space-2); }
   .card .muted { margin-top: var(--space-2); }

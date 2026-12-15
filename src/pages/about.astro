@@ -7,47 +7,56 @@ import { profilePageSchema, breadcrumbSchema } from '@/lib/schema';
 const crumbs = [{ name: 'About', path: '/about' }];
 const schema = [profilePageSchema('/about'), breadcrumbSchema(crumbs)];
 
-// Timeline — sirf sach. Saal/details KD confirm karega.
 const timeline = [
-  { when: 'Early years', what: 'Grew up in Kalol, Gujarat.' },
-  { when: 'College', what: 'Studied ICT at Adani Institute.' },
-  { when: '2.5+ years', what: 'SEO and organic lead generation: 100+ websites across car rentals, real estate, healthcare, legal and local services.' },
-  { when: 'Now', what: 'Building my own products in public and writing down what I learn.' },
+  { when: '2020', what: 'Finished school at Joyful International Learning Academy, Kalol.' },
+  { when: '2020 – 2024', what: 'B.Tech in Information & Communication Technology at Adani Institute of Infrastructure Engineering, Ahmedabad.' },
+  { when: 'Dec 2023', what: 'After twelve campus interviews, joined NoovaTek, a US-based startup, as Digital Marketing & Growth Executive.' },
+  { when: '2023 – 2026', what: 'Built and managed 100+ websites and several lead generation networks across 10+ industries.' },
+  { when: 'Aug 2026', what: 'Moved on from NoovaTek.' },
+  { when: 'Now', what: 'Freelancing in SEO, building this site in public, and looking for a remote SEO role.' },
 ];
 ---
-<Base title="About — my story" description="Who is Kandarp Raval? The story of KD, an SEO and web builder from Kalol, Gujarat: background, education, work and what drives him." type="profile" schema={schema}>
-  <PageHeader eyebrow="About" title="Hi, I'm Kandarp Raval" lead="Most people call me KD. This is the longer version of who I am and how I got here." crumbs={crumbs} />
+<Base title="About Kandarp Raval" description="Who is Kandarp Raval? An SEO specialist from Kalol, Gujarat who built 100+ websites and lead generation networks. His story, education and work." type="profile" schema={schema}>
+  <PageHeader eyebrow="About" title="Hi, I'm Kandarp Raval" lead="Most people call me KD. I'm an SEO specialist from Kalol, Gujarat, and I learned SEO the hard way: on the ground, with real clients and real phone calls." crumbs={crumbs} />
 
   <section class="section">
     <div class="container about-grid">
       <aside class="side">
         <Portrait size={320} eager />
         <dl class="facts">
-          <div><dt>Based in</dt><dd>Kalol, Gujarat, India</dd></div>
-          <div><dt>Focus</dt><dd>SEO · Organic growth · Web</dd></div>
+          <div><dt>Based in</dt><dd>Kalol, Gandhinagar, Gujarat</dd></div>
+          <div><dt>Work</dt><dd>SEO · Lead generation · Websites</dd></div>
+          <div><dt>Education</dt><dd>B.Tech, ICT · Adani Institute of Infrastructure Engineering (2020–2024)</dd></div>
           <div><dt>Languages</dt><dd>Gujarati, Hindi, English</dd></div>
-          <div><dt>Education</dt><dd>ICT, Adani Institute</dd></div>
         </dl>
       </aside>
 
       <article class="prose">
-        <p class="todo">KD: neeche ki story apne shabdon mein likho. Ye sirf structure hai. Jo sach hai wahi rakhna, aur first person mein ("I").</p>
+        <h2>Where it started</h2>
+        <p>I grew up in Kalol, Gujarat, and finished school at Joyful International Learning Academy in 2020. Then I did my B.Tech in Information & Communication Technology at Adani Institute of Infrastructure Engineering in Ahmedabad.</p>
 
-        <h2>Where I come from</h2>
-        <p>I'm from Kalol, a town near Gandhinagar in Gujarat. [KD: bachpan, ghar, kis cheez ne curious banaya.]</p>
+        <h2>Twelve rejections, then a yes</h2>
+        <p>In my final year I sat for twelve companies on campus. Some rejected me in the first round. In others I made it to the fourth round, or all the way to the final interview, and still didn't get the job.</p>
+        <p>When NoovaTek, a US-based startup with a team in Ahmedabad, came to campus, I almost skipped it. Our placement coordinator insisted I stay. My interview ran forty minutes, the longest of the day, and I was the first one selected. I started on 20 December 2023.</p>
 
-        <h2>How I found SEO</h2>
-        <p>[KD: pehli baar SEO kab aur kaise mila. Pehla website jo rank hua.]</p>
-        <p>Over 2.5+ years I worked hands-on on more than 100 websites: car rental networks, real estate, hospitals, dentists, lawyers and local service businesses. I learned that ranking isn't magic. It's structure, patience and honest content.</p>
+        <h2>Learning SEO from the ground up</h2>
+        <p>I started as a content writer. Soon I was also going door to door to local shops and service businesses, asking what they needed online and signing them up as clients. Then I came back and built their websites.</p>
+        <p>Over almost three years that grew into more than 100 websites across car rentals, real estate, healthcare, plumbing, manufacturing, astrology and legal services. I ran whole networks on my own, including 30+ car rental sites and 30+ real estate sites. At their peak, these networks brought in close to 100 inbound calls a day. By the end I handled everything: database, content, design, SEO and checking the quality of the calls we sent to clients.</p>
 
-        <h2>What I believe</h2>
-        <p>[KD: 2-3 lines. Poori philosophy <a href="/life/philosophy">Philosophy page</a> pe.]</p>
+        <h2>What the market taught me</h2>
+        <p>The job took me far beyond SEO. I met doctors, CEOs and real estate brokers, pitched our work to investors more than once, and saw first-hand how slowly much of India's small business market is moving online. That gap is a big opportunity.</p>
+
+        <h2>The biggest lesson</h2>
+        <p>Our platform could generate lakhs of pages in one click. I watched most of them disappear from Google. That taught me the thing I now believe most about SEO: <strong>a few genuinely useful pages beat thousands of thin ones.</strong> <a href="/work/programmatic-seo-lessons">Read the full story</a>.</p>
 
         <h2>What I'm doing now</h2>
-        <p>I'm building my own products in the <a href="/lab">Lab</a> and keeping this site as a public, measurable SEO project. Current focus is always on the <a href="/now">Now page</a>.</p>
+        <p>In August 2026, during a difficult phase for the company, I decided to move on. I freelance in SEO and I'm looking for a stable remote role with a team that cares about doing search properly. This website is my open case study: I built it by hand and <a href="/work/this-site">measure it in public</a>.</p>
+
+        <h2>Beyond work</h2>
+        <p>I've trained in karate for more than six years, I play guitar and a little piano, and I love nature, travel, chess and table tennis. More than anything, I try to live by one idea: keep walking toward the truth and keep the ego small. That side of me lives in <a href="/life">Life</a>.</p>
 
         <h2>Say hello</h2>
-        <p>If you're working on something where search, web or growth matters, <a href="/contact">write to me</a>.</p>
+        <p>If search, websites or lead generation matter to your business, <a href="/contact">write to me</a>.</p>
       </article>
     </div>
   </section>
@@ -66,10 +75,11 @@ const timeline = [
   .about-grid { display: grid; gap: var(--space-7); }
   @media (min-width: 900px) { .about-grid { grid-template-columns: 320px 1fr; } .side { position: sticky; top: 90px; align-self: start; } }
   .facts { margin-top: var(--space-5); display: grid; gap: var(--space-3); font-size: var(--step--1); }
+  .facts div { border-top: 1px solid var(--line); padding-top: var(--space-3); }
   .facts dt { color: var(--ink-3); }
   .facts dd { margin: 0; font-weight: 500; }
-  .timeline { list-style: none; padding: 0; margin-top: var(--space-5); border-left: 2px solid var(--line); }
-  .timeline li { display: grid; gap: .2rem; padding: 0 0 var(--space-5) var(--space-5); position: relative; }
-  .timeline li::before { content: ''; position: absolute; left: -7px; top: .55rem; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
-  .when { font-weight: 600; font-size: var(--step--1); color: var(--accent); }
+  .timeline { list-style: none; padding: 0; margin-top: var(--space-5); border-top: 1px solid var(--ink); }
+  .timeline li { display: grid; gap: .25rem; padding-block: var(--space-4); border-bottom: 1px solid var(--line); }
+  @media (min-width: 700px) { .timeline li { grid-template-columns: 9rem 1fr; gap: var(--space-5); } }
+  .when { font-weight: 500; color: var(--ink-3); font-size: var(--step--1); }
 </style>

@@ -18,8 +18,8 @@ export const SITE = {
   lang: 'en',
   twitterHandle: '', // e.g. '@kandarpraval' — khali chhodo agar nahi hai
   defaultOgImage: '/og/default.png',
-  themeColor: '#FAF7F2',
-   indexable: false, // content final hone pe true karna
+  themeColor: '#FBFAF7',
+  indexable: false, // content final hone pe true karna
 };
 
 /**
@@ -32,12 +32,12 @@ export const PERSON = {
   alternateName: ['KD', 'Kandarp'],
   givenName: 'Kandarp',
   familyName: 'Raval',
-  jobTitle: 'SEO & Organic Growth Specialist',
+  jobTitle: 'SEO Specialist',
   description:
-    'SEO and organic lead generation specialist with 2.5+ years of hands-on work across 100+ websites. Builder of small web products.',
+    'SEO specialist from Gujarat, India. Built and ranked 100+ websites across 10+ industries, from multi-site lead generation networks to local clinics. B.Tech in ICT from Adani Institute of Infrastructure Engineering.',
   image: '/images/kandarp-raval.jpg', // public/images/ mein apni asli photo isi naam se daalo
   homeLocation: { city: 'Kalol', region: 'Gujarat', country: 'IN' },
-  alumniOf: 'Adani Institute', // TODO KD: poora official naam confirm karo
+  alumniOf: 'Adani Institute of Infrastructure Engineering',
   knowsAbout: [
     'Search Engine Optimization',
     'Technical SEO',
