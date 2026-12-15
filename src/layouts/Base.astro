@@ -47,7 +47,7 @@ const jsonLd = graph(personSchema(), websiteSchema(), ...schema);
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />}
+    {(noindex || !SITE.indexable) ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />}
     <meta name="author" content={SITE.name} />
     <meta name="theme-color" content={SITE.themeColor} />
 
