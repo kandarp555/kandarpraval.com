@@ -4,7 +4,7 @@ import Base from '@/layouts/Base.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import Portrait from '@/components/Portrait.astro';
 import { T } from '@/i18n/content';
-import { LANGS } from '@/i18n/langs';
+import { LANGS, lp, alts } from '@/i18n/langs';
 import { profilePageSchema, breadcrumbSchema } from '@/lib/schema';
 
 interface Props { lang: 'hi' | 'gu' }
@@ -12,11 +12,11 @@ const { lang } = Astro.props;
 const t = T[lang];
 const home = LANGS[lang].home;
 const path = `${home}/about`;
-const alternates = { en: '/about', hi: '/hi/about', gu: '/gu/about' };
+const alternates = alts('/about');
 const crumbs = [{ name: t.meta.aboutTitle, path }];
 ---
-<Base title={t.meta.aboutTitle} description={t.meta.aboutDesc} type="profile" lang={lang} alternates={alternates} progress
-  schema={[profilePageSchema(path), breadcrumbSchema(crumbs)]} next={{ label: t.ui.workCta, href: '/work' }}>
+<Base rawTitle title={t.meta.aboutTitle} description={t.meta.aboutDesc} type="profile" lang={lang} alternates={alternates} progress
+  schema={[profilePageSchema(path), breadcrumbSchema(crumbs)]} next={{ label: t.ui.workCta, href: lp(lang, '/work') }}>
   <PageHeader title={t.about.title} lead={t.about.lead} />
   <section class="section">
     <div class="container grid-a">
@@ -32,7 +32,7 @@ const crumbs = [{ name: t.meta.aboutTitle, path }];
             {s.p.map((para) => <p>{para}</p>)}
           </Fragment>
         ))}
-        <p><a href="/contact">{t.ui.contactCta} →</a></p>
+        <p><a href={lp(lang, '/contact')}>{t.ui.contactCta} →</a></p>
       </article>
     </div>
   </section>

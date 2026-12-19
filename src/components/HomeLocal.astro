@@ -3,12 +3,12 @@
 import Base from '@/layouts/Base.astro';
 import Portrait from '@/components/Portrait.astro';
 import { T } from '@/i18n/content';
-import { LANGS } from '@/i18n/langs';
+import { LANGS, lp, alts } from '@/i18n/langs';
 
 interface Props { lang: 'hi' | 'gu' }
 const { lang } = Astro.props;
 const t = T[lang];
-const alternates = { en: '/', hi: '/hi', gu: '/gu' };
+const alternates = alts('/');
 const home = LANGS[lang].home;
 ---
 <Base title={t.meta.homeTitle} rawTitle description={t.meta.homeDesc} lang={lang} alternates={alternates} next={{ label: t.ui.storyCta.replace(' →', ''), href: `${home}/about` }}>
@@ -18,7 +18,7 @@ const home = LANGS[lang].home;
         <p class="eyebrow">{t.home.eyebrow}</p>
         <h1>{t.home.name}<br /><em>{t.home.line}</em></h1>
         <p class="lead">{t.home.lead}</p>
-        <div class="cta"><a class="btn" href="/work">{t.ui.workCta}</a><a class="ul" href={`${home}/about`}>{t.ui.storyCta}</a></div>
+        <div class="cta"><a class="btn" href={lp(lang, '/work')}>{t.ui.workCta}</a><a class="ul" href={`${home}/about`}>{t.ui.storyCta}</a></div>
         <div class="meta">{t.home.meta.map(([b, s], i) => <span class={i === 0 ? 'av' : ''}><b>{b}</b> {s}</span>)}</div>
       </div>
       <div class="photo"><Portrait size={460} eager /></div>
@@ -32,7 +32,7 @@ const home = LANGS[lang].home;
   <section class="section band">
     <div class="container duo">
       {t.home.paths.map((p) => (
-        <a href={p.href}>
+        <a href={lp(lang, p.href)}>
           <p class="eyebrow">{p.label}</p>
           <h2>{p.title}</h2>
           <p>{p.text}</p>

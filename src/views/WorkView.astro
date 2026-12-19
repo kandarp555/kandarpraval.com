@@ -1,0 +1,90 @@
+---
+/** Work page — teeno bhashaon ke liye ek hi layout. Text: src/i18n/pages.ts */
+import Base from '@/layouts/Base.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import { breadcrumbSchema } from '@/lib/schema';
+import { getWork } from '@/lib/content';
+import { WORK } from '@/i18n/pages';
+import { type Lang, lp, alts } from '@/i18n/langs';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = WORK[lang];
+const path = lp(lang, '/work');
+const crumbs = [{ name: t.crumb, path }];
+const cases = await getWork();
+---
+<Base lang={lang} alternates={alts('/work')} rawTitle={lang !== 'en'} next={{ label: t.next, href: '/work/archive' }} title={t.title} description={t.desc} schema={[breadcrumbSchema(crumbs)]}>
+  <PageHeader tone="work" eyebrow={t.eyebrow} title={t.h1} lead={t.lead} crumbs={crumbs} />
+
+  <section class="section">
+    <div class="container grid grid-3">
+      {t.skills.map((s) => (
+        <div class="card skill"><h2>{s.group}</h2><ul>{s.items.map((i) => <li>{i}</li>)}</ul></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="container">
+      <h2>{t.expH}</h2>
+      {[t.job, t.edu].map((j) => (
+        <div class="job">
+          <div><p class="eyebrow">{j.when}</p><h3>{j.role}</h3><p class="muted">{j.org}</p></div>
+          <ul>{j.points.map((p) => <li>{p}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>{t.indH}</h2>
+      <p class="tags">{t.industries.map((i) => <span class="tag">{i}</span>)}</p>
+      <p class="note" style="margin-top:1.5rem">{t.note}</p>
+      <p class="links"><a class="ul" href="/work/archive">{t.archiveLink} →</a><a class="ul" href="/work/this-site">{t.liveLink} →</a></p>
+    </div>
+  </section>
+
+  {cases.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <h2>{t.casesH}</h2>
+        <div class="grid grid-2" style="margin-top:1.5rem">
+          {cases.map((c) => (
+            <a href={`/work/${c.id}`} class="card">
+              <p class="eyebrow">{c.data.period}</p>
+              <h3>{c.data.title}</h3>
+              <p class="muted">{c.data.description}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section band">
+    <div class="container cta">
+      <div><h2>{t.ctaH}</h2><p class="muted">{t.ctaP}</p></div>
+      <a href={lp(lang, '/contact')} class="btn">{t.ctaBtn}</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .skill h2 { font-size: var(--step-2); }
+  .skill ul { margin-top: var(--space-3); padding-left: 1.1em; color: var(--ink-2); }
+  .skill li + li { margin-top: .3rem; }
+  .job { display: grid; gap: var(--space-4); padding-block: var(--space-5); border-top: 1px solid var(--line); margin-top: var(--space-5); }
+  @media (min-width: 860px) { .job { grid-template-columns: 1fr 1.4fr; gap: var(--space-7); } }
+  .job h3 { font-size: var(--step-1); margin-top: .3rem; }
+  .job ul { padding-left: 1.1em; color: var(--ink-2); }
+  .job li + li { margin-top: .4rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin-top: var(--space-4); }
+  .tags .tag { font-size: 1rem; color: var(--ink); }
+  .links { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: var(--space-4); font-weight: 500; }
+  .card h3 { font-size: var(--step-1); margin-top: var(--space-2); }
+  .card .muted { margin-top: var(--space-2); }
+  .cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); }
+  .cta h2 { font-size: var(--step-2); }
+</style>

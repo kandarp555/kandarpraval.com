@@ -21,7 +21,7 @@ const photos: { src: string; caption: string; w: number; h: number }[] = [
 const crumbs = [{ name: 'Media', path: '/media' }];
 const schema = [breadcrumbSchema(crumbs), ...(photos.length ? [imageGallerySchema(photos)] : [])];
 ---
-<Base title="Media kit & photos" description="Official photos, short bio and media kit of Kandarp Raval (KD). Free to use with credit for interviews, features and event listings." schema={schema}>
+<Base title="Photos & Media Kit" description="Official photos, short bio and media kit of Kandarp Raval (KD). Free to use with credit for interviews, features and event listings." schema={schema}>
   <PageHeader eyebrow="Media" title="Photos & media kit" lead="Official photos and a short bio. Free to use with credit: “Photo: Kandarp Raval”." crumbs={crumbs} />
 
   <section class="section">

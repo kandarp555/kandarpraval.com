@@ -67,6 +67,23 @@ const jsonLd = graph(personSchema(), websiteSchema(), ...schema);
     <meta property="og:locale" content={L.ogLocale} />
     {Object.entries(alternates).map(([k, path]) => <link rel="alternate" hreflang={LANGS[k as Lang].htmlLang} href={new URL(path!, SITE.url).toString()} />)}
     {alternates.en && <link rel="alternate" hreflang="x-default" href={new URL(alternates.en, SITE.url).toString()} />}
+    <!-- Chuni hui bhasha yaad rakho: agar is page ka us bhasha mein version hai, wahi kholo. Google pe asar nahi (bots storage use nahi karte). -->
+    <script is:inline>
+      (function () {
+        try {
+          var K = 'kd-lang', cur = document.documentElement.lang.slice(0, 2);
+          document.addEventListener('click', function (e) {
+            var a = e.target.closest && e.target.closest('[data-lang]');
+            if (a) localStorage.setItem(K, a.getAttribute('data-lang'));
+          });
+          var want = localStorage.getItem(K);
+          if (want && want !== cur) {
+            var l = document.querySelector('link[rel="alternate"][hreflang^="' + want + '-"]');
+            if (l) { var u = new URL(l.href); if (u.pathname !== location.pathname) location.replace(u.pathname + location.hash); }
+          }
+        } catch (e) {}
+      })();
+    </script>
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
