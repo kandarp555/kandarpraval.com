@@ -5,11 +5,13 @@
  * Page sirf title + description deta hai, baaki sab automatic.
  */
 import '@/styles/global.css';
+import fs from 'node:fs';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import { SITE } from '@/site.config';
 import { graph, personSchema, websiteSchema } from '@/lib/schema';
 import { LANGS, type Lang } from '@/i18n/langs';
+import { UI } from '@/i18n/ui';
 
 interface Props {
   title: string;              // page title (brand automatic jud jayega)
@@ -45,8 +47,12 @@ const {
 const L = LANGS[lang];
 
 const fullTitle = rawTitle ? title : `${title} - ${SITE.name}`;
-const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', SITE.url).toString();
-const ogImage = new URL(image, SITE.url).toString();
+const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/', SITE.url).toString();
+// Har page ki apni preview image: public/og/<path>.png (jaise /work/archive -> og/work-archive.png).
+// Hindi/Gujarati pages English wali image use karte hain. Na mile to default.
+const ogSlug = (Astro.url.pathname.replace(/\.html$/, '').replace(/^\/(hi|gu)(?=\/|$)/, '').replace(/^\/|\/$/g, '').replace(/\//g, '-')) || 'home';
+const ogPath = fs.existsSync(`public/og/${ogSlug}.png`) ? `/og/${ogSlug}.png` : image;
+const ogImage = new URL(ogPath, SITE.url).toString();
 const jsonLd = graph(personSchema(), websiteSchema(), ...schema);
 ---
 <!doctype html>
@@ -112,14 +118,23 @@ const jsonLd = graph(personSchema(), websiteSchema(), ...schema);
     <a class="skip-link" href="#main">Skip to content</a>
     {progress && <div class="read-progress" aria-hidden="true"></div>}
     <Header lang={lang} alternates={alternates} />
+    {lang === 'en' && !alternates.hi && (
+      <Fragment>
+      <p class="lang-note" hidden data-hi={UI.hi.notTranslated} data-gu={UI.gu.notTranslated}></p>
+      <script is:inline>
+        (function () { try { var w = localStorage.getItem('kd-lang'), n = document.currentScript.previousElementSibling;
+          if ((w === 'hi' || w === 'gu') && n) { n.textContent = n.getAttribute('data-' + w); n.lang = w; n.hidden = false; } } catch (e) {} })();
+      </script>
+      </Fragment>
+    )}
     <main id="main">
       <slot />
     </main>
     {next && (
       <nav class="container next-page" aria-label="Next page">
-        <a href={next.href}><span class="eyebrow">Next</span><span class="t">{next.label} →</span></a>
+        <a href={next.href}><span class="eyebrow">{UI[lang].next}</span><span class="t">{next.label} →</span></a>
       </nav>
     )}
-    <Footer />
+    <Footer lang={lang} />
   </body>
 </html>

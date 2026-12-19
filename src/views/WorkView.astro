@@ -15,7 +15,7 @@ const crumbs = [{ name: t.crumb, path }];
 const cases = await getWork();
 ---
 <Base lang={lang} alternates={alts('/work')} rawTitle={lang !== 'en'} next={{ label: t.next, href: '/work/archive' }} title={t.title} description={t.desc} schema={[breadcrumbSchema(crumbs)]}>
-  <PageHeader tone="work" eyebrow={t.eyebrow} title={t.h1} lead={t.lead} crumbs={crumbs} />
+  <PageHeader lang={lang} tone="work" eyebrow={t.eyebrow} title={t.h1} lead={t.lead} crumbs={crumbs} />
 
   <section class="section">
     <div class="container grid grid-3">
@@ -66,7 +66,7 @@ const cases = await getWork();
   <section class="section band">
     <div class="container cta">
       <div><h2>{t.ctaH}</h2><p class="muted">{t.ctaP}</p></div>
-      <a href={lp(lang, '/contact')} class="btn">{t.ctaBtn}</a>
+      <span class="ctab"><a href="/cv/Kandarp-Raval-CV.pdf" download class="btn ghost">CV ↓</a><a href={lp(lang, '/contact')} class="btn">{t.ctaBtn}</a></span>
     </div>
   </section>
 </Base>
@@ -86,5 +86,6 @@ const cases = await getWork();
   .card h3 { font-size: var(--step-1); margin-top: var(--space-2); }
   .card .muted { margin-top: var(--space-2); }
   .cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); }
+  .ctab { display: flex; gap: .75rem; flex-wrap: wrap; }
   .cta h2 { font-size: var(--step-2); }
 </style>

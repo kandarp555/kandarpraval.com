@@ -1,5 +1,10 @@
 ---
 import { FOOTER_LINKS, PERSON, SITE } from '@/site.config';
+import { UI } from '@/i18n/ui';
+import { lp, type Lang } from '@/i18n/langs';
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const u = UI[lang];
 const year = new Date().getFullYear();
 const label = (url: string) => {
   const h = new URL(url).hostname.replace('www.', '');
@@ -9,13 +14,13 @@ const label = (url: string) => {
 ---
 <footer class="site-footer">
   <div class="container">
-    <p class="big">Have something worth finding? <em>Let's talk.</em></p>
+    <p class="big">{u.footBig} <em>{u.footEm}</em></p>
     <a class="mail" href={`mailto:${PERSON.email}`}>{PERSON.email}</a>
     <div class="fl">
-      <span>© {year} {SITE.name} · Kalol, Gujarat · Nothing here is financial advice.</span>
+      <span>© {year} {SITE.name} · {u.legal}</span>
       <nav aria-label="Footer">
         {PERSON.sameAs.map((url) => <a href={url} rel="me noopener" target="_blank">{label(url)}</a>)}
-        {FOOTER_LINKS.map((n) => <a href={n.href}>{n.label}</a>)}
+        {FOOTER_LINKS.map((n) => <a href={lp(lang, n.href)}>{u.links[n.href] ?? n.label}</a>)}
       </nav>
     </div>
   </div>

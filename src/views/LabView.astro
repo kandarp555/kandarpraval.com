@@ -1,0 +1,44 @@
+---
+/** Lab list - teeno bhashaon mein. Project pages abhi English mein. */
+import Base from '@/layouts/Base.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import { breadcrumbSchema } from '@/lib/schema';
+import { getLab } from '@/lib/content';
+import { type Lang, lp, alts } from '@/i18n/langs';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const M = {
+  en: { title: 'Lab - Products & Experiments I Build', desc: 'The Lab of Kandarp Raval: products and experiments built alongside his SEO work, including Nityamani, Kalol King and Buy a Moment.', crumb: 'Lab', h1: "Things I'm building", lead: 'Side projects I build alongside my SEO work. Some are live, some are still ideas.', next: 'Get in touch',
+    status: { idea: 'Idea', prototype: 'In progress', live: 'Live', paused: 'Paused', archived: 'Archived' }, desc_: {} as Record<string, string> },
+  hi: { title: 'लैब - मेरे प्रोडक्ट और प्रयोग - कंदर्प रावल', desc: 'कंदर्प रावल की लैब: SEO के साथ-साथ बनाए गए प्रोडक्ट और प्रयोग, जैसे नित्यमणि, कलोल किंग और बाय अ मोमेंट।', crumb: 'लैब', h1: 'जो मैं बना रहा हूँ', lead: 'SEO के साथ-साथ बनाए साइड प्रोजेक्ट। कुछ लाइव हैं, कुछ अभी आइडिया हैं।', next: 'संपर्क करें',
+    status: { idea: 'आइडिया', prototype: 'काम जारी', live: 'लाइव', paused: 'रुका हुआ', archived: 'पुराना' },
+    desc_: { nityamani: 'परिवार के रत्न व्यवसाय के लिए बनाया होलसेल ऑर्डरिंग ऐप: डीलर ऑर्डर करते हैं, पेमेंट करते हैं और पार्सल ट्रैक करते हैं। लाइव और इस्तेमाल में।', 'kalol-king': '"कलोल नो किंग कोण?" मेरे शहर कलोल का डिजिटल नक्शा। अपने नाम से प्लॉट लें; हर महीने सबसे बड़ा हिस्सा रखने वाले को ताज मिलता है।', 'buy-a-moment': 'किसी को एक खास सेकंड तोहफ़े में दें, जैसे नए साल की आधी रात, उनके नाम और आपके संदेश वाले यादगार पेज के साथ।' } as Record<string, string> },
+  gu: { title: 'લૅબ - મારા પ્રોડક્ટ અને પ્રયોગો - કંદર્પ રાવલ', desc: 'કંદર્પ રાવલની લૅબ: SEOની સાથે બનાવેલા પ્રોડક્ટ અને પ્રયોગો, જેમ કે નિત્યમણિ, કલોલ કિંગ અને બાય અ મોમેન્ટ.', crumb: 'લૅબ', h1: 'હું જે બનાવું છું', lead: 'SEOની સાથે બનાવેલા સાઇડ પ્રોજેક્ટ. કેટલાક લાઇવ છે, કેટલાક હજુ આઇડિયા છે.', next: 'સંપર્ક કરો',
+    status: { idea: 'આઇડિયા', prototype: 'કામ ચાલુ', live: 'લાઇવ', paused: 'અટકેલું', archived: 'જૂનું' },
+    desc_: { nityamani: 'પરિવારના રત્ન વ્યવસાય માટે બનાવેલી હોલસેલ ઑર્ડરિંગ ઍપ: ડીલર ઑર્ડર કરે, પેમેન્ટ કરે અને પાર્સલ ટ્રૅક કરે. લાઇવ અને ઉપયોગમાં.', 'kalol-king': '"કલોલ નો કિંગ કોણ?" મારા શહેર કલોલનો ડિજિટલ નકશો. તમારા નામે પ્લોટ લો; દર મહિને સૌથી મોટો હિસ્સો ધરાવનારને તાજ મળે.', 'buy-a-moment': 'કોઈને એક ખાસ સેકન્ડ ભેટમાં આપો, જેમ કે નવા વર્ષની મધરાત, તેમના નામ અને તમારા સંદેશવાળા યાદગાર પેજ સાથે.' } as Record<string, string> },
+}[lang];
+const crumbs = [{ name: M.crumb, path: lp(lang, '/lab') }];
+const projects = await getLab();
+---
+<Base lang={lang} alternates={alts('/lab')} rawTitle={lang !== 'en'} next={{ label: M.next, href: lp(lang, '/contact') }} title={M.title} description={M.desc} schema={[breadcrumbSchema(crumbs)]}>
+  <PageHeader lang={lang} tone="lab" eyebrow={M.crumb} title={M.h1} lead={M.lead} crumbs={crumbs} />
+  <section class="section">
+    <div class="container grid grid-2">
+      {projects.map((p) => (
+        <a href={`/lab/${p.id}`} class="card proj">
+          <div class="row"><span class="tag">{M.status[p.data.status]}</span>{p.data.stack.length > 0 && <span class="muted small">{p.data.stack.join(' · ')}</span>}</div>
+          <h2>{p.data.title}</h2>
+          <p class="muted">{M.desc_[p.id] ?? p.data.description}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .row { display: flex; justify-content: space-between; gap: var(--space-3); align-items: center; flex-wrap: wrap; }
+  .small { font-size: var(--step--1); }
+  .proj h2 { font-size: var(--step-2); margin-top: var(--space-3); }
+  .proj p { margin-top: var(--space-2); }
+</style>

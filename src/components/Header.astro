@@ -25,15 +25,17 @@ const isActive = (href: string) => path.startsWith(href.split('#')[0]) && href !
       <span class="langs">{langLinks.map((l) => <a href={l.href} data-lang={l.k} hreflang={LANGS[l.k].htmlLang} aria-current={l.k === lang ? 'true' : undefined}>{l.label}</a>)}</span>
     </nav>
 
-    <!-- Mobile: bina JavaScript ka menu -->
+    <!-- Mobile: language switch seedha bar mein, menu bina JavaScript -->
+    <div class="mbar">
+    <span class="langs mlangs">{langLinks.map((l) => <a href={l.href} data-lang={l.k} hreflang={LANGS[l.k].htmlLang} aria-current={l.k === lang ? 'true' : undefined}>{l.label}</a>)}</span>
     <details class="mobile">
       <summary aria-label="Menu">Menu</summary>
       <nav aria-label="Mobile">
         {nav.map((item) => <a href={item.href}>{item.label}</a>)}
         <a href={lp(lang, '/contact')}>{CONTACT_L[lang]} ↗</a>
-        <span class="langs m">{langLinks.map((l) => <a href={l.href} data-lang={l.k} hreflang={LANGS[l.k].htmlLang} aria-current={l.k === lang ? 'true' : undefined}>{l.label}</a>)}</span>
       </nav>
     </details>
+    </div>
   </div>
 </header>
 
@@ -55,5 +57,7 @@ const isActive = (href: string) => path.startsWith(href.split('#')[0]) && href !
   .langs a[aria-current='true'] { color: var(--ink); background: var(--soft); }
   .langs.m { border: 0; padding: 1rem 0 0; gap: .6rem; }
   .langs.m a { border: 0; font-size: 1rem; padding: .3rem .7rem; }
-  @media (min-width: 860px) { .desktop { display: flex; } .mobile { display: none; } }
+  .mbar { display: flex; align-items: center; gap: .25rem; }
+  .mlangs { border-left: 0; padding-left: 0; }
+  @media (min-width: 860px) { .desktop { display: flex; } .mbar { display: none; } }
 </style>

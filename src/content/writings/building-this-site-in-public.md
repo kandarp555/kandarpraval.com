@@ -3,7 +3,7 @@ title: Why I'm building my website in public
 description: "For three years my best SEO work lived on other people's websites. This site is the one project that stays mine, so I'm building it in the open."
 pubDate: 2026-12-19
 category: thought
-draft: true
+draft: false
 featured: true
 tags: [seo, building in public]
 summary:
@@ -11,8 +11,6 @@ summary:
   - "This site is my own, so every decision and result here is open to see."
   - "The rule: a few genuinely useful pages, never thin ones."
 ---
-
-<!-- KD: padh ke dekho. Sach lage to draft: true ko false kar do. Kuch badalna ho to batao. -->
 
 For almost three years I built and ranked websites. More than a hundred of them, across car rentals, real estate, clinics and local services. Some days our networks brought in close to a hundred phone calls.
 

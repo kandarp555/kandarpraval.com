@@ -15,7 +15,7 @@ const crumbs = [{ name: t.crumb, path }];
 ---
 <Base lang={lang} alternates={alts('/contact')} rawTitle={lang !== 'en'} title={t.title} description={t.desc}
   schema={[breadcrumbSchema(crumbs), { '@type': 'ContactPage', url: new URL(path, SITE.url).toString(), mainEntity: { '@id': `${SITE.url}/#person` } }]}>
-  <PageHeader eyebrow={t.eyebrow} title={t.h1} lead={t.lead} crumbs={crumbs} />
+  <PageHeader lang={lang} eyebrow={t.eyebrow} title={t.h1} lead={t.lead} crumbs={crumbs} />
   <section class="section">
     <div class="container grid grid-2">
       <div class="card">

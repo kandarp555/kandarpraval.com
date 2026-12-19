@@ -1,20 +1,23 @@
 ---
 /** Har inner page ka top: breadcrumb + eyebrow + H1 + intro. Breadcrumb schema bhi yahin se. */
+import { UI } from '@/i18n/ui';
+import { LANGS, type Lang } from '@/i18n/langs';
 interface Props {
+  lang?: Lang;
   eyebrow?: string;
   title: string;
   lead?: string;
   crumbs?: { name: string; path: string }[];
   tone?: 'life' | 'work' | 'lab';
 }
-const { eyebrow, title, lead, crumbs = [], tone } = Astro.props;
+const { eyebrow, title, lead, crumbs = [], tone, lang = 'en' } = Astro.props;
 ---
 <section class={`page-header ${tone ?? ''}`}>
   <div class="container">
     {crumbs.length > 0 && (
       <nav aria-label="Breadcrumb" class="crumbs">
         <ol>
-          <li><a href="/">Home</a></li>
+          <li><a href={LANGS[lang].home}>{UI[lang].home}</a></li>
           {crumbs.map((c, i) => (
             <li>{i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.path}>{c.name}</a>}</li>
           ))}

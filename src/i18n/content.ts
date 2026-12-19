@@ -7,7 +7,7 @@ import type { Lang } from './langs';
 
 type LocalText = {
   meta: { homeTitle: string; homeDesc: string; aboutTitle: string; aboutDesc: string };
-  ui: { workCta: string; storyCta: string; next: string; contactCta: string; englishNote: string; inShort: string; timeline: string };
+  ui: { workCta: string; storyCta: string; cv: string; next: string; contactCta: string; englishNote: string; inShort: string; timeline: string };
   home: {
     eyebrow: string; name: string; line: string; lead: string;
     meta: [string, string][];
@@ -33,6 +33,7 @@ export const T: Record<Exclude<Lang, 'en'>, LocalText> = {
     ui: {
       workCta: 'मेरा काम देखें',
       storyCta: 'मेरी कहानी पढ़ें →',
+      cv: 'CV डाउनलोड करें ↓',
       next: 'आगे',
       contactCta: 'संपर्क करें',
       englishNote: 'पूरी जानकारी, केस स्टडी और लेख अंग्रेज़ी में हैं।',
@@ -88,6 +89,7 @@ export const T: Record<Exclude<Lang, 'en'>, LocalText> = {
     ui: {
       workCta: 'મારું કામ જુઓ',
       storyCta: 'મારી વાર્તા વાંચો →',
+      cv: 'CV ડાઉનલોડ કરો ↓',
       next: 'આગળ',
       contactCta: 'સંપર્ક કરો',
       englishNote: 'સંપૂર્ણ માહિતી, કેસ સ્ટડી અને લેખ અંગ્રેજીમાં છે.',

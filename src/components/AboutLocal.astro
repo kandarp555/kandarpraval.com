@@ -17,7 +17,7 @@ const crumbs = [{ name: t.meta.aboutTitle, path }];
 ---
 <Base rawTitle title={t.meta.aboutTitle} description={t.meta.aboutDesc} type="profile" lang={lang} alternates={alternates} progress
   schema={[profilePageSchema(path), breadcrumbSchema(crumbs)]} next={{ label: t.ui.workCta, href: lp(lang, '/work') }}>
-  <PageHeader title={t.about.title} lead={t.about.lead} />
+  <PageHeader lang={lang} title={t.about.title} lead={t.about.lead} />
   <section class="section">
     <div class="container grid-a">
       <aside class="side"><Portrait size={320} eager /></aside>

@@ -14,11 +14,11 @@ const crumbs = [{ name: t.crumb, path: lp(lang, '/life') }];
 const writings = await getWritings();
 ---
 <Base lang={lang} alternates={alts('/life')} rawTitle={lang !== 'en'} next={{ label: t.next, href: '/lab' }} title={t.title} description={t.desc} schema={[breadcrumbSchema(crumbs)]}>
-  <PageHeader tone="life" eyebrow={t.eyebrow} title={t.h1} lead={t.lead} crumbs={crumbs} />
+  <PageHeader lang={lang} tone="life" eyebrow={t.eyebrow} title={t.h1} lead={t.lead} crumbs={crumbs} />
 
   <section class="section">
     <div class="container grid grid-3">
-      {t.doors.map((d) => <a href={d.href} class="card door"><h2>{d.title}</h2><p class="muted">{d.text}</p></a>)}
+      {t.doors.map((d) => <a href={lp(lang, d.href)} class="card door"><h2>{d.title}</h2><p class="muted">{d.text}</p></a>)}
     </div>
   </section>
 

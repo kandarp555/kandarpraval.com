@@ -96,6 +96,7 @@ export const LIFE = {
     lead: 'Work shows what I can do. This side shows why, and how my mind works when nobody is grading it.',
     doors: [
       { href: '/life/philosophy', title: 'Philosophy', text: 'The few principles I actually live and work by.' },
+      { href: '/life/trading-journey', title: 'Trading journey', text: 'Rule-based systems, no emotion, and the daily fight with the ego. Journey only, no tips.' },
       { href: '#thoughts', title: 'Thoughts', text: 'Essays and notes on work, creativity, Gujarat, travel and building things.' },
     ],
     beyondH: 'Beyond work', beyondP: "I believe I can learn almost anything with practice and time. A few things I've given that time to:",
@@ -117,6 +118,7 @@ export const LIFE = {
     lead: 'काम दिखाता है कि मैं क्या कर सकता हूँ। ये हिस्सा दिखाता है क्यों, और जब कोई नंबर नहीं दे रहा होता तब मेरा मन कैसे काम करता है।',
     doors: [
       { href: '/life/philosophy', title: 'दर्शन', text: 'वो कुछ सिद्धांत जिन पर मैं सच में जीता और काम करता हूँ।' },
+      { href: '/life/trading-journey', title: 'ट्रेडिंग का सफ़र', text: 'नियमों पर बने सिस्टम, बिना भावना के, और अहंकार से रोज़ की लड़ाई। सिर्फ़ सफ़र, कोई टिप्स नहीं।' },
       { href: '#thoughts', title: 'विचार', text: 'काम, रचनात्मकता, गुजरात, यात्रा और चीज़ें बनाने पर लेख।' },
     ],
     beyondH: 'काम के अलावा', beyondP: 'मुझे विश्वास है कि अभ्यास और समय से मैं लगभग कुछ भी सीख सकता हूँ। कुछ चीज़ें जिन्हें मैंने वो समय दिया:',
@@ -138,6 +140,7 @@ export const LIFE = {
     lead: 'કામ બતાવે છે કે હું શું કરી શકું છું. આ ભાગ બતાવે છે કેમ, અને જ્યારે કોઈ માર્ક નથી આપતું ત્યારે મારું મન કેવી રીતે કામ કરે છે.',
     doors: [
       { href: '/life/philosophy', title: 'તત્વજ્ઞાન', text: 'એ થોડા સિદ્ધાંતો જેના પર હું ખરેખર જીવું અને કામ કરું છું.' },
+      { href: '/life/trading-journey', title: 'ટ્રેડિંગની સફર', text: 'નિયમો પર બનેલી સિસ્ટમ, લાગણી વગર, અને અહંકાર સાથેની રોજની લડાઈ. ફક્ત સફર, કોઈ ટિપ્સ નહીં.' },
       { href: '#thoughts', title: 'વિચારો', text: 'કામ, સર્જનાત્મકતા, ગુજરાત, પ્રવાસ અને વસ્તુઓ બનાવવા પર લેખ.' },
     ],
     beyondH: 'કામ સિવાય', beyondP: 'મને વિશ્વાસ છે કે અભ્યાસ અને સમયથી હું લગભગ કંઈ પણ શીખી શકું. થોડી વસ્તુઓ જેને મેં એ સમય આપ્યો:',

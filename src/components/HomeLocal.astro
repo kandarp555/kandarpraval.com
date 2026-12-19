@@ -18,7 +18,7 @@ const home = LANGS[lang].home;
         <p class="eyebrow">{t.home.eyebrow}</p>
         <h1>{t.home.name}<br /><em>{t.home.line}</em></h1>
         <p class="lead">{t.home.lead}</p>
-        <div class="cta"><a class="btn" href={lp(lang, '/work')}>{t.ui.workCta}</a><a class="ul" href={`${home}/about`}>{t.ui.storyCta}</a></div>
+        <div class="cta"><a class="btn" href={lp(lang, '/work')}>{t.ui.workCta}</a><a class="ul" href={`${home}/about`}>{t.ui.storyCta}</a><a class="ul" href="/cv/Kandarp-Raval-CV.pdf" download>{t.ui.cv}</a></div>
         <div class="meta">{t.home.meta.map(([b, s], i) => <span class={i === 0 ? 'av' : ''}><b>{b}</b> {s}</span>)}</div>
       </div>
       <div class="photo"><Portrait size={460} eager /></div>

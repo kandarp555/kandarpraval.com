@@ -13,6 +13,7 @@ export async function getStaticPaths() {
 
 const { item } = Astro.props;
 const { Content } = await render(item);
+const related = (await getWork()).filter((x) => x.id !== item.id);
 const path = `/work/${item.id}`;
 const crumbs = [{ name: 'Work', path: '/work' }, { name: item.data.title, path }];
 ---
@@ -35,6 +36,21 @@ const crumbs = [{ name: 'Work', path: '/work' }, { name: item.data.title, path }
   <section class="section">
     <article class="narrow prose"><InShort items={item.data.summary} /><Content /></article>
   </section>
+  {related.length > 0 && (
+    <section class="section band">
+      <div class="container">
+        <h2 class="rel-h">More case studies</h2>
+        <div class="grid grid-2" style="margin-top:1.5rem">
+          {related.map((r) => (
+            <a href={`/work/${r.id}`} class="card">
+              <h3 style="font-size:var(--step-1)">{r.data.title}</h3>
+              <p class="muted" style="margin-top:.5rem">{r.data.description}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 </Base>
 
 <style>

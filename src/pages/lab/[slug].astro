@@ -13,6 +13,7 @@ export async function getStaticPaths() {
 
 const { item } = Astro.props;
 const { Content } = await render(item);
+const related = (await getLab()).filter((x) => x.id !== item.id);
 const path = `/lab/${item.id}`;
 const crumbs = [{ name: 'Lab', path: '/lab' }, { name: item.data.title, path }];
 ---
@@ -22,4 +23,19 @@ const crumbs = [{ name: 'Lab', path: '/lab' }, { name: item.data.title, path }];
     {item.data.url && <p style="margin-top:1.25rem"><a class="btn" href={item.data.url} rel="nofollow noopener" target="_blank">Open {item.data.title} →</a></p>}
   </PageHeader>
   <section class="section"><article class="narrow prose"><InShort items={item.data.summary} /><Content /></article></section>
+  {related.length > 0 && (
+    <section class="section band">
+      <div class="container">
+        <h2 class="rel-h">More from the Lab</h2>
+        <div class="grid grid-2" style="margin-top:1.5rem">
+          {related.map((r) => (
+            <a href={`/lab/${r.id}`} class="card">
+              <h3 style="font-size:var(--step-1)">{r.data.title}</h3>
+              <p class="muted" style="margin-top:.5rem">{r.data.description}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 </Base>

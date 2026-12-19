@@ -8,7 +8,7 @@ export const LANGS: Record<Lang, { short: string; name: string; htmlLang: string
 };
 
 /** Jo pages teeno bhashaon mein bane hain. Naya translated page = yahan add karo. */
-export const TRANSLATED = ['/', '/about', '/work', '/life', '/contact'];
+export const TRANSLATED = ['/', '/about', '/work', '/life', '/contact', '/life/philosophy', '/faq', '/lab', '/now', '/life/trading-journey', '/media'];
 
 /** English path ko chuni hui bhasha ke path mein badlo (agar translated hai) */
 export function lp(lang: Lang, href: string): string {

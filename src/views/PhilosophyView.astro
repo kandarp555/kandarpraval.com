@@ -1,0 +1,94 @@
+---
+/** Philosophy - teeno bhashaon mein. KD: text yahin badlo. */
+import Base from '@/layouts/Base.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import { breadcrumbSchema, articleSchema } from '@/lib/schema';
+import { type Lang, lp, alts } from '@/i18n/langs';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const T = {
+  en: {
+    title: 'Philosophy - Walking Toward the Truth', life: 'Life', crumb: 'Philosophy', eyebrow: 'Life · Philosophy', h1: 'Walking toward the truth',
+    desc: 'Kandarp Raval\u2019s philosophy: walking toward the ultimate truth, asking \u201cWho am I?\u201d, and making the ego smaller. Learned from Vedanta, Buddha, Kabir and others.',
+    lead: 'Every tradition I\u2019ve learned from says the same thing in different words: know yourself, and walk the path of truth.',
+    quote: '\u201cWho am I? I may never fully answer it. But walking toward that answer is the most worthwhile way to live.\u201d',
+    storyH: 'How I found this path',
+    story: 'In 2022 I went through a heartbreak. Looking for a way through it, I started asking bigger questions: what is the truth of life, who am I, and why do we suffer? The answer I kept meeting was the ego. Most of our pain comes from it, and no one has ever fully pinned down what it is. That question has stayed with me ever since.',
+    principles: [
+      ['Walk toward the truth', 'For me, Krishna is the name of the ultimate truth. Life is the walk toward it: not a destination I have reached, but a direction I keep choosing.'],
+      ['Keep asking \u201cWho am I?\u201d', 'I don\u2019t have the final answer. But searching for it, honestly and without shortcuts, is the highest way to live that I know.'],
+      ['Make the ego smaller', 'Most of what blocks real joy is the ego: the need to look right, win, be seen. Cutting it down is daily work, and it is the work that matters most.'],
+      ['Be truthful in work too', 'The same rule applies at my desk: never invent results, verify before you publish. Small honest numbers beat big fake ones.'],
+    ],
+    learnH: 'Where I learned this',
+    teachers: ['Krishna', 'Vedanta and the Upanishads', 'Gautam Buddha', 'Kabir Saheb', 'J. Krishnamurti', 'Osho', 'Sadhguru', 'Acharya Prashant'],
+    next: 'Back to Life',
+  },
+  hi: {
+    title: 'दर्शन - सत्य की ओर चलना - कंदर्प रावल', life: 'जीवन', crumb: 'दर्शन', eyebrow: 'जीवन · दर्शन', h1: 'सत्य की ओर चलना',
+    desc: 'कंदर्प रावल का दर्शन: परम सत्य की ओर चलना, \u201cमैं कौन हूँ?\u201d पूछते रहना, और अहंकार को छोटा करना। वेदांत, बुद्ध, कबीर और दूसरों से सीखा।',
+    lead: 'जिन भी परंपराओं से मैंने सीखा, सब अलग शब्दों में एक ही बात कहती हैं: खुद को जानो, और सत्य के रास्ते पर चलो।',
+    quote: '\u201cमैं कौन हूँ? शायद इसका पूरा जवाब कभी न मिले। पर उस जवाब की ओर चलते रहना ही जीने का सबसे सार्थक तरीका है।\u201d',
+    storyH: 'ये रास्ता मुझे कैसे मिला',
+    story: '2022 में मेरा दिल टूटा। उससे निकलने का रास्ता ढूंढते हुए मैंने बड़े सवाल पूछने शुरू किए: जीवन का सत्य क्या है, मैं कौन हूँ, और हम दुखी क्यों होते हैं? हर बार जवाब में अहंकार मिला। हमारा ज़्यादातर दुख उसी से आता है, और आज तक कोई पूरी तरह नहीं बता पाया कि वो असल में है क्या। ये सवाल तब से मेरे साथ है।',
+    principles: [
+      ['सत्य की ओर चलो', 'मेरे लिए कृष्ण परम सत्य का नाम है। जीवन उसी की ओर चलना है: कोई मंज़िल नहीं जहाँ मैं पहुँच गया, बल्कि एक दिशा जिसे मैं रोज़ चुनता हूँ।'],
+      ['\u201cमैं कौन हूँ?\u201d पूछते रहो', 'मेरे पास आख़िरी जवाब नहीं है। पर उसे ईमानदारी से, बिना शॉर्टकट के ढूंढना ही जीने का सबसे ऊँचा तरीका है जो मैं जानता हूँ।'],
+      ['अहंकार को छोटा करो', 'असली आनंद के रास्ते में सबसे बड़ी रुकावट अहंकार है: सही दिखने, जीतने, दिखाई देने की चाह। इसे कम करना रोज़ का काम है, और यही सबसे ज़रूरी काम है।'],
+      ['काम में भी सच्चे रहो', 'यही नियम मेरे काम पर भी लागू है: नतीजे कभी गढ़ो मत, पब्लिश करने से पहले जाँचो। छोटे सच्चे आँकड़े बड़े झूठे आँकड़ों से बेहतर हैं।'],
+    ],
+    learnH: 'ये मैंने कहाँ से सीखा',
+    teachers: ['कृष्ण', 'वेदांत और उपनिषद', 'गौतम बुद्ध', 'कबीर साहेब', 'जे. कृष्णमूर्ति', 'ओशो', 'सद्गुरु', 'आचार्य प्रशांत'],
+    next: 'जीवन पर वापस',
+  },
+  gu: {
+    title: 'તત્વજ્ઞાન - સત્ય તરફ ચાલવું - કંદર્પ રાવલ', life: 'જીવન', crumb: 'તત્વજ્ઞાન', eyebrow: 'જીવન · તત્વજ્ઞાન', h1: 'સત્ય તરફ ચાલવું',
+    desc: 'કંદર્પ રાવલનું તત્વજ્ઞાન: પરમ સત્ય તરફ ચાલવું, \u201cહું કોણ છું?\u201d પૂછતા રહેવું, અને અહંકારને નાનો કરવો. વેદાંત, બુદ્ધ, કબીર અને બીજા પાસેથી શીખ્યો.',
+    lead: 'જે પણ પરંપરાઓમાંથી હું શીખ્યો, બધી અલગ શબ્દોમાં એક જ વાત કહે છે: પોતાને ઓળખો, અને સત્યના માર્ગે ચાલો.',
+    quote: '\u201cહું કોણ છું? કદાચ એનો પૂરો જવાબ ક્યારેય ન મળે. પણ એ જવાબ તરફ ચાલતા રહેવું એ જ જીવવાની સૌથી સાર્થક રીત છે.\u201d',
+    storyH: 'આ માર્ગ મને કેવી રીતે મળ્યો',
+    story: '2022માં મારું દિલ તૂટ્યું. એમાંથી બહાર આવવાનો રસ્તો શોધતાં મેં મોટા પ્રશ્નો પૂછવાના શરૂ કર્યા: જીવનનું સત્ય શું છે, હું કોણ છું, અને આપણે દુઃખી કેમ થઈએ છીએ? દર વખતે જવાબમાં અહંકાર મળ્યો. આપણું મોટા ભાગનું દુઃખ એમાંથી જ આવે છે, અને આજ સુધી કોઈ પૂરેપૂરું નથી કહી શક્યું કે એ ખરેખર શું છે. આ પ્રશ્ન ત્યારથી મારી સાથે છે.',
+    principles: [
+      ['સત્ય તરફ ચાલો', 'મારા માટે કૃષ્ણ પરમ સત્યનું નામ છે. જીવન એની તરફ ચાલવું છે: કોઈ મંઝિલ નહીં જ્યાં હું પહોંચી ગયો, પણ એક દિશા જેને હું રોજ પસંદ કરું છું.'],
+      ['\u201cહું કોણ છું?\u201d પૂછતા રહો', 'મારી પાસે છેલ્લો જવાબ નથી. પણ એને પ્રામાણિકતાથી, શૉર્ટકટ વગર શોધવો એ જ જીવવાની સૌથી ઊંચી રીત છે જે હું જાણું છું.'],
+      ['અહંકારને નાનો કરો', 'સાચા આનંદના રસ્તામાં સૌથી મોટો અવરોધ અહંકાર છે: સાચા દેખાવાની, જીતવાની, દેખાવાની ઇચ્છા. એને ઓછો કરવો રોજનું કામ છે, અને એ જ સૌથી જરૂરી કામ છે.'],
+      ['કામમાં પણ સાચા રહો', 'આ જ નિયમ મારા કામ પર પણ લાગુ પડે છે: પરિણામ ક્યારેય ઘડી ન કાઢો, પબ્લિશ કરતાં પહેલાં ચકાસો. નાના સાચા આંકડા મોટા ખોટા આંકડા કરતાં સારા છે.'],
+    ],
+    learnH: 'આ મેં ક્યાંથી શીખ્યું',
+    teachers: ['કૃષ્ણ', 'વેદાંત અને ઉપનિષદ', 'ગૌતમ બુદ્ધ', 'કબીર સાહેબ', 'જે. કૃષ્ણમૂર્તિ', 'ઓશો', 'સદ્ગુરુ', 'આચાર્ય પ્રશાંત'],
+    next: 'જીવન પર પાછા',
+  },
+}[lang];
+
+const path = lp(lang, '/life/philosophy');
+const crumbs = [{ name: T.life, path: lp(lang, '/life') }, { name: T.crumb, path }];
+---
+<Base lang={lang} alternates={alts('/life/philosophy')} rawTitle={lang !== 'en'} next={{ label: T.next, href: lp(lang, '/life') }} progress title={T.title} description={T.desc}
+  schema={[breadcrumbSchema(crumbs), articleSchema({ path, title: T.h1, description: T.desc, pubDate: new Date('2026-12-15'), updatedDate: new Date('2026-12-19') })]}>
+  <PageHeader lang={lang} eyebrow={T.eyebrow} title={T.h1} lead={T.lead} crumbs={crumbs} />
+  <section class="section">
+    <div class="narrow">
+      <blockquote class="pull">{T.quote}</blockquote>
+      <h2 class="learn first">{T.storyH}</h2>
+      <p class="story">{T.story}</p>
+      <ol class="principles">{T.principles.map(([h, b]) => <li><h2>{h}</h2><p>{b}</p></li>)}</ol>
+      <h2 class="learn">{T.learnH}</h2>
+      <p class="muted">{T.teachers.join(' · ')}</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .pull { font-family: var(--font-serif); font-style: italic; font-size: var(--step-2); line-height: 1.4; max-width: 30em; padding-bottom: var(--space-7); border-bottom: 1px solid var(--ink); }
+  :lang(hi) .pull, :lang(gu) .pull { font-family: var(--font-sans); font-style: normal; }
+  .principles { list-style: none; padding: 0; }
+  .principles li { padding-block: var(--space-6); border-bottom: 1px solid var(--line); }
+  .principles h2 { font-size: var(--step-2); }
+  .principles p { margin-top: var(--space-3); color: var(--ink-2); max-width: var(--measure); }
+  .learn { font-size: var(--step-1); margin-top: var(--space-7); }
+  .learn.first { margin-top: var(--space-6); }
+  .story { margin-top: var(--space-3); color: var(--ink-2); max-width: var(--measure); padding-bottom: var(--space-5); }
+  .learn + p { margin-top: var(--space-3); }
+</style>

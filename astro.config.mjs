@@ -19,7 +19,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       // noindex pages yahan bhi bahar rakho
-      filter: (page) => !['/404', '/life/trading-journey'].some((p) => page.includes(p)),
+      filter: (page) => !['/404'].some((p) => page.includes(p)),
       changefreq: 'weekly',
       lastmod: new Date(),
     }),

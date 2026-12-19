@@ -4,12 +4,12 @@
  * Jo padhna nahi chahta, wo bhi 10 second mein samajh jaye.
  * AI answer engines bhi aise saaf summary ko pasand karte hain.
  */
-interface Props { items: string[] }
-const { items } = Astro.props;
+interface Props { items: string[]; label?: string }
+const { items, label = 'In short' } = Astro.props;
 ---
 {items.length > 0 && (
-  <aside class="in-short" aria-label="In short">
-    <p class="label">In short</p>
+  <aside class="in-short" aria-label={label}>
+    <p class="label">{label}</p>
     <ul>{items.map((i) => <li>{i}</li>)}</ul>
   </aside>
 )}

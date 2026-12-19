@@ -23,6 +23,9 @@ export const GET: APIRoute = async () => {
 - [Lab](${u('/lab')}): products and experiments
 - [Now](${u('/now')}): current focus
 - [Contact](${u('/contact')}): ${PERSON.email}
+- [CV (PDF)](${u('/cv/Kandarp-Raval-CV.pdf')})
+- [FAQ](${u('/faq')})
+- Also in Hindi: ${u('/hi')} and Gujarati: ${u('/gu')}
 
 ## Writing
 ${pub(writings).map((w) => `- [${w.data.title}](${u(`/life/thoughts/${w.id}`)}): ${w.data.description}`).join('\n') || '- (coming soon)'}

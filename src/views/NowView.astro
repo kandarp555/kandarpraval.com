@@ -1,0 +1,23 @@
+---
+/** Now - teeno bhashaon mein. KD: har 2-4 hafte update karo, date bhi. */
+import Base from '@/layouts/Base.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import { breadcrumbSchema } from '@/lib/schema';
+import { type Lang, lp, alts } from '@/i18n/langs';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const M = {
+  en: { title: "Now - What I'm Focused On", desc: 'What Kandarp Raval is working on right now: current projects, learning and focus. Updated regularly.', crumb: 'Now', h1: "What I'm doing now", lead: 'A snapshot of where my time and attention go at the moment.', updated: 'Updated 19 December 2026',
+    items: ['Building kandarpraval.com in the open, as a live SEO case study.', 'Looking for a remote SEO or growth role with a small, serious team.', 'Getting Kalol King ready for its 1 January 2027 launch.', 'Translating this site into Hindi and Gujarati.'] },
+  hi: { title: 'अभी - मैं किस पर काम कर रहा हूँ - कंदर्प रावल', desc: 'कंदर्प रावल अभी किस पर काम कर रहे हैं: मौजूदा प्रोजेक्ट, सीखना और फ़ोकस। नियमित अपडेट।', crumb: 'अभी', h1: 'मैं अभी क्या कर रहा हूँ', lead: 'इस समय मेरा समय और ध्यान कहाँ जा रहा है।', updated: 'अपडेट: 19 दिसंबर 2026',
+    items: ['kandarpraval.com को पब्लिक में, एक लाइव SEO केस स्टडी की तरह बना रहा हूँ।', 'एक छोटी, गंभीर टीम के साथ रिमोट SEO या ग्रोथ रोल ढूंढ रहा हूँ।', 'कलोल किंग को 1 जनवरी 2027 के लॉन्च के लिए तैयार कर रहा हूँ।', 'इस साइट को हिंदी और गुजराती में ला रहा हूँ।'] },
+  gu: { title: 'હાલ - હું શેના પર કામ કરું છું - કંદર્પ રાવલ', desc: 'કંદર્પ રાવલ હાલ શેના પર કામ કરે છે: ચાલુ પ્રોજેક્ટ, શીખવું અને ફોકસ. નિયમિત અપડેટ.', crumb: 'હાલ', h1: 'હું હાલ શું કરું છું', lead: 'આ સમયે મારો સમય અને ધ્યાન ક્યાં જાય છે.', updated: 'અપડેટ: 19 ડિસેમ્બર 2026',
+    items: ['kandarpraval.comને પબ્લિકમાં, એક લાઇવ SEO કેસ સ્ટડીની જેમ બનાવું છું.', 'એક નાની, ગંભીર ટીમ સાથે રિમોટ SEO કે ગ્રોથ રોલ શોધું છું.', 'કલોલ કિંગને 1 જાન્યુઆરી 2027ના લૉન્ચ માટે તૈયાર કરું છું.', 'આ સાઇટને હિન્દી અને ગુજરાતીમાં લાવું છું.'] },
+}[lang];
+const crumbs = [{ name: M.crumb, path: lp(lang, '/now') }];
+---
+<Base lang={lang} alternates={alts('/now')} rawTitle={lang !== 'en'} title={M.title} description={M.desc} schema={[breadcrumbSchema(crumbs)]}>
+  <PageHeader lang={lang} eyebrow={M.updated} title={M.h1} lead={M.lead} crumbs={crumbs} />
+  <section class="section"><div class="narrow prose"><ul>{M.items.map((n) => <li>{n}</li>)}</ul></div></section>
+</Base>
