@@ -20,7 +20,7 @@ const isActive = (href: string) => path.startsWith(href.split('#')[0]) && href !
     <a href={homeHref} class="logo" aria-label={`${SITE.name} - home`}>{SITE.name}<i aria-hidden="true"></i></a>
 
     <nav class="desktop" aria-label="Main">
-      {nav.map((item) => <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>)}
+      {nav.map((item) => <Fragment><a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>{' '}</Fragment>)}
       <a href={lp(lang, '/contact')} class="ct ul">{CONTACT_L[lang]} ↗</a>
       <span class="langs">{langLinks.map((l) => <a href={l.href} data-lang={l.k} hreflang={LANGS[l.k].htmlLang} aria-current={l.k === lang ? 'true' : undefined}>{l.label}</a>)}</span>
     </nav>
@@ -31,7 +31,7 @@ const isActive = (href: string) => path.startsWith(href.split('#')[0]) && href !
     <details class="mobile">
       <summary aria-label="Menu">Menu</summary>
       <nav aria-label="Mobile">
-        {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+        {nav.map((item) => <Fragment><a href={item.href}>{item.label}</a>{' '}</Fragment>)}
         <a href={lp(lang, '/contact')}>{CONTACT_L[lang]} ↗</a>
       </nav>
     </details>

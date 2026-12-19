@@ -19,8 +19,8 @@ const label = (url: string) => {
     <div class="fl">
       <span>© {year} {SITE.name} · {u.legal}</span>
       <nav aria-label="Footer">
-        {PERSON.sameAs.map((url) => <a href={url} rel="me noopener" target="_blank">{label(url)}</a>)}
-        {FOOTER_LINKS.map((n) => <a href={lp(lang, n.href)}>{u.links[n.href] ?? n.label}</a>)}
+        {PERSON.sameAs.map((url) => <Fragment><a href={url} rel="me noopener" target="_blank">{label(url)}</a>{' '}</Fragment>)}
+        {FOOTER_LINKS.map((n) => <Fragment><a href={lp(lang, n.href)}>{u.links[n.href] ?? n.label}</a>{' '}</Fragment>)}
       </nav>
     </div>
   </div>

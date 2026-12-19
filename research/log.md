@@ -14,3 +14,9 @@ Format: `YYYY-MM-DD | type | what happened`. Types: ACTION (something I changed)
 - 2026-12-20 | OBSERVE | Live check: those pages now return `index, follow` with a clean canonical URL.
 - 2026-12-20 | ACTION | Clicked "Validate fix" in Search Console. Measuring how many days Google takes to re-crawl and accept them (RQ1).
 - 2026-12-20 | LEARN | Google discovers a new domain within a day or two even without a sitemap. Keeping a site on `noindex` while building is safe, but the first crawl gets recorded and must be validated later.
+- 2026-12-20 | OBSERVE | **~4.5 hours after sitemap submission** (19 Dec 20:11 to 20 Dec 00:52 IST): `site:kandarpraval.com` shows 5 indexed pages, including the Hindi and Gujarati homepages.
+- 2026-12-20 | OBSERVE | Google search "Kandarp Raval": kandarpraval.com is the **first organic result**, with title, description and portrait thumbnail as written. At least 4 other people share the name (biotech leader in the US, a poet/host, an assistant professor, a government PA).
+- 2026-12-20 | OBSERVE | Google **AI Overview** lists several people named Kandarp Raval and puts "SEO specialist, Kalol, Gujarat" **first**, citing kandarpraval.com.
+- 2026-12-20 | OBSERVE | Google Images for the name already shows the site's portrait and the FAQ preview image, marked "4 hours ago".
+- 2026-12-20 | LEARN | RQ1 hypothesis (homepage in 2-7 days) was wrong: it took hours. Likely helped by a clean sitemap, fast static pages, and Google having already crawled the domain during the noindex phase.
+- 2026-12-20 | OBSERVE | Hindi homepage snippet pulled footer text with no spaces between links ("LinkedInGitHubInstagramYouTube..."). Fix: real spaces between menu and footer links.
