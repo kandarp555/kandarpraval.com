@@ -29,7 +29,7 @@ export const SITE = {
  */
 export const PERSON = {
   name: 'Kandarp Raval',
-  alternateName: ['KD', 'Kandarp'],
+  alternateName: ['KD', 'Kandarp', 'कंदर्प रावल', 'કંદર્પ રાવલ'],
   givenName: 'Kandarp',
   familyName: 'Raval',
   jobTitle: 'SEO Specialist',

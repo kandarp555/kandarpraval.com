@@ -1,0 +1,68 @@
+---
+/** Hindi / Gujarati homepage. Text: src/i18n/content.ts */
+import Base from '@/layouts/Base.astro';
+import Portrait from '@/components/Portrait.astro';
+import { T } from '@/i18n/content';
+import { LANGS } from '@/i18n/langs';
+
+interface Props { lang: 'hi' | 'gu' }
+const { lang } = Astro.props;
+const t = T[lang];
+const alternates = { en: '/', hi: '/hi', gu: '/gu' };
+const home = LANGS[lang].home;
+---
+<Base title={t.meta.homeTitle} rawTitle description={t.meta.homeDesc} lang={lang} alternates={alternates} next={{ label: t.ui.storyCta.replace(' →', ''), href: `${home}/about` }}>
+  <section class="hero">
+    <div class="container hg">
+      <div>
+        <p class="eyebrow">{t.home.eyebrow}</p>
+        <h1>{t.home.name}<br /><em>{t.home.line}</em></h1>
+        <p class="lead">{t.home.lead}</p>
+        <div class="cta"><a class="btn" href="/work">{t.ui.workCta}</a><a class="ul" href={`${home}/about`}>{t.ui.storyCta}</a></div>
+        <div class="meta">{t.home.meta.map(([b, s], i) => <span class={i === 0 ? 'av' : ''}><b>{b}</b> {s}</span>)}</div>
+      </div>
+      <div class="photo"><Portrait size={460} eager /></div>
+    </div>
+  </section>
+
+  <div class="container nums">
+    {t.home.numbers.map(([b, s]) => <div><b>{b}</b><span>{s}</span></div>)}
+  </div>
+
+  <section class="section band">
+    <div class="container duo">
+      {t.home.paths.map((p) => (
+        <a href={p.href}>
+          <p class="eyebrow">{p.label}</p>
+          <h2>{p.title}</h2>
+          <p>{p.text}</p>
+          <span class="go">→</span>
+        </a>
+      ))}
+    </div>
+    <p class="container muted small" style="margin-top:2rem">{t.ui.englishNote}</p>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-block: clamp(3rem, 7vw, 6rem) clamp(3rem, 6vw, 5rem); }
+  .hg { display: grid; gap: clamp(2.5rem, 5vw, 5rem); align-items: end; }
+  @media (min-width: 900px) { .hg { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } }
+  h1 { margin-top: 1.25rem; font-size: clamp(2.2rem, 1.5rem + 3vw, 3.8rem); }
+  .lead { margin-top: 1.75rem; }
+  .cta { display: flex; flex-wrap: wrap; gap: 1.75rem; align-items: center; margin-top: 2.5rem; font-weight: 500; }
+  .meta { display: flex; flex-wrap: wrap; gap: .6rem 2rem; margin-top: 2.5rem; font-size: .92rem; color: var(--ink-2); }
+  .meta b { font-weight: 500; color: var(--ink); }
+  .av::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-right: .5rem; vertical-align: 1px; }
+  .nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); border-block: 1px solid var(--line); }
+  .nums div { padding: 2rem 1.5rem 2rem 0; }
+  .nums b { display: block; font-size: clamp(2rem, 1.6rem + 1.4vw, 2.8rem); font-weight: 500; letter-spacing: -.03em; line-height: 1; }
+  .nums span { display: block; margin-top: .6rem; font-size: .92rem; color: var(--ink-2); }
+  .duo { display: grid; gap: 2.5rem; }
+  @media (min-width: 860px) { .duo { grid-template-columns: 1fr 1fr; } }
+  .duo a { display: block; border-top: 1px solid var(--ink); padding-top: 1.25rem; }
+  .duo h2 { margin-top: .75rem; }
+  .duo a > p:not(.eyebrow) { color: var(--ink-2); margin-top: .75rem; }
+  .duo .go { display: inline-block; margin-top: 1rem; font-size: 1.4rem; }
+  .duo a:hover h2, .duo a:hover .go { color: var(--accent); }
+</style>

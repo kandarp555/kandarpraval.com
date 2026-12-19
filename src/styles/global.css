@@ -7,6 +7,9 @@
 
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/newsreader/wght-italic.css';
+/* Hindi + Gujarati fonts: sirf tab download hote hain jab page pe wo akshar hon (unicode-range) */
+@import '@fontsource-variable/noto-sans-devanagari';
+@import '@fontsource-variable/noto-sans-gujarati';
 
 :root {
   /* Light only — research: dark text on light bg = better legibility & proofreading.
@@ -27,7 +30,7 @@
   --sage: var(--ink); --sage-soft: var(--soft);
   --indigo: var(--ink); --indigo-soft: var(--soft);
 
-  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Inter Variable', 'Noto Sans Devanagari Variable', 'Noto Sans Gujarati Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-serif: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
 
   --step--1: 0.875rem;
@@ -151,3 +154,8 @@ a.card:hover h2, a.card:hover h3 { color: var(--accent); }
 .next-page a { display: flex; flex-direction: column; gap: .3rem; padding-block: var(--space-6); border-top: 1px solid var(--ink); }
 .next-page .t { font-size: var(--step-3); font-weight: 500; letter-spacing: -.025em; }
 .next-page a:hover .t { color: var(--accent); }
+
+/* Hindi/Gujarati: matras ke liye thodi zyada line-height, aur italic serif nahi (in scripts mein italic nahi hota) */
+:lang(hi), :lang(gu) { line-height: 1.8; }
+:lang(hi) h1, :lang(gu) h1, :lang(hi) h2, :lang(gu) h2 { line-height: 1.3; letter-spacing: 0; }
+:lang(hi) h1 em, :lang(gu) h1 em, :lang(hi) h2 em, :lang(gu) h2 em { font-family: var(--font-sans); font-style: normal; }

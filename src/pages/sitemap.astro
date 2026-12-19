@@ -13,7 +13,7 @@ const groups = [
   { name: 'Work', links: [['Skills & experience', '/work'], ['Every website I worked on', '/work/archive'], ['This site, measured live', '/work/this-site'], ...live(work).map((w) => [w.data.title, `/work/${w.id}`])] },
   { name: 'Life', links: [['Life overview', '/life'], ['Philosophy', '/life/philosophy'], ['Trading journey', '/life/trading-journey'], ...live(writing).map((w) => [w.data.title, `/life/thoughts/${w.id}`])] },
   { name: 'Lab', links: [['All projects', '/lab'], ...live(lab).map((l) => [l.data.title, `/lab/${l.id}`])] },
-  { name: 'More', links: [['Now', '/now'], ['Photos & media kit', '/media'], ['FAQ', '/faq'], ['RSS feed', '/rss.xml']] },
+  { name: 'More', links: [['Now', '/now'], ['Photos & media kit', '/media'], ['FAQ', '/faq'], ['RSS feed', '/rss.xml'], ['हिंदी: होम', '/hi'], ['हिंदी: मेरे बारे में', '/hi/about'], ['ગુજરાતી: હોમ', '/gu'], ['ગુજરાતી: મારા વિશે', '/gu/about']] },
 ] as { name: string; links: string[][] }[];
 
 const crumbs = [{ name: 'Sitemap', path: '/sitemap' }];

@@ -1,0 +1,59 @@
+---
+/** Hindi / Gujarati About page. Text: src/i18n/content.ts */
+import Base from '@/layouts/Base.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Portrait from '@/components/Portrait.astro';
+import { T } from '@/i18n/content';
+import { LANGS } from '@/i18n/langs';
+import { profilePageSchema, breadcrumbSchema } from '@/lib/schema';
+
+interface Props { lang: 'hi' | 'gu' }
+const { lang } = Astro.props;
+const t = T[lang];
+const home = LANGS[lang].home;
+const path = `${home}/about`;
+const alternates = { en: '/about', hi: '/hi/about', gu: '/gu/about' };
+const crumbs = [{ name: t.meta.aboutTitle, path }];
+---
+<Base title={t.meta.aboutTitle} description={t.meta.aboutDesc} type="profile" lang={lang} alternates={alternates} progress
+  schema={[profilePageSchema(path), breadcrumbSchema(crumbs)]} next={{ label: t.ui.workCta, href: '/work' }}>
+  <PageHeader title={t.about.title} lead={t.about.lead} />
+  <section class="section">
+    <div class="container grid-a">
+      <aside class="side"><Portrait size={320} eager /></aside>
+      <article class="prose">
+        <aside class="in-short" aria-label={t.ui.inShort}>
+          <p class="label">{t.ui.inShort}</p>
+          <ul>{t.about.inShort.map((i) => <li>{i}</li>)}</ul>
+        </aside>
+        {t.about.sections.map((s) => (
+          <Fragment>
+            <h2>{s.h}</h2>
+            {s.p.map((para) => <p>{para}</p>)}
+          </Fragment>
+        ))}
+        <p><a href="/contact">{t.ui.contactCta} →</a></p>
+      </article>
+    </div>
+  </section>
+  <section class="section">
+    <div class="narrow">
+      <h2>{t.ui.timeline}</h2>
+      <ol class="timeline">{t.about.timeline.map(([w, x]) => <li><span class="when">{w}</span><span>{x}</span></li>)}</ol>
+      <p class="muted small" style="margin-top:2rem">{t.ui.englishNote}</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .grid-a { display: grid; gap: var(--space-7); }
+  @media (min-width: 900px) { .grid-a { grid-template-columns: 320px 1fr; } .side { position: sticky; top: 90px; align-self: start; } }
+  .in-short { background: var(--soft); padding: var(--space-5) var(--space-6); }
+  .in-short .label { font-size: var(--step--1); font-weight: 600; color: var(--accent); }
+  .in-short ul { list-style: none; padding: 0; margin-top: var(--space-3); display: grid; gap: .6rem; }
+  .in-short li { font-weight: 500; }
+  .timeline { list-style: none; padding: 0; margin-top: var(--space-5); border-top: 1px solid var(--ink); }
+  .timeline li { display: grid; gap: .25rem; padding-block: var(--space-4); border-bottom: 1px solid var(--line); }
+  @media (min-width: 700px) { .timeline li { grid-template-columns: 9rem 1fr; gap: var(--space-5); } }
+  .when { font-weight: 500; color: var(--ink-3); font-size: var(--step--1); }
+</style>

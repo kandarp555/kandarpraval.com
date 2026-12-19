@@ -9,6 +9,7 @@ import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import { SITE } from '@/site.config';
 import { graph, personSchema, websiteSchema } from '@/lib/schema';
+import { LANGS, type Lang } from '@/i18n/langs';
 
 interface Props {
   title: string;              // page title (brand automatic jud jayega)
@@ -22,6 +23,8 @@ interface Props {
   rawTitle?: boolean;         // true = title as-is (homepage)
   next?: { label: string; href: string }; // page ke end mein 'Next' link
   progress?: boolean;         // lambe pages pe upar reading progress line
+  lang?: Lang;                // 'en' | 'hi' | 'gu'
+  alternates?: Partial<Record<Lang, string>>; // same page in other languages (hreflang)
 }
 
 const {
@@ -36,7 +39,10 @@ const {
   rawTitle = false,
   next,
   progress = false,
+  lang = 'en',
+  alternates = {},
 } = Astro.props;
+const L = LANGS[lang];
 
 const fullTitle = rawTitle ? title : `${title} — ${SITE.name}`;
 const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', SITE.url).toString();
@@ -44,7 +50,7 @@ const ogImage = new URL(image, SITE.url).toString();
 const jsonLd = graph(personSchema(), websiteSchema(), ...schema);
 ---
 <!doctype html>
-<html lang="en-IN">
+<html lang={L.htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -58,7 +64,9 @@ const jsonLd = graph(personSchema(), websiteSchema(), ...schema);
     <!-- Open Graph (WhatsApp, LinkedIn, Facebook preview) -->
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={SITE.name} />
-    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:locale" content={L.ogLocale} />
+    {Object.entries(alternates).map(([k, path]) => <link rel="alternate" hreflang={LANGS[k as Lang].htmlLang} href={new URL(path!, SITE.url).toString()} />)}
+    {alternates.en && <link rel="alternate" hreflang="x-default" href={new URL(alternates.en, SITE.url).toString()} />}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -82,7 +90,7 @@ const jsonLd = graph(personSchema(), websiteSchema(), ...schema);
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     {progress && <div class="read-progress" aria-hidden="true"></div>}
-    <Header />
+    <Header lang={lang} alternates={alternates} />
     <main id="main">
       <slot />
     </main>
