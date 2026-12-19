@@ -1,5 +1,5 @@
 /**
- * /llms.txt — AI assistants ke liye site ka saaf summary (emerging standard).
+ * /llms.txt - AI assistants ke liye site ka saaf summary (emerging standard).
  * Isse AI models ko ek jagah sahi facts milte hain: kaun, kya, kahan, links.
  */
 import type { APIRoute } from 'astro';

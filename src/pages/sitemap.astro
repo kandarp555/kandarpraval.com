@@ -1,5 +1,5 @@
 ---
-/** HTML sitemap — insaan ke liye poori site ek nazar mein. (Google ke liye XML: /sitemap-index.xml) */
+/** HTML sitemap - insaan ke liye poori site ek nazar mein. (Google ke liye XML: /sitemap-index.xml) */
 import Base from '@/layouts/Base.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import { breadcrumbSchema } from '@/lib/schema';
@@ -18,7 +18,7 @@ const groups = [
 
 const crumbs = [{ name: 'Sitemap', path: '/sitemap' }];
 ---
-<Base title="Sitemap — every page" description="Every page on kandarpraval.com in one place: Kandarp Raval's work, case studies, life, philosophy, Lab projects and contact." schema={[breadcrumbSchema(crumbs)]}>
+<Base title="Sitemap - every page" description="Every page on kandarpraval.com in one place: Kandarp Raval's work, case studies, life, philosophy, Lab projects and contact." schema={[breadcrumbSchema(crumbs)]}>
   <PageHeader eyebrow="Sitemap" title="Every page, in one place" crumbs={crumbs} />
   <section class="section">
     <div class="container cols">

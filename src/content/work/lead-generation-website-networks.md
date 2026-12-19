@@ -3,11 +3,11 @@ title: Building lead generation website networks
 description: "How I built and ran networks of 30+ websites each in car rentals, real estate, rehab and plumbing, turning organic search into inbound calls."
 pubDate: 2026-12-15
 role: Digital Marketing & Growth Executive, NoovaTek
-period: 2023 – 2026
+period: 2023-2026
 skills: [Local SEO, Multi-site management, Content, Google Search Console, Call quality]
 results:
   - { label: "Inbound calls per day across the networks, at peak", value: "~100", source: "Call reports, NoovaTek" }
-  - { label: "Websites built and managed", value: "100+", source: "Project records, 2023–2026" }
+  - { label: "Websites built and managed", value: "100+", source: "Project records, 2023-2026" }
   - { label: "Car rental sites in one network (CarRentals91)", value: "30+", source: "Project records" }
   - { label: "Real estate sites in one network (BrokerSampark)", value: "30+", source: "Project records" }
 order: 1

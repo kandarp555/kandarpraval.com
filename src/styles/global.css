@@ -1,8 +1,8 @@
 /* ─────────────────────────────────────────────────────────────
-   DESIGN SYSTEM — "Editorial / Saatvik"
+   DESIGN SYSTEM - "Editorial / Saatvik"
    Typography + whitespace + hairlines. No boxes, no shadows, no pills.
-   Ek hi accent (sindoor) — sirf dot, hover aur zaroori jagah.
-   Saare tokens yahin — ek jagah badlo, poori site badle.
+   Ek hi accent (sindoor) - sirf dot, hover aur zaroori jagah.
+   Saare tokens yahin - ek jagah badlo, poori site badle.
    ───────────────────────────────────────────────────────────── */
 
 @import '@fontsource-variable/inter';
@@ -12,7 +12,7 @@
 @import '@fontsource-variable/noto-sans-gujarati';
 
 :root {
-  /* Light only — research: dark text on light bg = better legibility & proofreading.
+  /* Light only - research: dark text on light bg = better legibility & proofreading.
      Off-white (not pure #fff) + near-black (not #000) = kam glare, lambi reading. */
   color-scheme: light;
   --bg: #fbfaf7;
@@ -23,7 +23,7 @@
   --line: #e6e4dd;
   --accent: #c2361b;   /* sindoor */
 
-  /* purane naam — compatibility ke liye, sab neutral */
+  /* purane naam - compatibility ke liye, sab neutral */
   --surface: var(--bg);
   --surface-2: var(--soft);
   --accent-soft: var(--soft);
@@ -34,7 +34,7 @@
   --font-serif: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
 
   --step--1: 0.875rem;
-  --step-0: 1.125rem;   /* 18px body — bada text = tez reading */
+  --step-0: 1.125rem;   /* 18px body - bada text = tez reading */
   --step-1: clamp(1.1rem, 1rem + 0.5vw, 1.35rem);
   --step-2: clamp(1.35rem, 1.15rem + 0.8vw, 1.8rem);
   --step-3: clamp(1.5rem, 1.2rem + 1vw, 2.1rem);
@@ -81,11 +81,11 @@ p { text-wrap: pretty; }
 .ul { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .25s; }
 .ul:hover { background-size: 100% 1px; }
 
-/* "card" ab box nahi — sirf ek hairline ke neeche content */
+/* "card" ab box nahi - sirf ek hairline ke neeche content */
 .card { display: block; border-top: 1px solid var(--ink); padding-top: var(--space-5); }
 a.card:hover h2, a.card:hover h3 { color: var(--accent); }
 
-/* "tag" ab pill nahi — chhota meta text */
+/* "tag" ab pill nahi - chhota meta text */
 .tag { font-size: var(--step--1); color: var(--ink-3); }
 
 .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .85rem 1.4rem; border-radius: 999px; font-weight: 500; font-size: .95rem; background: var(--ink); color: var(--bg); border: 1px solid var(--ink); }
@@ -93,7 +93,7 @@ a.card:hover h2, a.card:hover h3 { color: var(--accent); }
 .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
 .btn.ghost:hover { border-color: var(--ink); }
 
-/* Index list — rows with hairlines (work, writing) */
+/* Index list - rows with hairlines (work, writing) */
 .index { list-style: none; padding: 0; border-top: 1px solid var(--ink); }
 .index a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-5); align-items: baseline; padding: var(--space-5) 0; border-bottom: 1px solid var(--line); transition: padding .25s, color .25s; }
 .index a:hover { padding-inline: .75rem; color: var(--accent); }
@@ -149,7 +149,7 @@ a.card:hover h2, a.card:hover h3 { color: var(--accent); }
 }
 @keyframes grow { to { transform: scaleX(1); } }
 
-/* 4. Har page ke end mein "Next" — visitor kabhi atakta nahi */
+/* 4. Har page ke end mein "Next" - visitor kabhi atakta nahi */
 .next-page { margin-top: var(--space-8); }
 .next-page a { display: flex; flex-direction: column; gap: .3rem; padding-block: var(--space-6); border-top: 1px solid var(--ink); }
 .next-page .t { font-size: var(--step-3); font-weight: 500; letter-spacing: -.025em; }

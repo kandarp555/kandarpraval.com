@@ -7,7 +7,7 @@ import { getWritings, fmtDate } from '@/lib/content';
 const crumbs = [{ name: 'Life', path: '/life' }, { name: 'Trading journey', path: '/life/trading-journey' }];
 const notes = (await getWritings()).filter((w) => w.data.category === 'trading');
 ---
-<Base next={{ label: 'Back to Life', href: '/life' }} progress title="Trading journey — lessons, not tips" description="Kandarp Raval's personal trading journey: what markets taught him about discipline, risk, emotion and patience. Personal reflections only, not financial advice." schema={[breadcrumbSchema(crumbs)]}>
+<Base next={{ label: 'Back to Life', href: '/life' }} progress title="Trading journey - lessons, not tips" description="Kandarp Raval's personal trading journey: what markets taught him about discipline, risk, emotion and patience. Personal reflections only, not financial advice." schema={[breadcrumbSchema(crumbs)]}>
   <PageHeader tone="life" eyebrow="Life · Trading" title="My trading journey" lead="What the market has taught me about discipline, risk and my own mind." crumbs={crumbs} />
 
   <section class="section">

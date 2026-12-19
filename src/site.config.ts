@@ -1,6 +1,6 @@
 /**
  * ─────────────────────────────────────────────────────────────
- *  SITE CONFIG — website ki "single source of truth"
+ *  SITE CONFIG - website ki "single source of truth"
  *  Naam, links, menu, social profiles: sab yahin se badlo.
  *  Har page, schema (Google ke liye) aur footer yahin se padhta hai.
  * ─────────────────────────────────────────────────────────────
@@ -10,20 +10,20 @@ export const SITE = {
   url: 'https://kandarpraval.com',
   name: 'Kandarp Raval',
   shortName: 'KD',
-  // Google title ke liye: "Kandarp Raval — <tagline>"
+  // Google title ke liye: "Kandarp Raval - <tagline>"
   tagline: 'SEO Specialist from Gujarat, India',
   description:
     'Kandarp Raval (KD) is an SEO specialist from Kalol, Gujarat. 100+ websites built and ranked, with up to 100 inbound calls a day from organic search.',
   locale: 'en_IN',
   lang: 'en',
-  twitterHandle: '', // e.g. '@kandarpraval' — khali chhodo agar nahi hai
+  twitterHandle: '', // e.g. '@kandarpraval' - khali chhodo agar nahi hai
   defaultOgImage: '/og/default.png',
   themeColor: '#FBFAF7',
   indexable: false, // content final hone pe true karna
 };
 
 /**
- * PERSON — ye data Google Knowledge Graph ko batata hai "Kandarp Raval kaun hai".
+ * PERSON - ye data Google Knowledge Graph ko batata hai "Kandarp Raval kaun hai".
  * sameAs mein SIRF wahi profiles daalo jo sach mein tumhare hain aur jinme
  * wapas kandarpraval.com ka link hai. Yahi sabse strong identity signal hai.
  */

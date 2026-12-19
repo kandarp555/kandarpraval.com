@@ -10,14 +10,14 @@ const schema = [profilePageSchema('/about'), breadcrumbSchema(crumbs)];
 
 const timeline = [
   { when: '2020', what: 'Finished school at Joyful International Learning Academy, Kalol.' },
-  { when: '2020 – 2024', what: 'B.Tech in Information & Communication Technology at Adani Institute of Infrastructure Engineering, Ahmedabad.' },
+  { when: '2020-2024', what: 'B.Tech in Information & Communication Technology at Adani Institute of Infrastructure Engineering, Ahmedabad.' },
   { when: 'Dec 2023', what: 'After twelve campus interviews, joined NoovaTek, a US-based startup, as Digital Marketing & Growth Executive.' },
-  { when: '2023 – 2026', what: 'Built and managed 100+ websites and several lead generation networks across 10+ industries.' },
+  { when: '2023-2026', what: 'Built and managed 100+ websites and several lead generation networks across 10+ industries.' },
   { when: 'Aug 2026', what: 'Moved on from NoovaTek.' },
   { when: 'Now', what: 'Freelancing in SEO, building this site in public, and looking for a remote SEO role.' },
 ];
 ---
-<Base alternates={{ en: '/about', hi: '/hi/about', gu: '/gu/about' }} next={{ label: 'See my work', href: '/work' }} progress title="About — Story, Education & Career" description="Who is Kandarp Raval? An SEO specialist from Kalol, Gujarat who built 100+ websites and lead generation networks. His story, education and work." type="profile" schema={schema}>
+<Base alternates={{ en: '/about', hi: '/hi/about', gu: '/gu/about' }} next={{ label: 'See my work', href: '/work' }} progress title="About - Story, Education & Career" description="Who is Kandarp Raval? An SEO specialist from Kalol, Gujarat who built 100+ websites and lead generation networks. His story, education and work." type="profile" schema={schema}>
   <PageHeader eyebrow="About" title="Hi, I'm Kandarp Raval" lead="Most people call me KD. I'm an SEO specialist from Kalol, Gujarat, and I learned SEO the hard way: on the ground, with real clients and real phone calls." crumbs={crumbs} />
 
   <section class="section">
@@ -27,14 +27,14 @@ const timeline = [
         <dl class="facts">
           <div><dt>Based in</dt><dd>Kalol, Gandhinagar, Gujarat</dd></div>
           <div><dt>Work</dt><dd>SEO · Lead generation · Websites</dd></div>
-          <div><dt>Education</dt><dd>B.Tech, ICT · Adani Institute of Infrastructure Engineering (2020–2024)</dd></div>
+          <div><dt>Education</dt><dd>B.Tech, ICT · Adani Institute of Infrastructure Engineering (2020-2024)</dd></div>
           <div><dt>Languages</dt><dd>Gujarati, Hindi, English</dd></div>
         </dl>
       </aside>
 
       <article class="prose">
         <InShort items={[
-          'SEO specialist from Kalol, Gujarat. B.Tech in ICT, Adani Institute (2020–2024).',
+          'SEO specialist from Kalol, Gujarat. B.Tech in ICT, Adani Institute (2020-2024).',
           'Almost three years at NoovaTek: 100+ websites, networks bringing ~100 calls a day.',
           'Now freelancing and open to a remote SEO role.',
         ]} />

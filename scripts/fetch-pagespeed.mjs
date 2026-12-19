@@ -3,7 +3,7 @@
  * PageSpeed Insights se live scores laake src/data/metrics.json update karta hai.
  * Use:  PSI_KEY=your_google_api_key npm run metrics
  * (Key free hai: Google Cloud Console → APIs → "PageSpeed Insights API" enable → API key)
- * Fail hone pe purana data jaisa tha waisa rehta hai — kabhi fake number nahi likhta.
+ * Fail hone pe purana data jaisa tha waisa rehta hai - kabhi fake number nahi likhta.
  */
 import { readFile, writeFile } from 'node:fs/promises';
 

@@ -8,7 +8,7 @@ const writings = (await getWritings()).slice(0, 4);
 const lab = (await getLab()).slice(0, 2);
 const cases = (await getWork()).slice(0, 3);
 
-// Key numbers — sirf verified facts. Badalna ho to yahin.
+// Key numbers - sirf verified facts. Badalna ho to yahin.
 const numbers = [
   ['2.5+', 'years of hands-on SEO'],
   ['100+', 'websites managed'],
@@ -16,7 +16,7 @@ const numbers = [
   ['~100', 'inbound calls a day at peak'],
 ];
 
-// Selected work — case study files aate hi wo yahan dikhenge, tab tak ye summary
+// Selected work - case study files aate hi wo yahan dikhenge, tab tak ye summary
 const fallbackWork = [
   { t: 'SEO for a lead-gen network', d: 'Car rentals and real estate, 60+ sites', y: 'In-house', href: '/work' },
   { t: 'Local SEO for healthcare', d: 'Hospitals, dentists, eye care', y: 'In-house', href: '/work' },
@@ -27,7 +27,7 @@ const workRows = [
   { t: 'kandarpraval.com', d: 'This site: speed, schema, rankings, live', y: '2026', href: '/work/this-site' },
 ];
 ---
-<Base alternates={{ en: '/', hi: '/hi', gu: '/gu' }} title={`${SITE.name} — ${SITE.tagline}`} rawTitle description={SITE.description}>
+<Base alternates={{ en: '/', hi: '/hi', gu: '/gu' }} title={`${SITE.name} - ${SITE.tagline}`} rawTitle description={SITE.description}>
   <section class="hero">
     <div class="container hg">
       <div>

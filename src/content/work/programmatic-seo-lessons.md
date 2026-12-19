@@ -3,7 +3,7 @@ title: What programmatic SEO taught me about quality
 description: "Generating lakhs of pages from templates taught me why Google rewards a few useful pages over thousands of near-duplicates."
 pubDate: 2026-12-15
 role: Digital Marketing & Growth Executive, NoovaTek
-period: 2023 – 2026
+period: 2023-2026
 skills: [Programmatic SEO, Canonicals, Indexing, Content quality]
 results: []
 order: 2

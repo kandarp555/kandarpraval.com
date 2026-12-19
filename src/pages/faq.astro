@@ -7,7 +7,7 @@ import { getFaq } from '@/lib/content';
 const faqs = await getFaq();
 const crumbs = [{ name: 'FAQ', path: '/faq' }];
 ---
-<Base title="FAQ — Who Is Kandarp Raval?" description="Frequently asked questions about Kandarp Raval (KD): who he is, where he's from, what he does and how to work with him." schema={[breadcrumbSchema(crumbs), faqSchema(faqs)]}>
+<Base title="FAQ - Who Is Kandarp Raval?" description="Frequently asked questions about Kandarp Raval (KD): who he is, where he's from, what he does and how to work with him." schema={[breadcrumbSchema(crumbs), faqSchema(faqs)]}>
   <PageHeader eyebrow="FAQ" title="Questions people ask" crumbs={crumbs} />
   <section class="section">
     <div class="narrow">
@@ -26,7 +26,7 @@ const crumbs = [{ name: 'FAQ', path: '/faq' }];
   summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
   summary::-webkit-details-marker { display: none; }
   summary::after { content: '+'; color: var(--accent); font-size: 1.4rem; line-height: 1; }
-  details[open] summary::after { content: '–'; }
+  details[open] summary::after { content: '-'; }
   h2 { font-size: var(--step-1); }
   p { margin-top: var(--space-3); color: var(--ink-2); max-width: var(--measure); }
 </style>

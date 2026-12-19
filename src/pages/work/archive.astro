@@ -1,6 +1,6 @@
 ---
 /**
- * WORK ARCHIVE — har domain jis pe KD ne content, SEO aur design ka kaam kiya.
+ * WORK ARCHIVE - har domain jis pe KD ne content, SEO aur design ka kaam kiya.
  * Data: src/data/archive.json
  * Link sirf tab dikhta hai jab "verified": true ho (KD ne khud check kiya ki
  * site live hai aur us pe abhi bhi uska kaam hai). Baaki sirf naam.
@@ -20,7 +20,7 @@ const groups = Object.entries(
 ).sort((a, b) => b[1].length - a[1].length);
 const live = items.filter((i) => i.verified).length;
 ---
-<Base next={{ label: 'Life beyond work', href: '/life' }} title="240 Websites I Worked On — Work Archive" description={`An archive of ${items.length} website domains Kandarp Raval worked on: content, SEO and design across healthcare, real estate, rentals, rehab and more.`} schema={[breadcrumbSchema(crumbs)]}>
+<Base next={{ label: 'Life beyond work', href: '/life' }} title="240 Websites I Worked On - Work Archive" description={`An archive of ${items.length} website domains Kandarp Raval worked on: content, SEO and design across healthcare, real estate, rentals, rehab and more.`} schema={[breadcrumbSchema(crumbs)]}>
   <PageHeader eyebrow="Work · Archive" title="Every website I worked on" lead={`${items.length} domains across ${groups.length} industries, built between 2023 and 2026. I wrote the content, did the SEO and handled the styling.`} crumbs={crumbs} />
 
   <section class="section">

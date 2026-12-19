@@ -26,5 +26,5 @@ export async function getFaq() {
 export const fmtDate = (d: Date) =>
   d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 
-/** Reading time — ~200 words/min */
+/** Reading time - ~200 words/min */
 export const readingTime = (body = '') => Math.max(1, Math.round(body.trim().split(/\s+/).length / 200));

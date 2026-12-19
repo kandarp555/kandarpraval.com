@@ -1,6 +1,6 @@
 ---
 /**
- * BASE LAYOUT — har page isi ke andar banta hai.
+ * BASE LAYOUT - har page isi ke andar banta hai.
  * Saara SEO (title, description, canonical, Open Graph, schema) yahin handle hota hai.
  * Page sirf title + description deta hai, baaki sab automatic.
  */
@@ -44,7 +44,7 @@ const {
 } = Astro.props;
 const L = LANGS[lang];
 
-const fullTitle = rawTitle ? title : `${title} — ${SITE.name}`;
+const fullTitle = rawTitle ? title : `${title} - ${SITE.name}`;
 const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', SITE.url).toString();
 const ogImage = new URL(image, SITE.url).toString();
 const jsonLd = graph(personSchema(), websiteSchema(), ...schema);
@@ -99,7 +99,7 @@ const jsonLd = graph(personSchema(), websiteSchema(), ...schema);
     {SITE.twitterHandle && <meta name="twitter:creator" content={SITE.twitterHandle} />}
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} — Writing`} href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} - Writing`} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

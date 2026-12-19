@@ -31,7 +31,7 @@ const workers = Array.from({ length: 10 }, async () => {
     const d = queue.shift();
     const r = await check(d);
     rows.push(r);
-    console.log(r[1].padEnd(5), d, r[3] ? `— ${r[3].slice(0, 60)}` : '');
+    console.log(r[1].padEnd(5), d, r[3] ? `- ${r[3].slice(0, 60)}` : '');
   }
 });
 await Promise.all(workers);

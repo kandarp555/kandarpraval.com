@@ -2,7 +2,7 @@
  * CONTENT COLLECTIONS
  * Har section ka content src/content/<collection>/ mein Markdown (.md) files hai.
  * Naya article = nayi .md file. Code chhoone ki zaroorat nahi.
- * Neeche ka schema check karta hai ki har file mein zaroori fields hain —
+ * Neeche ka schema check karta hai ki har file mein zaroori fields hain -
  * agar kuch galat hua to build wahin rok dega (galti live nahi jayegi).
  */
 import { defineCollection } from 'astro:content';
@@ -38,7 +38,7 @@ const work = defineCollection({
   schema: z.object({
     ...base,
     role: z.string(),
-    period: z.string(), // e.g. '2023 – 2025'
+    period: z.string(), // e.g. '2023-2025'
     client: z.string().optional(),
     skills: z.array(z.string()).default([]),
     // Sirf verified numbers. Har result ke saath source likho.
@@ -61,7 +61,7 @@ const lab = defineCollection({
   }),
 });
 
-/** FAQ — /faq page aur FAQPage schema dono isi se bante hain */
+/** FAQ - /faq page aur FAQPage schema dono isi se bante hain */
 const faq = defineCollection({
   loader: file('./src/data/faq.json'),
   schema: z.object({

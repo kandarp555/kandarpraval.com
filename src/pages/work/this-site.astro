@@ -1,9 +1,9 @@
 ---
 /**
- * LIVE SEO DASHBOARD — ye page khud ek case study hai.
+ * LIVE SEO DASHBOARD - ye page khud ek case study hai.
  * Content stats build ke time automatically count hote hain (hamesha sach).
  * Speed + Search Console numbers src/data/metrics.json se aate hain.
- * Jahan data nahi hai wahan "Pending" dikhta hai — kabhi fake nahi.
+ * Jahan data nahi hai wahan "Pending" dikhta hai - kabhi fake nahi.
  */
 import Base from '@/layouts/Base.astro';
 import PageHeader from '@/components/PageHeader.astro';
@@ -31,7 +31,7 @@ const words = [...writings, ...work, ...lab]
   .filter((x) => !x.data.draft)
   .reduce((n, x) => n + (x.body?.trim().split(/\s+/).length ?? 0), 0);
 
-// Static pages + content pages (approx — exact count sitemap mein)
+// Static pages + content pages (approx - exact count sitemap mein)
 const pageFiles = import.meta.glob('/src/pages/**/*.astro');
 const staticPages = Object.keys(pageFiles).filter((p) => !p.includes('[') && !p.includes('404')).length;
 const totalPages = staticPages + published(writings).length + published(work).length + published(lab).length;
@@ -75,8 +75,8 @@ const stack = [
   ['Analytics', 'Cloudflare Web Analytics: privacy-friendly, no cookies'],
 ];
 ---
-<Base title="Live SEO Case Study — Speed, Schema & Rankings" description="kandarpraval.com as an open SEO case study: live PageSpeed scores, Search Console data, content stats and the technical stack behind it."
-  schema={[breadcrumbSchema(crumbs), articleSchema({ path: '/work/this-site', title: 'This site — a live SEO case study', description: 'Open SEO case study of kandarpraval.com', pubDate: new Date('2026-12-15') })]}>
+<Base title="Live SEO Case Study - Speed, Schema & Rankings" description="kandarpraval.com as an open SEO case study: live PageSpeed scores, Search Console data, content stats and the technical stack behind it."
+  schema={[breadcrumbSchema(crumbs), articleSchema({ path: '/work/this-site', title: 'This site - a live SEO case study', description: 'Open SEO case study of kandarpraval.com', pubDate: new Date('2026-12-15') })]}>
   <PageHeader tone="work" eyebrow="Work · Case study" title="This site is my SEO portfolio" lead="I can't show you private client dashboards. So I built this site in the open, and I measure it in public." crumbs={crumbs} />
 
   <section class="section">
@@ -94,7 +94,7 @@ const stack = [
 
   <section class="section">
     <div class="container">
-      <div class="head"><h2>Google Search</h2><span class="muted">{gsc.updatedAt ? `Search Console · updated ${fmtDate(new Date(gsc.updatedAt))}` : 'Search Console · data appears ~2–4 weeks after launch'}</span></div>
+      <div class="head"><h2>Google Search</h2><span class="muted">{gsc.updatedAt ? `Search Console · updated ${fmtDate(new Date(gsc.updatedAt))}` : 'Search Console · data appears ~2-4 weeks after launch'}</span></div>
       <div class="tiles">
         {search.map((m) => (
           <div class={`tile ${m.value === null ? 'pending' : ''}`}><p class="val">{m.value ?? 'Pending'}</p><p class="lbl">{m.label}</p></div>

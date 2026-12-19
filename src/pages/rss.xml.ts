@@ -6,7 +6,7 @@ import { getWritings } from '@/lib/content';
 export async function GET(context: APIContext) {
   const posts = (await getWritings()).filter((p) => !p.data.draft);
   return rss({
-    title: `${SITE.name} — Writing`,
+    title: `${SITE.name} - Writing`,
     description: 'Thoughts, philosophy and lessons from Kandarp Raval (KD).',
     site: context.site ?? SITE.url,
     items: posts.map((p) => ({

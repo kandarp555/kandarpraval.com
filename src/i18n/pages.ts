@@ -1,12 +1,12 @@
 /**
- * WORK, LIFE, CONTACT — teeno bhashaon ka text.
+ * WORK, LIFE, CONTACT - teeno bhashaon ka text.
  * KD: koi bhi line yahin badlo.
  */
 import type { Lang } from './langs';
 
 export const WORK = {
   en: {
-    title: 'Work — SEO Experience, Skills & Case Studies',
+    title: 'Work - SEO Experience, Skills & Case Studies',
     desc: "Kandarp Raval's work: technical and local SEO across 100+ websites, organic lead generation, fast web builds and a live SEO case study.",
     crumb: 'Work', eyebrow: 'Work', h1: 'What I do',
     lead: "Almost three years of hands-on SEO across 100+ websites and 10+ industries. Here's what I can do, and the proof.",
@@ -16,14 +16,14 @@ export const WORK = {
       { group: 'Growth', items: ['Organic lead generation', 'Call quality checks', 'Landing pages & enquiry forms', 'Meta ad creative tests', 'On-ground client sales'] },
     ],
     expH: 'Experience',
-    job: { when: 'Dec 2023 – Aug 2026', role: 'Digital Marketing & Growth Executive', org: 'NoovaTek, Ahmedabad · US-based startup', points: [
+    job: { when: 'Dec 2023 - Aug 2026', role: 'Digital Marketing & Growth Executive', org: 'NoovaTek, Ahmedabad · US-based startup', points: [
       'Built and managed 100+ websites, including networks of 30+ sites each, bringing in close to 100 inbound calls a day.',
       'Mapped customer searches to service and location pages; refined titles and internal links; tracked results in Search Console.',
       'Wrote content, turned client briefs into landing pages and working enquiry forms.',
       'Signed local clients on the ground and handled revisions and support directly.',
       'Tested Meta ad creatives on small budgets and kept only what worked.',
     ] },
-    edu: { when: '2020 – 2024', role: 'B.Tech, Information & Communication Technology', org: 'Adani Institute of Infrastructure Engineering, Ahmedabad', points: ['Hired through campus placement in the final year.'] },
+    edu: { when: '2020-2024', role: 'B.Tech, Information & Communication Technology', org: 'Adani Institute of Infrastructure Engineering, Ahmedabad', points: ['Hired through campus placement in the final year.'] },
     indH: "Industries I've worked in",
     industries: ['Car rentals', 'Real estate', 'Hospitals & clinics', 'Addiction rehab', 'Plumbing', 'Electricians', 'Manufacturing & packaging', 'Astrology', 'Insurance', 'Lawyers'],
     note: 'Most of this work was done as an employee, and many of those networks are no longer online.',
@@ -33,7 +33,7 @@ export const WORK = {
     next: 'Every website I worked on',
   },
   hi: {
-    title: 'काम — SEO अनुभव, स्किल्स और केस स्टडी — कंदर्प रावल',
+    title: 'काम - SEO अनुभव, स्किल्स और केस स्टडी - कंदर्प रावल',
     desc: 'कंदर्प रावल का काम: 100+ वेबसाइट पर टेक्निकल और लोकल SEO, ऑर्गेनिक लीड जनरेशन, तेज़ वेबसाइट और एक लाइव SEO केस स्टडी।',
     crumb: 'काम', eyebrow: 'काम', h1: 'मैं क्या करता हूँ',
     lead: 'लगभग तीन साल का SEO अनुभव, 100+ वेबसाइट और 10+ इंडस्ट्री में। ये रहा मेरा काम, और उसका सबूत।',
@@ -43,14 +43,14 @@ export const WORK = {
       { group: 'ग्रोथ', items: ['ऑर्गेनिक लीड जनरेशन', 'कॉल क्वालिटी चेक', 'लैंडिंग पेज और इन्क्वायरी फ़ॉर्म', 'Meta ऐड क्रिएटिव टेस्ट', 'ज़मीन पर क्लाइंट बनाना'] },
     ],
     expH: 'अनुभव',
-    job: { when: 'दिसं 2023 – अगस्त 2026', role: 'Digital Marketing & Growth Executive', org: 'NoovaTek, अहमदाबाद · अमेरिका की स्टार्टअप', points: [
+    job: { when: 'दिसं 2023 - अगस्त 2026', role: 'Digital Marketing & Growth Executive', org: 'NoovaTek, अहमदाबाद · अमेरिका की स्टार्टअप', points: [
       '100+ वेबसाइट बनाईं और संभालीं, जिनमें 30+ साइट वाले नेटवर्क भी थे, जिनसे रोज़ लगभग 100 कॉल आती थीं।',
       'ग्राहकों की सर्च को सर्विस और लोकेशन पेज से जोड़ा; टाइटल और इंटरनल लिंक सुधारे; Search Console में नतीजे देखे।',
       'कंटेंट लिखा, क्लाइंट की ज़रूरत को लैंडिंग पेज और चालू इन्क्वायरी फ़ॉर्म में बदला।',
       'ज़मीन पर जाकर लोकल क्लाइंट बनाए और बदलाव व सपोर्ट खुद संभाला।',
       'छोटे बजट पर Meta ऐड क्रिएटिव टेस्ट किए और सिर्फ़ असरदार रखे।',
     ] },
-    edu: { when: '2020 – 2024', role: 'B.Tech, इन्फॉर्मेशन एंड कम्युनिकेशन टेक्नोलॉजी', org: 'अदाणी इंस्टिट्यूट ऑफ़ इंफ्रास्ट्रक्चर इंजीनियरिंग, अहमदाबाद', points: ['आख़िरी साल में कैंपस प्लेसमेंट से नौकरी मिली।'] },
+    edu: { when: '2020-2024', role: 'B.Tech, इन्फॉर्मेशन एंड कम्युनिकेशन टेक्नोलॉजी', org: 'अदाणी इंस्टिट्यूट ऑफ़ इंफ्रास्ट्रक्चर इंजीनियरिंग, अहमदाबाद', points: ['आख़िरी साल में कैंपस प्लेसमेंट से नौकरी मिली।'] },
     indH: 'जिन इंडस्ट्री में काम किया',
     industries: ['कार रेंटल', 'रियल एस्टेट', 'अस्पताल और क्लिनिक', 'नशा मुक्ति केंद्र', 'प्लंबिंग', 'इलेक्ट्रीशियन', 'मैन्युफैक्चरिंग और पैकेजिंग', 'ज्योतिष', 'इंश्योरेंस', 'वकील'],
     note: 'ये ज़्यादातर काम नौकरी के दौरान हुआ, और उनमें से कई नेटवर्क अब ऑनलाइन नहीं हैं।',
@@ -60,7 +60,7 @@ export const WORK = {
     next: 'जिन वेबसाइट पर मैंने काम किया',
   },
   gu: {
-    title: 'કામ — SEO અનુભવ, સ્કિલ્સ અને કેસ સ્ટડી — કંદર્પ રાવલ',
+    title: 'કામ - SEO અનુભવ, સ્કિલ્સ અને કેસ સ્ટડી - કંદર્પ રાવલ',
     desc: 'કંદર્પ રાવલનું કામ: 100+ વેબસાઇટ પર ટેક્નિકલ અને લોકલ SEO, ઑર્ગેનિક લીડ જનરેશન, ઝડપી વેબસાઇટ અને એક લાઇવ SEO કેસ સ્ટડી.',
     crumb: 'કામ', eyebrow: 'કામ', h1: 'હું શું કરું છું',
     lead: 'લગભગ ત્રણ વર્ષનો SEO અનુભવ, 100+ વેબસાઇટ અને 10+ ઉદ્યોગોમાં. આ રહ્યું મારું કામ, અને તેનો પુરાવો.',
@@ -70,14 +70,14 @@ export const WORK = {
       { group: 'ગ્રોથ', items: ['ઑર્ગેનિક લીડ જનરેશન', 'કૉલ ક્વૉલિટી ચેક', 'લેન્ડિંગ પેજ અને ઇન્ક્વાયરી ફૉર્મ', 'Meta ઍડ ક્રિએટિવ ટેસ્ટ', 'જમીન પર ક્લાયન્ટ બનાવવા'] },
     ],
     expH: 'અનુભવ',
-    job: { when: 'ડિસે 2023 – ઑગસ્ટ 2026', role: 'Digital Marketing & Growth Executive', org: 'NoovaTek, અમદાવાદ · અમેરિકાની સ્ટાર્ટઅપ', points: [
+    job: { when: 'ડિસે 2023 - ઑગસ્ટ 2026', role: 'Digital Marketing & Growth Executive', org: 'NoovaTek, અમદાવાદ · અમેરિકાની સ્ટાર્ટઅપ', points: [
       '100+ વેબસાઇટ બનાવી અને સંભાળી, જેમાં 30+ સાઇટવાળા નેટવર્ક પણ હતા, જેમાંથી રોજ લગભગ 100 કૉલ આવતા.',
       'ગ્રાહકોની સર્ચને સર્વિસ અને લોકેશન પેજ સાથે જોડી; ટાઇટલ અને ઇન્ટરનલ લિંક સુધાર્યા; Search Consoleમાં પરિણામ જોયા.',
       'કન્ટેન્ટ લખ્યું, ક્લાયન્ટની જરૂરિયાતને લેન્ડિંગ પેજ અને ચાલુ ઇન્ક્વાયરી ફૉર્મમાં ફેરવી.',
       'જમીન પર જઈને લોકલ ક્લાયન્ટ બનાવ્યા અને ફેરફાર તથા સપોર્ટ જાતે સંભાળ્યા.',
       'નાના બજેટ પર Meta ઍડ ક્રિએટિવ ટેસ્ટ કર્યા અને ફક્ત અસરકારક રાખ્યા.',
     ] },
-    edu: { when: '2020 – 2024', role: 'B.Tech, ઇન્ફોર્મેશન એન્ડ કમ્યુનિકેશન ટેક્નોલૉજી', org: 'અદાણી ઇન્સ્ટિટ્યૂટ ઑફ ઇન્ફ્રાસ્ટ્રક્ચર એન્જિનિયરિંગ, અમદાવાદ', points: ['છેલ્લા વર્ષમાં કેમ્પસ પ્લેસમેન્ટથી નોકરી મળી.'] },
+    edu: { when: '2020-2024', role: 'B.Tech, ઇન્ફોર્મેશન એન્ડ કમ્યુનિકેશન ટેક્નોલૉજી', org: 'અદાણી ઇન્સ્ટિટ્યૂટ ઑફ ઇન્ફ્રાસ્ટ્રક્ચર એન્જિનિયરિંગ, અમદાવાદ', points: ['છેલ્લા વર્ષમાં કેમ્પસ પ્લેસમેન્ટથી નોકરી મળી.'] },
     indH: 'જે ઉદ્યોગોમાં કામ કર્યું',
     industries: ['કાર રેન્ટલ', 'રિયલ એસ્ટેટ', 'હૉસ્પિટલ અને ક્લિનિક', 'વ્યસનમુક્તિ કેન્દ્ર', 'પ્લમ્બિંગ', 'ઇલેક્ટ્રિશિયન', 'મેન્યુફેક્ચરિંગ અને પેકેજિંગ', 'જ્યોતિષ', 'ઇન્શ્યોરન્સ', 'વકીલ'],
     note: 'આમાંનું મોટા ભાગનું કામ નોકરી દરમિયાન થયું, અને તેમાંના ઘણા નેટવર્ક હવે ઑનલાઇન નથી.',
@@ -90,7 +90,7 @@ export const WORK = {
 
 export const LIFE = {
   en: {
-    title: 'Life — Philosophy, Hobbies & Writing',
+    title: 'Life - Philosophy, Hobbies & Writing',
     desc: 'The Life side of Kandarp Raval: philosophy, personal essays, creative work and an honest trading journey. How KD thinks, decides and builds.',
     crumb: 'Life', eyebrow: 'Life', h1: 'How I think',
     lead: 'Work shows what I can do. This side shows why, and how my mind works when nobody is grading it.',
@@ -112,7 +112,7 @@ export const LIFE = {
     next: 'Things I am building',
   },
   hi: {
-    title: 'जीवन — दर्शन, शौक और लेख — कंदर्प रावल',
+    title: 'जीवन - दर्शन, शौक और लेख - कंदर्प रावल',
     desc: 'कंदर्प रावल का जीवन: दर्शन, निजी लेख, क्रिएटिव काम और ट्रेडिंग का सच्चा सफ़र। KD कैसे सोचते, फ़ैसले लेते और बनाते हैं।',
     crumb: 'जीवन', eyebrow: 'जीवन', h1: 'मैं कैसे सोचता हूँ',
     lead: 'काम दिखाता है कि मैं क्या कर सकता हूँ। ये हिस्सा दिखाता है क्यों, और जब कोई नंबर नहीं दे रहा होता तब मेरा मन कैसे काम करता है।',
@@ -134,7 +134,7 @@ export const LIFE = {
     next: 'जो चीज़ें मैं बना रहा हूँ',
   },
   gu: {
-    title: 'જીવન — તત્વજ્ઞાન, શોખ અને લેખ — કંદર્પ રાવલ',
+    title: 'જીવન - તત્વજ્ઞાન, શોખ અને લેખ - કંદર્પ રાવલ',
     desc: 'કંદર્પ રાવલનું જીવન: તત્વજ્ઞાન, અંગત લેખ, ક્રિએટિવ કામ અને ટ્રેડિંગની સાચી સફર. KD કેવી રીતે વિચારે, નિર્ણય લે અને બનાવે છે.',
     crumb: 'જીવન', eyebrow: 'જીવન', h1: 'હું કેવી રીતે વિચારું છું',
     lead: 'કામ બતાવે છે કે હું શું કરી શકું છું. આ ભાગ બતાવે છે કેમ, અને જ્યારે કોઈ માર્ક નથી આપતું ત્યારે મારું મન કેવી રીતે કામ કરે છે.',
@@ -159,7 +159,7 @@ export const LIFE = {
 
 export const CONTACT = {
   en: {
-    title: 'Contact — Hire for SEO or Remote Roles',
+    title: 'Contact - Hire for SEO or Remote Roles',
     desc: 'Contact Kandarp Raval (KD) for remote SEO roles, SEO projects, collaborations or just to say hello. Based in Kalol, Gujarat, India.',
     crumb: 'Contact', eyebrow: 'Contact', h1: "Let's talk", lead: 'I read every message. I usually reply within two working days.',
     emailH: 'Email', emailP: 'The fastest way to reach me.',
@@ -168,7 +168,7 @@ export const CONTACT = {
     noTips: "I don't take calls about stock tips or trading advice. I don't give them.",
   },
   hi: {
-    title: 'संपर्क — SEO काम या रिमोट रोल के लिए — कंदर्प रावल',
+    title: 'संपर्क - SEO काम या रिमोट रोल के लिए - कंदर्प रावल',
     desc: 'रिमोट SEO रोल, SEO प्रोजेक्ट, साथ काम करने या बस नमस्ते कहने के लिए कंदर्प रावल (KD) से संपर्क करें। कलोल, गुजरात, भारत।',
     crumb: 'संपर्क', eyebrow: 'संपर्क', h1: 'बात करते हैं', lead: 'मैं हर मैसेज पढ़ता हूँ, और आमतौर पर दो कामकाजी दिनों में जवाब देता हूँ।',
     emailH: 'ईमेल', emailP: 'मुझ तक पहुँचने का सबसे तेज़ तरीका।',
@@ -177,7 +177,7 @@ export const CONTACT = {
     noTips: 'मैं स्टॉक टिप्स या ट्रेडिंग सलाह नहीं देता, इसलिए उसके लिए कॉल न करें।',
   },
   gu: {
-    title: 'સંપર્ક — SEO કામ કે રિમોટ રોલ માટે — કંદર્પ રાવલ',
+    title: 'સંપર્ક - SEO કામ કે રિમોટ રોલ માટે - કંદર્પ રાવલ',
     desc: 'રિમોટ SEO રોલ, SEO પ્રોજેક્ટ, સાથે કામ કરવા કે ફક્ત નમસ્તે કહેવા માટે કંદર્પ રાવલ (KD)નો સંપર્ક કરો. કલોલ, ગુજરાત, ભારત.',
     crumb: 'સંપર્ક', eyebrow: 'સંપર્ક', h1: 'ચાલો વાત કરીએ', lead: 'હું દરેક મેસેજ વાંચું છું, અને સામાન્ય રીતે બે કામકાજના દિવસમાં જવાબ આપું છું.',
     emailH: 'ઈમેલ', emailP: 'મારા સુધી પહોંચવાનો સૌથી ઝડપી રસ્તો.',
