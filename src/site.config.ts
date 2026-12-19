@@ -67,8 +67,8 @@ export type NavItem = { label: string; href: string; children?: NavItem[] };
 // Menu: sirf 3 cheezein. Baaki sab footer mein.
 export const NAV: NavItem[] = [
   { label: 'Work', href: '/work' },
-  { label: 'Life', href: '/life' },
   { label: 'About', href: '/about' },
+  { label: 'Life', href: '/life' },
 ];
 
 export const FOOTER_LINKS: NavItem[] = [

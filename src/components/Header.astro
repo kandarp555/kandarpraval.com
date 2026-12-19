@@ -5,8 +5,8 @@ interface Props { lang?: Lang; alternates?: Partial<Record<Lang, string>> }
 const { lang = 'en', alternates = {} } = Astro.props;
 const NAV_L: Record<Lang, typeof NAV> = {
   en: NAV,
-  hi: [{ label: 'काम', href: '/hi/work' }, { label: 'जीवन', href: '/hi/life' }, { label: 'मेरे बारे में', href: '/hi/about' }],
-  gu: [{ label: 'કામ', href: '/gu/work' }, { label: 'જીવન', href: '/gu/life' }, { label: 'મારા વિશે', href: '/gu/about' }],
+  hi: [{ label: 'काम', href: '/hi/work' }, { label: 'मेरे बारे में', href: '/hi/about' }, { label: 'जीवन', href: '/hi/life' }],
+  gu: [{ label: 'કામ', href: '/gu/work' }, { label: 'મારા વિશે', href: '/gu/about' }, { label: 'જીવન', href: '/gu/life' }],
 };
 const CONTACT_L: Record<Lang, string> = { en: 'Contact', hi: 'संपर्क', gu: 'સંપર્ક' };
 const nav = NAV_L[lang];
@@ -53,7 +53,8 @@ const isActive = (href: string) => path.startsWith(href.split('#')[0]) && href !
   .mobile nav { position: absolute; left: 0; right: 0; top: 68px; background: var(--bg); border-bottom: 1px solid var(--line); padding: .5rem 1.25rem 1.5rem; display: grid; }
   .mobile nav a { padding: .9rem 0; border-top: 1px solid var(--line); font-size: 1.1rem; font-weight: 500; }
   .langs { display: flex; gap: .2rem; font-size: .85rem; border-left: 1px solid var(--line); padding-left: 1.2rem; }
-  .langs a { padding: .15rem .4rem; border-radius: 4px; color: var(--ink-3); }
+  /* System font: sirf 2 akshron ke liye Hindi/Gujarati font (~265 KB) download na ho */
+  .langs a { font-family: system-ui, -apple-system, 'Segoe UI', 'Nirmala UI', sans-serif; padding: .15rem .4rem; border-radius: 4px; color: var(--ink-3); }
   .langs a[aria-current='true'] { color: var(--ink); background: var(--soft); }
   .langs.m { border: 0; padding: 1rem 0 0; gap: .6rem; }
   .langs.m a { border: 0; font-size: 1rem; padding: .3rem .7rem; }

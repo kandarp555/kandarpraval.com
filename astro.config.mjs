@@ -10,7 +10,7 @@ export default defineConfig({
   trailingSlash: 'never',
   build: {
     format: 'file', // /about.html → served as /about (clean URLs on Cloudflare)
-    inlineStylesheets: 'auto',
+    inlineStylesheets: 'always', // CSS page ke andar: koi render-blocking request nahi
   },
   prefetch: {
     prefetchAll: false,
