@@ -1,0 +1,33 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import { breadcrumbSchema } from '@/lib/schema';
+import { PERSON } from '@/site.config';
+
+const crumbs = [{ name: 'Privacy', path: '/privacy' }];
+const updated = '19 December 2026';
+---
+<Base title="Privacy - What This Site Collects" description="Privacy on kandarpraval.com: no cookies, no forms, no tracking of you as a person. Only anonymous, cookie-free visit counts." schema={[breadcrumbSchema(crumbs)]}>
+  <PageHeader eyebrow={`Updated ${updated}`} title="Privacy" lead="Short version: this site doesn't collect your personal data." crumbs={crumbs} />
+  <section class="section">
+    <div class="narrow prose">
+      <h2>What this site collects</h2>
+      <p>Nothing that identifies you. There are no cookies, no sign-ups, no forms and no advertising trackers.</p>
+
+      <h2>Visit counts</h2>
+      <p>I use Cloudflare Web Analytics to see how many people visit and which pages they read. It doesn't use cookies and doesn't track you across other websites.</p>
+
+      <h2>Hosting</h2>
+      <p>The site is hosted on Cloudflare. Like any web server, it briefly handles technical details such as your IP address to deliver pages and protect the site from attacks.</p>
+
+      <h2>Language choice</h2>
+      <p>If you pick Hindi or Gujarati, your browser remembers that choice on your own device. It never leaves your browser and you can clear it any time.</p>
+
+      <h2>If you email me</h2>
+      <p>If you write to <a href={`mailto:${PERSON.email}`}>{PERSON.email}</a>, I'll use your email only to reply. I don't share it or add it to any list.</p>
+
+      <h2>Questions</h2>
+      <p>Write to {PERSON.email} and I'll answer.</p>
+    </div>
+  </section>
+</Base>

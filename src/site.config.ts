@@ -19,7 +19,7 @@ export const SITE = {
   twitterHandle: '', // e.g. '@kandarpraval' - khali chhodo agar nahi hai
   defaultOgImage: '/og/default.png',
   themeColor: '#FBFAF7',
-  indexable: true, // content final hone pe true karna
+  indexable: true, // LIVE: Google index kar sakta hai
 };
 
 /**
@@ -80,4 +80,5 @@ export const FOOTER_LINKS: NavItem[] = [
   { label: 'FAQ', href: '/faq' },
   { label: 'Contact', href: '/contact' },
   { label: 'Sitemap', href: '/sitemap' },
+  { label: 'Privacy', href: '/privacy' },
 ];
