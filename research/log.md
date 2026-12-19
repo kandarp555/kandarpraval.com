@@ -20,3 +20,5 @@ Format: `YYYY-MM-DD | type | what happened`. Types: ACTION (something I changed)
 - 2026-12-20 | OBSERVE | Google Images for the name already shows the site's portrait and the FAQ preview image, marked "4 hours ago".
 - 2026-12-20 | LEARN | RQ1 hypothesis (homepage in 2-7 days) was wrong: it took hours. Likely helped by a clean sitemap, fast static pages, and Google having already crawled the domain during the noindex phase.
 - 2026-12-20 | OBSERVE | Hindi homepage snippet pulled footer text with no spaces between links ("LinkedInGitHubInstagramYouTube..."). Fix: real spaces between menu and footer links.
+- 2026-12-20 | OBSERVE | Lighthouse CI on GitHub's shared runner scored the homepage 94 for Performance (PageSpeed Insights: 100). Lab scores vary by machine.
+- 2026-12-20 | ACTION | CI target set to Performance ≥ 90 using the median of 3 runs; Accessibility, Best Practices and SEO stay at 100.
