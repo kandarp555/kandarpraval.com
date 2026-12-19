@@ -11,6 +11,11 @@ results:
   - { label: "Car rental sites in one network (CarRentals91)", value: "30+", source: "Project records" }
   - { label: "Real estate sites in one network (BrokerSampark)", value: "30+", source: "Project records" }
 order: 1
+summary:
+  - "Built and managed 100+ websites, including networks of 30+ sites each."
+  - "Car rentals, real estate, rehab, plumbing, healthcare and more."
+  - "At peak, the networks brought in close to 100 inbound calls a day."
+  - "Lesson: judge SEO by call quality, not just traffic."
 ---
 
 ## The model

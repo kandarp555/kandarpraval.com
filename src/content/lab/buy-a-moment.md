@@ -6,6 +6,9 @@ status: idea
 stack: [Landing page, Waitlist]
 order: 2
 tags: [product, gifting]
+summary:
+  - "Dedicate one exact second to someone you love."
+  - "Testing demand with a landing page before building."
 ---
 
 ## The idea

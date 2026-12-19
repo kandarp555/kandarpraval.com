@@ -20,7 +20,7 @@ const groups = Object.entries(
 ).sort((a, b) => b[1].length - a[1].length);
 const live = items.filter((i) => i.verified).length;
 ---
-<Base title="Work archive — every website I worked on" description={`An archive of ${items.length} website domains Kandarp Raval worked on: content, SEO and design across healthcare, real estate, rentals, rehab and more.`} schema={[breadcrumbSchema(crumbs)]}>
+<Base next={{ label: 'Life beyond work', href: '/life' }} title="Work archive — every website I worked on" description={`An archive of ${items.length} website domains Kandarp Raval worked on: content, SEO and design across healthcare, real estate, rentals, rehab and more.`} schema={[breadcrumbSchema(crumbs)]}>
   <PageHeader eyebrow="Work · Archive" title="Every website I worked on" lead={`${items.length} domains across ${groups.length} industries, built between 2023 and 2026. I wrote the content, did the SEO and handled the styling.`} crumbs={crumbs} />
 
   <section class="section">
@@ -38,7 +38,7 @@ const live = items.filter((i) => i.verified).length;
           <ul>
             {list.map((it) => (
               <li>
-                {it.verified ? <a href={`https://${it.domain}`} rel="noopener" target="_blank">{it.domain} ↗</a> : <span>{it.domain}</span>}
+                {it.verified ? <a href={`https://${it.domain}`} rel="nofollow noopener" target="_blank">{it.domain} ↗</a> : <span>{it.domain}</span>}
                 <span class="c">{it.category}{it.area && ` · ${it.area}`}</span>
               </li>
             ))}

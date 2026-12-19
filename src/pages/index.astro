@@ -23,7 +23,7 @@ const fallbackWork = [
   { t: 'Service business growth', d: 'Lawyers, plumbing, rehab', y: 'In-house', href: '/work' },
 ];
 const workRows = [
-  ...(cases.length ? cases.map((c) => ({ t: c.data.title, d: c.data.role, y: c.data.period, href: `/work/${c.id}` })) : fallbackWork),
+  ...(cases.length ? cases.map((c) => ({ t: c.data.title, d: c.data.skills.slice(0, 3).join(' · '), y: c.data.period, href: `/work/${c.id}` })) : fallbackWork),
   { t: 'kandarpraval.com', d: 'This site: speed, schema, rankings, live', y: '2026', href: '/work/this-site' },
 ];
 ---
@@ -33,7 +33,7 @@ const workRows = [
       <div>
         <p class="eyebrow">SEO and organic growth · Kalol, Gujarat</p>
         <h1>Kandarp Raval.<br /><em>I help good work get found.</em></h1>
-        <p class="lead">For 2.5+ years I've done hands-on SEO across more than 100 websites, from car rental networks to hospitals and law firms. Now I build my own products, and I write down what I learn.</p>
+        <p class="lead">SEO specialist from Gujarat. I've built and ranked 100+ websites, from car rental networks to hospitals.</p>
         <div class="cta"><a class="btn" href="/work">View selected work</a><a class="ul" href="/about">Read my story →</a></div>
         <div class="meta"><span class="av"><b>Open to</b> remote SEO and growth roles</span><span><b>Speaks</b> Gujarati, Hindi, English</span></div>
       </div>
@@ -53,29 +53,29 @@ const workRows = [
           <li><a href={w.href}><span class="t">{w.t}</span><span class="d">{w.d}</span><span class="y">{w.y}</span><span aria-hidden="true">→</span></a></li>
         ))}
       </ul>
-      <p class="muted small" style="margin-top:1rem">Client names are left out until permission is confirmed.</p>
+      <p class="small" style="margin-top:1.25rem"><a class="ul" href="/work/archive">See all 240 websites I worked on →</a></p>
     </div>
   </section>
 
-  <section class="section" style="padding-top:0">
+  <section class="section band">
     <div class="container duo">
       <div>
         <p class="eyebrow">Work</p>
         <h2>What I do, <em>and the proof.</em></h2>
-        <p>Technical and local SEO, structured data, AI-search visibility, and fast websites. This site is my open case study: every score is published.</p>
+        <p>SEO, lead generation and fast websites. With proof.</p>
         <ul><li><a href="/work">Skills and experience<span>→</span></a></li><li><a href="/work/this-site">This site, measured live<span>→</span></a></li></ul>
       </div>
       <div>
         <p class="eyebrow">Life</p>
         <h2>How I think, <em>off the clock.</em></h2>
-        <p>Philosophy, essays, creative work and an honest trading journal: the mind behind the work. Lessons only, never tips.</p>
+        <p>Philosophy, karate, music, and the mind behind the work.</p>
         <ul><li><a href="/life/philosophy">Philosophy<span>→</span></a></li><li><a href="/life#thoughts">Thoughts and essays<span>→</span></a></li><li><a href="/life/trading-journey">Trading journey<span>→</span></a></li></ul>
       </div>
     </div>
   </section>
 
   {lab.length > 0 && (
-    <section class="section band">
+    <section class="section">
       <div class="container">
         <div class="section-head"><h2>Lab</h2><a class="ul" href="/lab">All experiments →</a></div>
         <div class="grid grid-2">
@@ -129,7 +129,7 @@ const workRows = [
     .work .y { display: none; }
   }
 
-  .duo { display: grid; gap: 3rem; border-top: 1px solid var(--line); padding-top: 3rem; }
+  .duo { display: grid; gap: 3rem; }
   @media (min-width: 860px) { .duo { grid-template-columns: 1fr 1fr; gap: 0; } .duo > div:first-child { padding-right: 3rem; } .duo > div + div { border-left: 1px solid var(--line); padding-left: 3rem; } }
   .duo h2 { margin-top: .75rem; }
   .duo > div > p:not(.eyebrow) { color: var(--ink-2); margin-top: 1rem; max-width: 30em; }

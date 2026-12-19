@@ -19,6 +19,7 @@ const base = {
   updatedDate: z.coerce.date().optional(),
   draft: z.boolean().default(false),
   tags: z.array(z.string()).default([]),
+  summary: z.array(z.string()).max(4).default([]), // "In short" box
 };
 
 /** Life → Thoughts: tumhare khayal, essays, philosophy notes */

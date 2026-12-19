@@ -2,6 +2,7 @@
 import Base from '@/layouts/Base.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import Portrait from '@/components/Portrait.astro';
+import InShort from '@/components/InShort.astro';
 import { profilePageSchema, breadcrumbSchema } from '@/lib/schema';
 
 const crumbs = [{ name: 'About', path: '/about' }];
@@ -16,7 +17,7 @@ const timeline = [
   { when: 'Now', what: 'Freelancing in SEO, building this site in public, and looking for a remote SEO role.' },
 ];
 ---
-<Base title="About Kandarp Raval" description="Who is Kandarp Raval? An SEO specialist from Kalol, Gujarat who built 100+ websites and lead generation networks. His story, education and work." type="profile" schema={schema}>
+<Base next={{ label: 'See my work', href: '/work' }} progress title="About Kandarp Raval" description="Who is Kandarp Raval? An SEO specialist from Kalol, Gujarat who built 100+ websites and lead generation networks. His story, education and work." type="profile" schema={schema}>
   <PageHeader eyebrow="About" title="Hi, I'm Kandarp Raval" lead="Most people call me KD. I'm an SEO specialist from Kalol, Gujarat, and I learned SEO the hard way: on the ground, with real clients and real phone calls." crumbs={crumbs} />
 
   <section class="section">
@@ -32,6 +33,11 @@ const timeline = [
       </aside>
 
       <article class="prose">
+        <InShort items={[
+          'SEO specialist from Kalol, Gujarat. B.Tech in ICT, Adani Institute (2020–2024).',
+          'Almost three years at NoovaTek: 100+ websites, networks bringing ~100 calls a day.',
+          'Now freelancing and open to a remote SEO role.',
+        ]} />
         <h2>Where it started</h2>
         <p>I grew up in Kalol, Gujarat, and finished school at Joyful International Learning Academy in 2020. Then I did my B.Tech in Information & Communication Technology at Adani Institute of Infrastructure Engineering in Ahmedabad.</p>
 

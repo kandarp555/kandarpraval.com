@@ -20,6 +20,8 @@ interface Props {
   publishedTime?: Date;
   modifiedTime?: Date;
   rawTitle?: boolean;         // true = title as-is (homepage)
+  next?: { label: string; href: string }; // page ke end mein 'Next' link
+  progress?: boolean;         // lambe pages pe upar reading progress line
 }
 
 const {
@@ -32,6 +34,8 @@ const {
   publishedTime,
   modifiedTime,
   rawTitle = false,
+  next,
+  progress = false,
 } = Astro.props;
 
 const fullTitle = rawTitle ? title : `${title} — ${SITE.name}`;
@@ -77,10 +81,16 @@ const jsonLd = graph(personSchema(), websiteSchema(), ...schema);
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    {progress && <div class="read-progress" aria-hidden="true"></div>}
     <Header />
     <main id="main">
       <slot />
     </main>
+    {next && (
+      <nav class="container next-page" aria-label="Next page">
+        <a href={next.href}><span class="eyebrow">Next</span><span class="t">{next.label} →</span></a>
+      </nav>
+    )}
     <Footer />
   </body>
 </html>

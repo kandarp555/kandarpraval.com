@@ -37,7 +37,8 @@ export const PERSON = {
     'SEO specialist from Gujarat, India. Built and ranked 100+ websites across 10+ industries, from multi-site lead generation networks to local clinics. B.Tech in ICT from Adani Institute of Infrastructure Engineering.',
   image: '/images/kandarp-raval.jpg', // public/images/ mein apni asli photo isi naam se daalo
   homeLocation: { city: 'Kalol', region: 'Gujarat', country: 'IN' },
-  alumniOf: 'Adani Institute of Infrastructure Engineering',
+  alumniOf: ['Adani Institute of Infrastructure Engineering', 'Joyful International Learning Academy'],
+  degree: 'B.Tech in Information & Communication Technology',
   knowsAbout: [
     'Search Engine Optimization',
     'Technical SEO',
@@ -63,32 +64,20 @@ export const PERSON = {
 
 export type NavItem = { label: string; href: string; children?: NavItem[] };
 
+// Menu: sirf 3 cheezein. Baaki sab footer mein.
 export const NAV: NavItem[] = [
+  { label: 'Work', href: '/work' },
+  { label: 'Life', href: '/life' },
   { label: 'About', href: '/about' },
-  {
-    label: 'Life',
-    href: '/life',
-    children: [
-      { label: 'Philosophy', href: '/life/philosophy' },
-      { label: 'Thoughts', href: '/life#thoughts' },
-      { label: 'Trading journey', href: '/life/trading-journey' },
-    ],
-  },
-  {
-    label: 'Work',
-    href: '/work',
-    children: [
-      { label: 'Skills & experience', href: '/work' },
-      { label: 'This site (live SEO)', href: '/work/this-site' },
-    ],
-  },
-  { label: 'Lab', href: '/lab' },
-  { label: 'Now', href: '/now' },
 ];
 
 export const FOOTER_LINKS: NavItem[] = [
-  { label: 'Contact', href: '/contact' },
-  { label: 'Media & photos', href: '/media' },
+  { label: 'Lab', href: '/lab' },
+  { label: 'All websites', href: '/work/archive' },
+  { label: 'Writing', href: '/life#thoughts' },
+  { label: 'Now', href: '/now' },
+  { label: 'Photos', href: '/media' },
   { label: 'FAQ', href: '/faq' },
-  { label: 'RSS', href: '/rss.xml' },
+  { label: 'Contact', href: '/contact' },
+  { label: 'Sitemap', href: '/sitemap' },
 ];

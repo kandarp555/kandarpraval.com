@@ -10,6 +10,10 @@ results:
   - { label: "Inbound calls per day during the pilot", value: "20+", source: "Pilot call reports" }
   - { label: "Pilot length", value: "2 months", source: "Pilot records" }
 order: 3
+summary:
+  - "A two-month lead generation pilot with Astral."
+  - "6+ plumbing websites, led by plumber91.com."
+  - "Delivered 20+ inbound calls a day."
 ---
 
 ## The brief

@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '@/layouts/Base.astro';
 import PageHeader from '@/components/PageHeader.astro';
+import InShort from '@/components/InShort.astro';
 import { articleSchema, breadcrumbSchema } from '@/lib/schema';
 import { getWritings, fmtDate, readingTime } from '@/lib/content';
 
@@ -16,7 +17,7 @@ const path = `/life/thoughts/${post.id}`;
 const crumbs = [{ name: 'Life', path: '/life' }, { name: 'Thoughts', path: '/life#thoughts' }, { name: post.data.title, path }];
 const mins = readingTime(post.body);
 ---
-<Base
+<Base next={{ label: 'More writing', href: '/life#thoughts' }} progress
   title={post.data.title}
   description={post.data.description}
   type="article"
@@ -30,7 +31,7 @@ const mins = readingTime(post.body);
 >
   <PageHeader tone="life" eyebrow={`${post.data.category} · ${fmtDate(post.data.pubDate)} · ${mins} min read`} title={post.data.title} lead={post.data.description} crumbs={crumbs} />
   <section class="section">
-    <article class="narrow prose">
+    <article class="narrow prose"><InShort items={post.data.summary} />
       <Content />
       <hr />
       <p class="muted">Written by <a href="/about">Kandarp Raval</a>{post.data.updatedDate && ` · updated ${fmtDate(post.data.updatedDate)}`}.</p>

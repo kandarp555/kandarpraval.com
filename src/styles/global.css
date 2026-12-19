@@ -121,3 +121,33 @@ a.card:hover h2, a.card:hover h3 { color: var(--accent); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
 .skip-link { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--bg); padding: .5rem 1rem; z-index: 100; }
 .skip-link:focus { left: 1rem; top: 1rem; }
+
+/* ── Professional motion: zero JavaScript, sirf CSS. Jahan browser support nahi, wahan kuch nahi hota. ── */
+
+/* 1. Page badalne pe smooth fade (Chrome/Edge/Safari) */
+@view-transition { navigation: auto; }
+
+/* 2. Sections scroll pe halke se aate hain */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .section > .container, .section > .narrow {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* 3. Lambe pages pe upar reading progress line */
+.read-progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); z-index: 60; }
+@supports (animation-timeline: scroll()) {
+  .read-progress { animation: grow linear both; animation-timeline: scroll(root); }
+}
+@keyframes grow { to { transform: scaleX(1); } }
+
+/* 4. Har page ke end mein "Next" — visitor kabhi atakta nahi */
+.next-page { margin-top: var(--space-8); }
+.next-page a { display: flex; flex-direction: column; gap: .3rem; padding-block: var(--space-6); border-top: 1px solid var(--ink); }
+.next-page .t { font-size: var(--step-3); font-weight: 500; letter-spacing: -.025em; }
+.next-page a:hover .t { color: var(--accent); }

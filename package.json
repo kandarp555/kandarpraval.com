@@ -10,7 +10,6 @@
     "preview": "astro preview",
     "metrics": "node scripts/fetch-pagespeed.mjs",
     "check": "astro check",
-    "ship": "git add . && git commit -m \"update\" && git push",
     "check-archive": "node scripts/check-archive.mjs"
   },
   "dependencies": {

@@ -7,6 +7,10 @@ period: 2023 – 2026
 skills: [Programmatic SEO, Canonicals, Indexing, Content quality]
 results: []
 order: 2
+summary:
+  - "Our platform could create lakhs of pages in one click."
+  - "Out of every ten sites, only three or four kept performing."
+  - "Lesson: a few genuinely useful pages beat thousands of thin ones."
 ---
 
 ## The system

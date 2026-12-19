@@ -6,6 +6,9 @@ status: prototype
 stack: [HTML, CSS, JavaScript]
 order: 1
 tags: [game, local, kalol]
+summary:
+  - "A playful map game for my hometown, Kalol."
+  - "Points decide your share of the town; the leader wears the crown."
 ---
 
 ## The idea
