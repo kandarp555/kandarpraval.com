@@ -19,4 +19,4 @@ Every week, ask each assistant the **same prompts** in a fresh chat (no login hi
 
 | Week | Date | ChatGPT | Claude | Gemini | Perplexity | Copilot | Notes |
 |---|---|---|---|---|---|---|---|
-| 0 | 2026-12-19 | | | | | | Baseline before indexing |
+| 0 | 2026-12-20 | Correct | Unknown (other person) | Partial | Unknown (other person) | Correct | Day 1, ~5 h after indexing. Only ChatGPT cited kandarpraval.com. Gemini and Copilot used LinkedIn. Claude chose Kandarp N. Raval (biotech, US); Perplexity chose a security architect (Bengaluru). |

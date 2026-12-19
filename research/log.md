@@ -22,3 +22,6 @@ Format: `YYYY-MM-DD | type | what happened`. Types: ACTION (something I changed)
 - 2026-12-20 | OBSERVE | Hindi homepage snippet pulled footer text with no spaces between links ("LinkedInGitHubInstagramYouTube..."). Fix: real spaces between menu and footer links.
 - 2026-12-20 | OBSERVE | Lighthouse CI on GitHub's shared runner scored the homepage 94 for Performance (PageSpeed Insights: 100). Lab scores vary by machine.
 - 2026-12-20 | ACTION | CI target set to Performance ≥ 90 using the median of 3 runs; Accessibility, Best Practices and SEO stay at 100.
+- 2026-12-20 | OBSERVE | AI baseline (prompt: "Kandarp Raval", fresh chats). ChatGPT: correct, cited kandarpraval.com. Copilot: correct, from LinkedIn. Gemini: partial, from LinkedIn, "could not verify". Claude and Perplexity: picked other people with the same name.
+- 2026-12-20 | LEARN | Assistants with live web search differ: ChatGPT picked up the new site within hours; others still rely on LinkedIn or on the most prominent namesake. Off-page mentions are likely needed for Claude and Perplexity (RQ4, RQ8).
+- 2026-12-20 | OBSERVE | Inconsistency found: LinkedIn title "Growth Operations Manager" vs site "Digital Marketing & Growth Executive". AI answers mixed sources. To fix: one title everywhere.
