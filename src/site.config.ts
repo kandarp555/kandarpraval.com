@@ -72,6 +72,7 @@ export const NAV: NavItem[] = [
 ];
 
 export const FOOTER_LINKS: NavItem[] = [
+  { label: 'Research', href: '/research' },
   { label: 'Lab', href: '/lab' },
   { label: 'All websites', href: '/work/archive' },
   { label: 'Writing', href: '/life#thoughts' },

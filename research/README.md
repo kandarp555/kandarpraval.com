@@ -1,4 +1,4 @@
-# kandarpraval.com: an open SEO research project
+## The research plan
 
 **Researcher:** Kandarp Raval · **Day 0:** 19 December 2026 (site opened to Google)
 

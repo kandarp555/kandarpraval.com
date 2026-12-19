@@ -1,0 +1,70 @@
+---
+/**
+ * /research - research/ folder ki files se seedha banta hai.
+ * KD: research/log.md ya weekly-tracker.csv update karo, push karo, page apne aap update.
+ */
+import Base from '@/layouts/Base.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import InShort from '@/components/InShort.astro';
+import { breadcrumbSchema, articleSchema } from '@/lib/schema';
+import { Content as Questions } from '../../research/README.md';
+import { Content as Log } from '../../research/log.md';
+import csv from '../../research/weekly-tracker.csv?raw';
+
+const rows = csv.trim().split(/\r?\n/).map((l) => l.split(','));
+const head = rows[0];
+const data = rows.slice(1);
+const show = ['week', 'date', 'indexed_urls', 'gsc_impressions_7d', 'brand_position_en', 'knowledge_panel', 'ai_chatgpt', 'ai_perplexity', 'psi_mobile_perf', 'notes'];
+const label: Record<string, string> = { week: 'Week', date: 'Date', indexed_urls: 'Indexed', gsc_impressions_7d: 'Impressions (7d)', brand_position_en: 'Rank for name', knowledge_panel: 'Knowledge panel', ai_chatgpt: 'ChatGPT', ai_perplexity: 'Perplexity', psi_mobile_perf: 'Speed', notes: 'Notes' };
+const idx = show.map((k) => head.indexOf(k));
+const crumbs = [{ name: 'Research', path: '/research' }];
+---
+<Base progress next={{ label: 'How this site is built', href: '/work/this-site' }} title="Research - How a New Name Gets Found by Google and AI" description="An open SEO experiment by Kandarp Raval: how long until a new person is indexed, ranked and recognised by Google and AI assistants. Hypotheses written on Day 0."
+  schema={[breadcrumbSchema(crumbs), articleSchema({ path: '/research', title: 'How a new name gets found by Google and AI', description: 'An open SEO experiment, measured weekly from Day 0.', pubDate: new Date('2026-12-19') })]}>
+  <PageHeader eyebrow="Research · Day 0: 19 December 2026" title="How does a new name get found?" lead="An open experiment: how long it takes Google and AI assistants to find, rank and recognise a new person, and which actions actually move that." crumbs={crumbs} />
+
+  <section class="section">
+    <div class="narrow">
+      <InShort items={[
+        '10 research questions, each with a hypothesis written before any results existed.',
+        'Measured every week: indexing, rankings, Knowledge Panel, AI assistant answers and speed.',
+        'Every action is logged with a date, so cause and effect stay visible.',
+        'Wrong guesses stay in the record. Being wrong is a result too.',
+      ]} />
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="container">
+      <h2>Weekly numbers</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr>{idx.map((i, n) => <th>{label[show[n]]}</th>)}</tr></thead>
+          <tbody>{data.map((r) => <tr>{idx.map((i) => <td>{(r[i] ?? '').trim() || '-'}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+      <p class="muted small">Updated weekly. Full data: <a class="ul" href="https://github.com/kandarp555" rel="me noopener">GitHub</a>.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container research prose wide"><Questions /></div>
+  </section>
+
+  <section class="section band">
+    <div class="narrow prose"><Log /></div>
+  </section>
+</Base>
+
+<style>
+  .scroll { overflow-x: auto; margin-top: var(--space-5); }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; min-width: 720px; }
+  th, td { text-align: left; padding: .6rem .8rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; border-bottom: 1px solid var(--ink); white-space: nowrap; }
+  .small { font-size: var(--step--1); margin-top: var(--space-4); }
+  .wide { max-width: 100%; }
+  .research :global(table) { border-collapse: collapse; width: 100%; font-size: .92rem; display: block; overflow-x: auto; }
+  .research :global(th), .research :global(td) { text-align: left; padding: .6rem .7rem; border-bottom: 1px solid var(--line); vertical-align: top; min-width: 120px; }
+  .research :global(th) { border-bottom: 1px solid var(--ink); }
+  .research :global(h1) { font-size: var(--step-3); }
+</style>
