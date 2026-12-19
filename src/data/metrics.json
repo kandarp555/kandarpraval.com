@@ -1,9 +1,22 @@
 {
   "_note": "Ye file `npm run metrics` se update hoti hai (PageSpeed). Search Console numbers KD haath se ya baad mein API se daalega. null = abhi data nahi, site 'pending' dikhayegi. Kabhi fake number mat daalna.",
   "pagespeed": {
-    "checkedAt": null,
-    "mobile": { "performance": null, "accessibility": null, "bestPractices": null, "seo": null, "lcpMs": null, "cls": null, "inpMs": null },
-    "desktop": { "performance": null, "accessibility": null, "bestPractices": null, "seo": null }
+    "checkedAt": "2026-12-19T14:54:00Z",
+    "mobile": {
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcpMs": 900,
+      "cls": 0.028,
+      "inpMs": null
+    },
+    "desktop": {
+      "performance": null,
+      "accessibility": null,
+      "bestPractices": null,
+      "seo": null
+    }
   },
   "searchConsole": {
     "updatedAt": null,
@@ -15,6 +28,21 @@
     "brandQueryPosition": null
   },
   "milestones": [
-    { "date": "2026-12-15", "event": "Planning and build started" }
+    {
+      "date": "2026-12-15",
+      "event": "Planning and build started"
+    },
+    {
+      "date": "2026-12-15",
+      "event": "Site live on Cloudflare, hidden from Google while content was written"
+    },
+    {
+      "date": "2026-12-19",
+      "event": "Hindi and Gujarati versions added"
+    },
+    {
+      "date": "2026-12-19",
+      "event": "Opened to Google: sitemap submitted, PageSpeed 100 / 100 / 100 / 100 on mobile"
+    }
   ]
 }
