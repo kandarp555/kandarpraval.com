@@ -19,7 +19,7 @@ export const SITE = {
   twitterHandle: '', // e.g. '@kandarpraval' - khali chhodo agar nahi hai
   defaultOgImage: '/og/default.png',
   themeColor: '#FBFAF7',
-  indexable: false, // content final hone pe true karna
+  indexable: true, // content final hone pe true karna
 };
 
 /**
