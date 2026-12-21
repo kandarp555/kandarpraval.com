@@ -61,6 +61,23 @@ export function websiteSchema() {
   };
 }
 
+/** Har page ka apna WebPage node: kis bhasha mein, kiske baare mein, kab badla */
+export function webPageSchema(opts: { url: string; name: string; description: string; lang: string; image?: string; modified?: Date }) {
+  return {
+    '@type': 'WebPage',
+    '@id': `${opts.url}#webpage`,
+    url: opts.url,
+    name: opts.name,
+    description: opts.description,
+    inLanguage: opts.lang,
+    isPartOf: { '@id': WEBSITE_ID },
+    about: { '@id': PERSON_ID },
+    author: { '@id': PERSON_ID },
+    ...(opts.image ? { primaryImageOfPage: { '@type': 'ImageObject', url: opts.image } } : {}),
+    ...(opts.modified ? { dateModified: opts.modified.toISOString() } : {}),
+  };
+}
+
 export function profilePageSchema(path: string) {
   return {
     '@type': 'ProfilePage',

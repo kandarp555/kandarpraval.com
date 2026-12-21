@@ -17,7 +17,7 @@ const M = {
 }[lang];
 const crumbs = [{ name: M.crumb, path: lp(lang, '/now') }];
 ---
-<Base lang={lang} alternates={alts('/now')} rawTitle={lang !== 'en'} title={M.title} description={M.desc} schema={[breadcrumbSchema(crumbs)]}>
+<Base lang={lang} alternates={alts('/now')} rawTitle={lang !== 'en'} title={M.title} description={M.desc} modifiedTime={new Date('2026-12-21')} schema={[breadcrumbSchema(crumbs)]}>
   <PageHeader lang={lang} eyebrow={M.updated} title={M.h1} lead={M.lead} crumbs={crumbs} />
   <section class="section"><div class="narrow prose"><ul>{M.items.map((n) => <li>{n}</li>)}</ul></div></section>
 </Base>
