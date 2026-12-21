@@ -10,9 +10,9 @@
 | Speed (real users) | Chrome UX Report (in PageSpeed) | Real-visitor vitals, once traffic exists | Automatic |
 | Visitors | Cloudflare Web Analytics | Visits, pages, countries, no cookies | ✅ |
 | AI crawlers | Cloudflare AI Crawl Control | Which AI bots visit, how often | ✅ allowed |
-| Backlinks & site audit | Ahrefs Webmaster Tools | Backlinks, broken links, on-page issues | ☐ verify via Search Console |
+| Backlinks & site audit | Ahrefs Webmaster Tools | Backlinks, broken links, on-page issues | ✅ weekly audit, Mondays 9 AM IST |
 | Crawl audit | Screaming Frog SEO Spider (free up to 500 URLs) | Titles, headings, canonicals, hreflang errors | ☐ run monthly |
 | Structured data | Rich Results Test, Schema.org validator | Whether schema is valid and readable | ☐ run after every schema change |
 | Entity | Google Knowledge Graph Search API | Whether Google holds an entity for the name | ☐ free API key |
 | Brand mentions | Google Alerts: "Kandarp Raval" | New mentions anywhere on the web | ✅ |
-| Uptime | UptimeRobot | Alerts if the site goes down | ☐ |
+| Uptime | UptimeRobot | Alerts if the site goes down | ✅ home + /contact |

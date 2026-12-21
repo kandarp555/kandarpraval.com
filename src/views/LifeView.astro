@@ -2,18 +2,26 @@
 /** Life page - teeno bhashaon ke liye. Text: src/i18n/pages.ts */
 import Base from '@/layouts/Base.astro';
 import PageHeader from '@/components/PageHeader.astro';
-import { breadcrumbSchema } from '@/lib/schema';
+import { breadcrumbSchema, collectionPageSchema } from '@/lib/schema';
 import { getWritings, fmtDate } from '@/lib/content';
 import { LIFE } from '@/i18n/pages';
-import { type Lang, lp, alts } from '@/i18n/langs';
+import { type Lang, LANGS, lp, alts } from '@/i18n/langs';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = LIFE[lang];
 const crumbs = [{ name: t.crumb, path: lp(lang, '/life') }];
 const writings = await getWritings();
+const collection = collectionPageSchema({
+  path: lp(lang, '/life'), name: t.h1, description: t.desc, lang: LANGS[lang].htmlLang,
+  parts: [
+    { name: 'Philosophy', path: lp(lang, '/life/philosophy') },
+    { name: 'Trading journey', path: lp(lang, '/life/trading-journey') },
+    ...writings.map((w) => ({ name: w.data.title, path: `/life/thoughts/${w.id}` })),
+  ],
+});
 ---
-<Base lang={lang} alternates={alts('/life')} rawTitle={lang !== 'en'} next={{ label: t.next, href: '/lab' }} title={t.title} description={t.desc} schema={[breadcrumbSchema(crumbs)]}>
+<Base lang={lang} alternates={alts('/life')} rawTitle={lang !== 'en'} next={{ label: t.next, href: '/lab' }} title={t.title} description={t.desc} schema={[collection, breadcrumbSchema(crumbs)]}>
   <PageHeader lang={lang} tone="life" eyebrow={t.eyebrow} title={t.h1} lead={t.lead} crumbs={crumbs} />
 
   <section class="section">

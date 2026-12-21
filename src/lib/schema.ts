@@ -97,6 +97,22 @@ export function articleSchema(opts: {
   };
 }
 
+/** Hub pages (jaise Life): ek collection jiske andar articles hain */
+export function collectionPageSchema(opts: { path: string; name: string; description: string; lang: string; parts: { name: string; path: string }[] }) {
+  return {
+    '@type': 'CollectionPage',
+    '@id': `${abs(opts.path)}#collection`,
+    url: abs(opts.path),
+    name: opts.name,
+    description: opts.description,
+    inLanguage: opts.lang,
+    isPartOf: { '@id': WEBSITE_ID },
+    about: { '@id': PERSON_ID },
+    author: { '@id': PERSON_ID },
+    hasPart: opts.parts.map((p) => ({ '@type': 'Article', headline: p.name, url: abs(p.path), author: { '@id': PERSON_ID } })),
+  };
+}
+
 export function breadcrumbSchema(items: { name: string; path: string }[]) {
   return {
     '@type': 'BreadcrumbList',

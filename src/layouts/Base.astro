@@ -47,10 +47,13 @@ const {
 const L = LANGS[lang];
 
 const fullTitle = rawTitle ? title : `${title} - ${SITE.name}`;
-const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/', SITE.url).toString();
+// Clean path: /index.html -> /, /about.html -> /about, /hi/ -> /hi
+// (format 'file' mein home ka pathname /index.html hota hai, isliye /index hatana zaroori hai)
+const cleanPath = Astro.url.pathname.replace(/\.html$/, '').replace(/(^|\/)index$/, '').replace(/\/$/, '') || '/';
+const canonical = new URL(cleanPath, SITE.url).toString();
 // Har page ki apni preview image: public/og/<path>.png (jaise /work/archive -> og/work-archive.png).
 // Hindi/Gujarati pages English wali image use karte hain. Na mile to default.
-const ogSlug = (Astro.url.pathname.replace(/\.html$/, '').replace(/^\/(hi|gu)(?=\/|$)/, '').replace(/^\/|\/$/g, '').replace(/\//g, '-')) || 'home';
+const ogSlug = (cleanPath.replace(/^\/(hi|gu)(?=\/|$)/, '').replace(/^\/|\/$/g, '').replace(/\//g, '-')) || 'home';
 const ogPath = fs.existsSync(`public/og/${ogSlug}.png`) ? `/og/${ogSlug}.png` : image;
 const ogImage = new URL(ogPath, SITE.url).toString();
 const jsonLd = graph(personSchema(), websiteSchema(), ...schema);
