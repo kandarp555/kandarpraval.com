@@ -11,7 +11,8 @@
   "industry": "Healthcare",
   "category": "Women's and Surgical Hospital",
   "area": "Ahmedabad",
-  "verified": true
+  "verified": true,
+  "url": "https://www.aadhyawomensandsurgicalhospital.in"
  },
  {
   "domain": "addictionhelp.in",
@@ -60,7 +61,8 @@
   "industry": "Home services",
   "category": "Granite Installer",
   "area": "oregon",
-  "verified": true
+  "verified": true,
+  "url": "https://www.aorr.org"
  },
  {
   "domain": "appliancerepairs.pro",
@@ -109,7 +111,8 @@
   "industry": "Other local services",
   "category": "Oil",
   "area": "INDIA",
-  "verified": true
+  "verified": true,
+  "url": "https://www.autoroloil.com"
  },
  {
   "domain": "babyblossom.in",
@@ -193,7 +196,8 @@
   "industry": "Car and taxi rental",
   "category": "Car Rental",
   "area": "INDIA",
-  "verified": true
+  "verified": true,
+  "url": "https://www.carrentals91.com"
  },
  {
   "domain": "cashpeti.com",
@@ -256,7 +260,8 @@
   "industry": "Car and taxi rental",
   "category": "Car Rental",
   "area": "INDIA",
-  "verified": true
+  "verified": true,
+  "url": "https://www.cr91.in"
  },
  {
   "domain": "cynectix.in",
@@ -340,7 +345,8 @@
   "industry": "Healthcare",
   "category": "Medical",
   "area": "INDIA",
-  "verified": true
+  "verified": true,
+  "url": "https://www.doctornearyou.in"
  },
  {
   "domain": "domusguard.in",
@@ -361,7 +367,8 @@
   "industry": "Real estate",
   "category": "Broker",
   "area": "Ahmedabad",
-  "verified": true
+  "verified": true,
+  "url": "https://www.dreamspireproperties.com"
  },
  {
   "domain": "drgynec.in",
@@ -389,7 +396,8 @@
   "industry": "Home services",
   "category": "Electrician",
   "area": "INDIA",
-  "verified": true
+  "verified": true,
+  "url": "https://www.electrician91.in"
  },
  {
   "domain": "embracingmotherhood.in",
@@ -431,7 +439,8 @@
   "industry": "Home services",
   "category": "Plumber",
   "area": "INDIA",
-  "verified": true
+  "verified": true,
+  "url": "https://www.fixmypipe.in"
  },
  {
   "domain": "fixzo.in",
@@ -445,7 +454,8 @@
   "industry": "Home services",
   "category": "Plumber",
   "area": "INDIA",
-  "verified": true
+  "verified": true,
+  "url": "https://www.flowfix.in"
  },
  {
   "domain": "focuseye.in",
@@ -494,7 +504,8 @@
   "industry": "Car and taxi rental",
   "category": "Car Rental",
   "area": "INDIA",
-  "verified": true
+  "verified": true,
+  "url": "https://www.gjtravels.in"
  },
  {
   "domain": "goaddictless.pro",
@@ -536,7 +547,8 @@
   "industry": "Car and taxi rental",
   "category": "Car Rental",
   "area": "INDIA",
-  "verified": true
+  "verified": true,
+  "url": "https://www.gujaratcarrental.in"
  },
  {
   "domain": "gymveem.com",
@@ -571,7 +583,8 @@
   "industry": "Healthcare",
   "category": "Dentist",
   "area": "Ahmedabad",
-  "verified": true
+  "verified": true,
+  "url": "https://www.hddental.in"
  },
  {
   "domain": "healthscancenter.com",
@@ -599,7 +612,8 @@
   "industry": "Home services",
   "category": "Solar",
   "area": "INDIA",
-  "verified": true
+  "verified": true,
+  "url": "https://www.hometopsolar.in"
  },
  {
   "domain": "hoperehab.pro",
@@ -662,7 +676,8 @@
   "industry": "Home services",
   "category": "Plumber",
   "area": "INDIA",
-  "verified": true
+  "verified": true,
+  "url": "https://www.instaplumber.in"
  },
  {
   "domain": "ivfexperts.in",
@@ -690,21 +705,24 @@
   "industry": "Real estate",
   "category": "broker",
   "area": "INDIA",
-  "verified": true
+  "verified": true,
+  "url": "https://www.jainamestate.com"
  },
  {
   "domain": "jalaramrealestate.com",
   "industry": "Real estate",
   "category": "broker",
   "area": "Ahmedabad",
-  "verified": true
+  "verified": true,
+  "url": "https://www.jalaramrealestate.com"
  },
  {
   "domain": "jdcontrol.in",
   "industry": "Manufacturing and fabrication",
   "category": "Crane Components Manufacturer",
   "area": "INDIA",
-  "verified": true
+  "verified": true,
+  "url": "https://www.jdcontrol.in"
  },
  {
   "domain": "jeweller91.in",
@@ -718,7 +736,8 @@
   "industry": "Healthcare",
   "category": "ortho",
   "area": "INDIA",
-  "verified": true
+  "verified": true,
+  "url": "https://www.jporthorobotic.in"
  },
  {
   "domain": "kedareng.in",
@@ -802,7 +821,8 @@
   "industry": "Car and taxi rental",
   "category": "Car Rental",
   "area": "INDIA",
-  "verified": true
+  "verified": true,
+  "url": "https://www.maharashtracarrental.in"
  },
  {
   "domain": "maharashtrarealtors.in",
@@ -823,7 +843,7 @@
   "industry": "Healthcare",
   "category": "MD Physician",
   "area": "Gota",
-  "verified": true
+  "verified": false
  },
  {
   "domain": "mechtechengineer.in",
@@ -879,7 +899,8 @@
   "industry": "Real estate",
   "category": "Broker",
   "area": "Ahmedabad",
-  "verified": true
+  "verified": true,
+  "url": "https://www.mydreamrealty.in"
  },
  {
   "domain": "mypathlab91.com",
@@ -907,7 +928,8 @@
   "industry": "Healthcare",
   "category": "Neuro Doctor",
   "area": "INDIA",
-  "verified": true
+  "verified": true,
+  "url": "https://www.neuroexcellence.in"
  },
  {
   "domain": "noovadoc.com",
@@ -935,7 +957,7 @@
   "industry": "Healthcare",
   "category": "Real Estate Agent",
   "area": "Ahmedabad",
-  "verified": true
+  "verified": false
  },
  {
   "domain": "nutra91.com",
@@ -956,7 +978,8 @@
   "industry": "Real estate",
   "category": "Broker",
   "area": "Ahmedabad",
-  "verified": true
+  "verified": true,
+  "url": "https://www.oaklinerealty.in"
  },
  {
   "domain": "onedentall.in",
@@ -970,7 +993,8 @@
   "industry": "Real estate",
   "category": "Broker",
   "area": "Ahmedabad",
-  "verified": true
+  "verified": true,
+  "url": "https://www.opusrealty.in"
  },
  {
   "domain": "orthopediccenter.in",
@@ -1012,7 +1036,8 @@
   "industry": "Other local services",
   "category": "Paperbag",
   "area": "INDIA",
-  "verified": true
+  "verified": true,
+  "url": "https://www.paricorporation.com"
  },
  {
   "domain": "pathakeyeclinic.com",
@@ -1054,7 +1079,8 @@
   "industry": "Other local services",
   "category": "Physiotherapist",
   "area": "INDIA",
-  "verified": true
+  "verified": true,
+  "url": "https://www.physio91.in"
  },
  {
   "domain": "plasticsurgeon91.com",
@@ -1068,7 +1094,8 @@
   "industry": "Home services",
   "category": "Plumber",
   "area": "INDIA",
-  "verified": true
+  "verified": true,
+  "url": "https://www.plumber91.com"
  },
  {
   "domain": "pmgorthopedics.in",
@@ -1131,7 +1158,8 @@
   "industry": "Real estate",
   "category": "Broker",
   "area": "Ahmedabad",
-  "verified": true
+  "verified": true,
+  "url": "https://www.propertypointer.in"
  },
  {
   "domain": "pulmodoc91.com",
@@ -1145,7 +1173,8 @@
   "industry": "Home services",
   "category": "Plumber",
   "area": "INDIA",
-  "verified": true
+  "verified": true,
+  "url": "https://www.quickplumber.in"
  },
  {
   "domain": "quitaddicts.pro",
@@ -1159,7 +1188,8 @@
   "industry": "Car and taxi rental",
   "category": "Car Rental",
   "area": "INDIA",
-  "verified": true
+  "verified": true,
+  "url": "https://www.rajasthancarrental.in"
  },
  {
   "domain": "realestatebroker.agency",
@@ -1173,7 +1203,8 @@
   "industry": "Real estate",
   "category": "Real Estate",
   "area": "Surat",
-  "verified": true
+  "verified": true,
+  "url": "https://www.realestatesurat.in"
  },
  {
   "domain": "recoverypath.in",
@@ -1215,7 +1246,8 @@
   "industry": "Addiction rehab",
   "category": "Rehab Centre",
   "area": "Ahmedabad",
-  "verified": true
+  "verified": true,
+  "url": "https://www.rehabscenter.in"
  },
  {
   "domain": "rehabsolutions.in",
@@ -1250,7 +1282,8 @@
   "industry": "Other local services",
   "category": "Revat Brix",
   "area": "USA",
-  "verified": true
+  "verified": true,
+  "url": "https://www.revatbrix.com"
  },
  {
   "domain": "revix.pro",
@@ -1264,21 +1297,24 @@
   "industry": "Healthcare",
   "category": "Event Planner",
   "area": "INDIA",
-  "verified": true
+  "verified": true,
+  "url": "https://www.royalsevent.in"
  },
  {
   "domain": "royalsproperty.com",
   "industry": "Real estate",
   "category": "Broker",
   "area": "Ahmedabad",
-  "verified": true
+  "verified": true,
+  "url": "https://www.royalsproperty.com"
  },
  {
   "domain": "royalsproperty.in",
   "industry": "Real estate",
   "category": "Broker",
   "area": "Ahmedabad",
-  "verified": true
+  "verified": true,
+  "url": "https://www.royalsproperty.in"
  },
  {
   "domain": "salonandnails.in",
@@ -1320,7 +1356,8 @@
   "industry": "Other local services",
   "category": "ophthalmologist",
   "area": "Mumbai",
-  "verified": true
+  "verified": true,
+  "url": "https://www.shahadvanceeyecare.com"
  },
  {
   "domain": "sheetmetalfabrication.in",
@@ -1334,14 +1371,16 @@
   "industry": "Home services",
   "category": "Solar",
   "area": "INDIA",
-  "verified": true
+  "verified": true,
+  "url": "https://www.shinysolar.in"
  },
  {
   "domain": "shreeorganicfutureoflife.com",
   "industry": "Other local services",
   "category": "Fertilizer",
   "area": "Gujarat",
-  "verified": true
+  "verified": true,
+  "url": "https://www.shreeorganicfutureoflife.com"
  },
  {
   "domain": "shreesairealestate.com",
@@ -1362,7 +1401,8 @@
   "industry": "Manufacturing and fabrication",
   "category": "food packaging",
   "area": "INDIA",
-  "verified": true
+  "verified": true,
+  "url": "https://www.siddhifoodpackaging.in"
  },
  {
   "domain": "skindoc91.com",
@@ -1411,7 +1451,8 @@
   "industry": "Manufacturing and fabrication",
   "category": "Gas",
   "area": "INDIA",
-  "verified": true
+  "verified": true,
+  "url": "https://www.specialitygas.in"
  },
  {
   "domain": "specialrehab.in",
@@ -1460,7 +1501,8 @@
   "industry": "Real estate",
   "category": "Sunrealty broker",
   "area": "Ahmedabad",
-  "verified": true
+  "verified": true,
+  "url": "https://www.sunrealtybroker.com"
  },
  {
   "domain": "sunshineestates.in",
@@ -1474,7 +1516,8 @@
   "industry": "Astrology",
   "category": "astro",
   "area": "INDIA",
-  "verified": true
+  "verified": true,
+  "url": "https://www.talkwithastro.in"
  },
  {
   "domain": "taxi91.in",
@@ -1516,7 +1559,8 @@
   "industry": "Healthcare",
   "category": "Dentists",
   "area": "Gujarat",
-  "verified": true
+  "verified": true,
+  "url": "https://www.thesmileworld.in"
  },
  {
   "domain": "tilecleaners.pro",
@@ -1614,7 +1658,8 @@
   "industry": "Lifestyle and events",
   "category": "Beauty Parlour",
   "area": "Hubli",
-  "verified": true
+  "verified": true,
+  "url": "https://www.vaishnaviglam.in"
  },
  {
   "domain": "vanitybyvaishakhee.com",
@@ -1663,7 +1708,8 @@
   "industry": "Manufacturing and fabrication",
   "category": "Sheet Metal Fabrication",
   "area": "INDIA",
-  "verified": true
+  "verified": true,
+  "url": "https://www.vorgrobe.com"
  },
  {
   "domain": "vyasanmuktikendra.in",
@@ -1677,6 +1723,7 @@
   "industry": "Healthcare",
   "category": "Hair Transplant",
   "area": "INDIA",
-  "verified": true
+  "verified": true,
+  "url": "https://www.welcomehairy.com"
  }
 ]

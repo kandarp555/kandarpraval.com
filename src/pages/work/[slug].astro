@@ -17,7 +17,7 @@ const related = (await getWork()).filter((x) => x.id !== item.id);
 const path = `/work/${item.id}`;
 const crumbs = [{ name: 'Work', path: '/work' }, { name: item.data.title, path }];
 ---
-<Base next={{ label: 'More work', href: '/work' }} progress title={item.data.title} description={item.data.description} type="article" noindex={item.data.draft}
+<Base next={{ label: 'More work', href: '/work' }} progress title={item.data.title} description={item.data.description} type="article" publishedTime={item.data.pubDate} modifiedTime={item.data.updatedDate} noindex={item.data.draft}
   schema={[articleSchema({ path, title: item.data.title, description: item.data.description, pubDate: item.data.pubDate, updatedDate: item.data.updatedDate }), breadcrumbSchema(crumbs)]}>
   <PageHeader tone="work" eyebrow={`${item.data.period} · ${item.data.role}`} title={item.data.title} lead={item.data.description} crumbs={crumbs} />
   {item.data.results.length > 0 && (

@@ -11,7 +11,7 @@ import PageHeader from '@/components/PageHeader.astro';
 import { breadcrumbSchema } from '@/lib/schema';
 import archive from '@/data/archive.json';
 
-type Item = { domain: string; industry: string; category: string; area: string; verified: boolean };
+type Item = { domain: string; industry: string; category: string; area: string; verified: boolean; url?: string };
 const items = archive as Item[];
 const crumbs = [{ name: 'Work', path: '/work' }, { name: 'Archive', path: '/work/archive' }];
 
@@ -38,7 +38,7 @@ const live = items.filter((i) => i.verified).length;
           <ul>
             {list.map((it) => (
               <li>
-                {it.verified ? <a href={`https://${it.domain}`} rel="nofollow noopener" target="_blank">{it.domain} ↗</a> : <span>{it.domain}</span>}
+                {it.verified ? <a href={it.url ?? `https://${it.domain}`} rel="nofollow noopener" target="_blank">{it.domain} ↗</a> : <span>{it.domain}</span>}
                 <span class="c">{it.category}{it.area && ` · ${it.area}`}</span>
               </li>
             ))}

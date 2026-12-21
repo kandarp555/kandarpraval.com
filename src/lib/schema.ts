@@ -62,7 +62,7 @@ export function websiteSchema() {
 }
 
 /** Har page ka apna WebPage node: kis bhasha mein, kiske baare mein, kab badla */
-export function webPageSchema(opts: { url: string; name: string; description: string; lang: string; image?: string; modified?: Date }) {
+export function webPageSchema(opts: { url: string; name: string; description: string; lang: string; image?: string; published?: Date; modified?: Date }) {
   return {
     '@type': 'WebPage',
     '@id': `${opts.url}#webpage`,
@@ -74,6 +74,7 @@ export function webPageSchema(opts: { url: string; name: string; description: st
     about: { '@id': PERSON_ID },
     author: { '@id': PERSON_ID },
     ...(opts.image ? { primaryImageOfPage: { '@type': 'ImageObject', url: opts.image } } : {}),
+    ...(opts.published ? { datePublished: opts.published.toISOString() } : {}),
     ...(opts.modified ? { dateModified: opts.modified.toISOString() } : {}),
   };
 }
@@ -97,6 +98,7 @@ export function articleSchema(opts: {
   pubDate: Date;
   updatedDate?: Date;
   image?: string;
+  lang?: string;
 }) {
   return {
     '@type': 'Article',
@@ -109,7 +111,7 @@ export function articleSchema(opts: {
     author: { '@id': PERSON_ID },
     publisher: { '@id': PERSON_ID },
     isPartOf: { '@id': WEBSITE_ID },
-    inLanguage: 'en-IN',
+    inLanguage: opts.lang ?? 'en-IN',
     ...(opts.image ? { image: abs(opts.image) } : {}),
   };
 }

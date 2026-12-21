@@ -3,7 +3,7 @@
 import Base from '@/layouts/Base.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import { breadcrumbSchema, articleSchema } from '@/lib/schema';
-import { type Lang, lp, alts } from '@/i18n/langs';
+import { type Lang, lp, alts, LANGS } from '@/i18n/langs';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -65,8 +65,8 @@ const T = {
 const path = lp(lang, '/life/philosophy');
 const crumbs = [{ name: T.life, path: lp(lang, '/life') }, { name: T.crumb, path }];
 ---
-<Base lang={lang} alternates={alts('/life/philosophy')} rawTitle={lang !== 'en'} next={{ label: T.next, href: lp(lang, '/life') }} progress title={T.title} description={T.desc}
-  schema={[breadcrumbSchema(crumbs), articleSchema({ path, title: T.h1, description: T.desc, pubDate: new Date('2026-12-15'), updatedDate: new Date('2026-12-19') })]}>
+<Base lang={lang} alternates={alts('/life/philosophy')} publishedTime={new Date('2026-12-15')} modifiedTime={new Date('2026-12-19')} rawTitle={lang !== 'en'} next={{ label: T.next, href: lp(lang, '/life') }} progress title={T.title} description={T.desc}
+  schema={[breadcrumbSchema(crumbs), articleSchema({ path, title: T.h1, description: T.desc, pubDate: new Date('2026-12-15'), updatedDate: new Date('2026-12-19'), lang: LANGS[lang].htmlLang })]}>
   <PageHeader lang={lang} eyebrow={T.eyebrow} title={T.h1} lead={T.lead} crumbs={crumbs} />
   <section class="section">
     <div class="narrow">

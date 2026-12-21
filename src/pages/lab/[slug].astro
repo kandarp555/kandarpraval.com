@@ -17,7 +17,7 @@ const related = (await getLab()).filter((x) => x.id !== item.id);
 const path = `/lab/${item.id}`;
 const crumbs = [{ name: 'Lab', path: '/lab' }, { name: item.data.title, path }];
 ---
-<Base next={{ label: 'More from the Lab', href: '/lab' }} progress title={item.data.title} description={item.data.description} type="article" noindex={item.data.draft}
+<Base next={{ label: 'More from the Lab', href: '/lab' }} progress title={item.data.title} description={item.data.description} type="article" publishedTime={item.data.pubDate} modifiedTime={item.data.updatedDate} noindex={item.data.draft}
   schema={[articleSchema({ path, title: item.data.title, description: item.data.description, pubDate: item.data.pubDate, updatedDate: item.data.updatedDate }), breadcrumbSchema(crumbs)]}>
   <PageHeader tone="lab" eyebrow={`Lab · ${item.data.status}`} title={item.data.title} lead={item.data.description} crumbs={crumbs}>
     {item.data.url && <p style="margin-top:1.25rem"><a class="btn" href={item.data.url} rel="nofollow noopener" target="_blank">Open {item.data.title} →</a></p>}

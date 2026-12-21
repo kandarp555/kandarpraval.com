@@ -5,6 +5,10 @@
  * Result: scripts/archive-report.csv (domain, status, final URL, page title)
  * Ye script archive.json ko KHUD nahi badalti. Report dekh ke jo site sach mein
  * tumhara kaam dikhati hai, uske liye archive.json mein "verified": true karo.
+ *
+ * npm run check-archive -- --apply
+ *   Verified sites ka final URL (redirect ke baad wala) archive.json mein "url" bana deta hai,
+ *   taaki archive page pe koi link redirect na ho. Jo verified site 4xx/5xx/DOWN de, uski list dikhata hai.
  */
 import { readFile, writeFile } from 'node:fs/promises';
 
@@ -40,3 +44,20 @@ const csv = rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).j
 await writeFile(new URL('./archive-report.csv', import.meta.url), csv + '\n');
 const up = rows.slice(1).filter((r) => r[1].startsWith('2')).length;
 console.log(`\n✓ ${up} of ${rows.length - 1} domains answered with 2xx. Report: scripts/archive-report.csv`);
+
+if (process.argv.includes('--apply')) {
+  const byDomain = new Map(rows.slice(1).map((r) => [r[0], r]));
+  let fixed = 0;
+  const broken = [];
+  for (const item of list) {
+    if (!item.verified) continue;
+    const [, status, finalUrl] = byDomain.get(item.domain) ?? [];
+    if (status?.startsWith('2') && finalUrl) {
+      const clean = finalUrl.replace(/\/$/, '');
+      if (clean !== `https://${item.domain}`) { item.url = clean; fixed++; } else delete item.url;
+    } else broken.push(`${item.domain} (${status})`);
+  }
+  await writeFile(new URL('../src/data/archive.json', import.meta.url), JSON.stringify(list, null, 1) + '\n');
+  console.log(`\n✓ ${fixed} verified links now point to their final URL.`);
+  if (broken.length) console.log(`⚠ Verified but not answering 2xx (set "verified": false?):\n  ${broken.join('\n  ')}`);
+}

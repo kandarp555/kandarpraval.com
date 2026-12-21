@@ -56,7 +56,7 @@ const canonical = new URL(cleanPath, SITE.url).toString();
 const ogSlug = (cleanPath.replace(/^\/(hi|gu)(?=\/|$)/, '').replace(/^\/|\/$/g, '').replace(/\//g, '-')) || 'home';
 const ogPath = fs.existsSync(`public/og/${ogSlug}.png`) ? `/og/${ogSlug}.png` : image;
 const ogImage = new URL(ogPath, SITE.url).toString();
-const jsonLd = graph(personSchema(), websiteSchema(), webPageSchema({ url: canonical, name: fullTitle, description, lang: L.htmlLang, image: ogImage, modified: modifiedTime }), ...schema);
+const jsonLd = graph(personSchema(), websiteSchema(), webPageSchema({ url: canonical, name: fullTitle, description, lang: L.htmlLang, image: ogImage, published: publishedTime, modified: modifiedTime ?? publishedTime }), ...schema);
 ---
 <!doctype html>
 <html lang={L.htmlLang}>

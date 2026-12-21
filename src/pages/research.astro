@@ -19,7 +19,7 @@ const label: Record<string, string> = { week: 'Week', date: 'Date', indexed_urls
 const idx = show.map((k) => head.indexOf(k));
 const crumbs = [{ name: 'Research', path: '/research' }];
 ---
-<Base progress next={{ label: 'How this site is built', href: '/work/this-site' }} title="Research - How a New Name Gets Found by Google and AI" description="An open SEO experiment by Kandarp Raval: how long until a new person is indexed, ranked and recognised by Google and AI assistants. Hypotheses written on Day 0."
+<Base publishedTime={new Date('2026-12-19')} modifiedTime={new Date('2026-12-21')} progress next={{ label: 'How this site is built', href: '/work/this-site' }} title="Research - How a New Name Gets Found by Google and AI" description="An open SEO experiment by Kandarp Raval: how long until a new person is indexed, ranked and recognised by Google and AI assistants. Hypotheses written on Day 0."
   schema={[breadcrumbSchema(crumbs), articleSchema({ path: '/research', title: 'How a new name gets found by Google and AI', description: 'An open SEO experiment, measured weekly from Day 0.', pubDate: new Date('2026-12-19') })]}>
   <PageHeader eyebrow="Research · Day 0: 19 December 2026" title="How does a new name get found?" lead="An open experiment: how long it takes Google and AI assistants to find, rank and recognise a new person, and which actions actually move that." crumbs={crumbs} />
 
