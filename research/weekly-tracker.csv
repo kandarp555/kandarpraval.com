@@ -1,3 +1,4 @@
 week,date,indexed_urls,sitemap_urls,gsc_impressions_7d,gsc_clicks_7d,brand_position_en,brand_position_hi,brand_position_gu,top_ranking_url,knowledge_panel,kg_api_entity,image_results,ai_chatgpt,ai_claude,ai_gemini,ai_perplexity,ai_copilot,ai_bots_seen,referring_domains,psi_mobile_perf,psi_seo,notes
 0,2026-12-19,0,43,0,0,,,,,no,no,0,,,,,,,0,100,100,Day 0: opened to Google
-0,2026-12-20,5,43,,,1,,,/,no,,yes,correct,unknown,partial,unknown,correct,Google 113; Anthropic 111; Apple 77; OpenAI 16; Microsoft 8; Perplexity 0,0,100,100,Day 1 (4.5 h after sitemap): #1 organic + first in Google AI Overview; photo in Google Images
+0,2026-12-20,5,43,,,1,,,/,no,,yes,correct,unknown,partial,unknown,correct,,0,100,100,Day 1 (4.5 h after sitemap): #1 organic + first in Google AI Overview; photo in Google Images
+0,2026-12-21,,43,,,,,,,,,,,,,,,Google 113; Anthropic 111; Apple 77; OpenAI 16; Microsoft 8; Perplexity 0,0,,,"Day 2 (partial, not a weekly row): AI crawler counts from Cloudflare (first ~2 days); Ahrefs shows 888 referring domains but all spam/nofollow, so real = 0; Ahrefs Health 100, AI Discoverability 94"
