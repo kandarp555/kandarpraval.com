@@ -8,6 +8,8 @@ skills: [Local SEO, Multi-site management, Content, Google Search Console, Call 
 results:
   - { label: "Inbound calls per day across the networks, at peak", value: "~100", source: "Call reports, NoovaTek" }
   - { label: "Websites built and managed", value: "100+", source: "Project records, 2023-2026" }
+  - { label: "Rehabilitation centres in the rehab network", value: "100+", source: "Partner records, NoovaTek" }
+  - { label: "Car rental partners across India", value: "800+", source: "Partner records, NoovaTek" }
   - { label: "Car rental sites in one network (CarRentals91)", value: "30+", source: "Project records" }
   - { label: "Real estate sites in one network (BrokerSampark)", value: "30+", source: "Project records" }
 order: 1
@@ -29,6 +31,7 @@ I worked on this from the ground up at NoovaTek, a US-based startup with a team 
 - **Went to the market first.** I visited local shops and service businesses, asked what they needed online, and signed them up.
 - **Wrote the content.** I started as a content writer and wrote pages for hundreds of local searches.
 - **Built and managed the sites.** I ran networks of 30+ websites each, alone, including CarRentals91 for car rentals and BrokerSampark for real estate.
+- **Grew the partner side.** The networks connected searchers with 100+ rehabilitation centres and 800+ car rental partners across India.
 - **Owned the whole chain.** By the end I handled everything from the database and content to design, SEO and checking that calls were good enough to send to clients.
 
 ## Industries
