@@ -118,6 +118,7 @@ const stack = [
       <dl class="stack-list">
         {stack.map(([k, val]) => <div><dt>{k}</dt><dd>{val}</dd></div>)}
       </dl>
+      <p class="muted small">The full source code is public: <a class="ul" href="https://github.com/kandarp555/kandarpraval.com" rel="noopener">github.com/kandarp555/kandarpraval.com</a>.</p>
       <h2 style="margin-top:3rem">Milestones</h2>
       <ol class="ms">
         {metrics.milestones.map((m) => <li><span class="muted">{fmtDate(new Date(m.date))}</span> {m.event}</li>)}
