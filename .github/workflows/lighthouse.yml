@@ -1,4 +1,7 @@
-# Har push pe live site ka Lighthouse test. Koi score target se gira to GitHub laal X dikhayega.
+# Lighthouse test of the live site on every push.
+# Accessibility, best practices and SEO must be 100 (fails the run).
+# Performance only warns: GitHub's shared runners give noisy speed scores.
+# Real speed is tracked with PageSpeed Insights (npm run metrics).
 name: Lighthouse
 on:
   push:
