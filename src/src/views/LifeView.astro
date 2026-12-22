@@ -1,0 +1,74 @@
+---
+/** Life page - teeno bhashaon ke liye. Text: src/i18n/pages.ts */
+import Base from '@/layouts/Base.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import { breadcrumbSchema, collectionPageSchema } from '@/lib/schema';
+import { getWritings, fmtDate } from '@/lib/content';
+import { LIFE } from '@/i18n/pages';
+import { type Lang, LANGS, lp, alts } from '@/i18n/langs';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = LIFE[lang];
+const crumbs = [{ name: t.crumb, path: lp(lang, '/life') }];
+const writings = await getWritings();
+const collection = collectionPageSchema({
+  path: lp(lang, '/life'), name: t.h1, description: t.desc, lang: LANGS[lang].htmlLang,
+  parts: [
+    { name: 'Philosophy', path: lp(lang, '/life/philosophy') },
+    { name: 'Trading journey', path: lp(lang, '/life/trading-journey') },
+    ...writings.map((w) => ({ name: w.data.title, path: `/life/thoughts/${w.id}` })),
+  ],
+});
+---
+<Base lang={lang} alternates={alts('/life')} rawTitle={lang !== 'en'} next={{ label: t.next, href: '/lab' }} title={t.title} description={t.desc} schema={[collection, breadcrumbSchema(crumbs)]}>
+  <PageHeader lang={lang} tone="life" eyebrow={t.eyebrow} title={t.h1} lead={t.lead} crumbs={crumbs} />
+
+  <section class="section">
+    <div class="container grid grid-3">
+      {t.doors.map((d) => <a href={lp(lang, d.href)} class="card door"><h2>{d.title}</h2><p class="muted">{d.text}</p></a>)}
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="container">
+      <h2>{t.beyondH}</h2>
+      <p class="muted" style="margin-top:.75rem;max-width:36em">{t.beyondP}</p>
+      <div class="beyond">{t.beyond.map((b) => <div><h3>{b.t}</h3><p>{b.d}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="section" id="thoughts">
+    <div class="narrow">
+      <h2>{t.thoughtsH}</h2>
+      {writings.length === 0 ? (
+        <p class="muted" style="margin-top:1rem">{t.thoughtsEmpty}</p>
+      ) : (
+        <ul class="list">
+          {writings.map((w) => (
+            <li>
+              <a href={`/life/thoughts/${w.id}`}><span class="t">{w.data.title}{w.data.draft && ' (draft)'}</span><span class="d">{fmtDate(w.data.pubDate)}</span></a>
+              <p class="muted">{w.data.description}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .beyond { display: grid; gap: var(--space-6) var(--space-7); grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); margin-top: var(--space-6); }
+  .beyond div { border-top: 1px solid var(--ink); padding-top: var(--space-4); }
+  .beyond h3 { font-size: var(--step-1); }
+  .beyond p { margin-top: var(--space-2); color: var(--ink-2); font-size: .98rem; }
+  .door h2 { font-size: var(--step-2); }
+  .door p { margin-top: var(--space-2); }
+  .list { list-style: none; padding: 0; margin-top: var(--space-5); }
+  .list li { padding-block: var(--space-4); border-bottom: 1px solid var(--line); }
+  .list a { display: flex; justify-content: space-between; gap: var(--space-4); color: var(--ink); }
+  .list a:hover .t { color: var(--accent); }
+  .t { font-size: var(--step-1); font-weight: 500; }
+  .d { color: var(--ink-3); font-size: var(--step--1); white-space: nowrap; }
+  .list p { margin-top: .25rem; font-size: .95rem; }
+</style>

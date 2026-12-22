@@ -1,0 +1,23 @@
+---
+/**
+ * "In short" - har lambe page ke upar 3-4 lines ka saar.
+ * Jo padhna nahi chahta, wo bhi 10 second mein samajh jaye.
+ * AI answer engines bhi aise saaf summary ko pasand karte hain.
+ */
+interface Props { items: string[]; label?: string }
+const { items, label = 'In short' } = Astro.props;
+---
+{items.length > 0 && (
+  <aside class="in-short" aria-label={label}>
+    <p class="label">{label}</p>
+    <ul>{items.map((i) => <li>{i}</li>)}</ul>
+  </aside>
+)}
+
+<style>
+  .in-short { background: var(--soft); padding: var(--space-5) var(--space-6); margin-bottom: var(--space-7); max-width: var(--measure); }
+  .label { font-size: var(--step--1); font-weight: 600; color: var(--accent); }
+  .in-short ul { list-style: none; padding: 0; margin-top: var(--space-3); display: grid; gap: .6rem; }
+  .in-short li { padding-left: 1.2rem; position: relative; font-weight: 500; line-height: 1.5; }
+  .in-short li::before { content: ''; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+</style>

@@ -1,0 +1,24 @@
+# Har push pe live site ka Lighthouse test. Koi score target se gira to GitHub laal X dikhayega.
+name: Lighthouse
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Wait for Cloudflare deploy
+        run: sleep 150
+      - name: Lighthouse
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          urls: |
+            https://kandarpraval.com/
+            https://kandarpraval.com/about
+            https://kandarpraval.com/work
+            https://kandarpraval.com/gu
+          configPath: ./lighthouserc.json
+          uploadArtifacts: true
+          temporaryPublicStorage: true

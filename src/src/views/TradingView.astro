@@ -1,0 +1,107 @@
+---
+/** Trading journey - teeno bhashaon mein. Koi tips nahi, sirf safar. */
+import Base from '@/layouts/Base.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import InShort from '@/components/InShort.astro';
+import { breadcrumbSchema, articleSchema } from '@/lib/schema';
+import { type Lang, lp, alts, LANGS } from '@/i18n/langs';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const T = {
+  en: {
+    title: 'Trading Journey - Rules, Discipline & Ego', life: 'Life', crumb: 'Trading journey', eyebrow: 'Life · Trading', back: 'Back to Life', inShort: 'In short',
+    desc: 'Kandarp Raval on trading as a skill: rule-based systems, backtesting, no-emotion execution, and why beating your own ego matters most. Not financial advice.',
+    h1: 'Trading taught me to beat my own ego', lead: 'The market is the most honest teacher I\u2019ve had. It doesn\u2019t care what I think. It only rewards discipline.',
+    short: ['I trade with rule-based systems that I build and backtest myself.', 'No emotion: the rules decide, not the mood.', 'Trading is a skill, and the hardest part is the ego.', 'This is my personal journey. It is not financial advice.'],
+    skillH: 'Trading is a skill',
+    skill: ['Most people see trading as luck or a shortcut to money. I see it as a skill, like karate or music. It needs practice, structure and years of patience. And like any real skill, most people who try it give up or lose money.', 'What separates the few who last isn\u2019t a secret indicator. It\u2019s the personality they build: calm, patient and honest with themselves.'],
+    howH: 'How I trade',
+    rules: [['Build a system first', 'Every trade comes from a specific, written system: clear conditions for entry, exit and risk. If it isn\u2019t in the system, I don\u2019t take it.'], ['Backtest before trusting it', 'A system has to prove itself on past data before it gets real money. Most ideas fail here, and that\u2019s the point.'], ['Follow the rules, not the mood', 'Once a system is live, the rules decide. Fear, hope and excitement don\u2019t get a vote.'], ['Protect the downside', 'Losses are part of the game. The job is to keep them small and planned, so one bad day can never end the journey.']],
+    egoH: 'The real opponent is the ego',
+    ego: ['The hardest part of trading isn\u2019t the chart. It\u2019s me. The ego wants to be right. It wants to win back a loss immediately, to hold a bad trade because closing it feels like admitting a mistake, to bet bigger after a lucky win.', 'To win in the market you have to defeat two things: emotion and ego. You either cut the ego down or keep it quiet long enough to follow your own rules. That\u2019s not easy, and it\u2019s why so few traders succeed.'],
+    quote: '\u201cThe market doesn\u2019t punish you for being wrong. It punishes you for refusing to accept it.\u201d',
+    philo: 'This is the same lesson my philosophy keeps teaching me: a smaller ego is a calmer, clearer mind. Trading just gives me a daily test of it, with a scoreboard.', philoLink: 'Read my philosophy',
+    workH: 'What trading changed in my work',
+    work: [['Process over outcome.', 'One good or bad result means little. A good process wins over time. SEO works the same way.'], ['Test before you trust.', 'I backtest systems; I also test pages, titles and ad creatives before scaling them.'], ['Accept small losses early.', 'In trading and in projects, stopping a bad idea fast is a skill.']],
+    shareH: 'What I share here, and what I don\u2019t',
+    share: 'I share my journey, mindset and lessons. I don\u2019t share stock tips, calls, targets or ready-made strategies. In India, recommending trades or offering trading strategies to others for a fee needs SEBI registration as a Research Analyst, and I\u2019m not registered. If I ever offer more, it will be done the proper, legal way.',
+    disc: 'Disclaimer: This page is a personal journal for learning and reflection. It is not investment advice, research or a recommendation to buy or sell anything. Trading involves risk, and most traders lose money. Please do your own research and speak to a SEBI-registered professional before you trade.',
+  },
+  hi: {
+    title: 'ट्रेडिंग का सफ़र - नियम, अनुशासन और अहंकार - कंदर्प रावल', life: 'जीवन', crumb: 'ट्रेडिंग का सफ़र', eyebrow: 'जीवन · ट्रेडिंग', back: 'जीवन पर वापस', inShort: 'संक्षेप में',
+    desc: 'कंदर्प रावल ट्रेडिंग को एक हुनर मानते हैं: नियमों पर बने सिस्टम, बैकटेस्टिंग, बिना भावना के ट्रेड, और अपने अहंकार को हराना। ये वित्तीय सलाह नहीं है।',
+    h1: 'ट्रेडिंग ने मुझे अपना अहंकार हराना सिखाया', lead: 'बाज़ार सबसे ईमानदार गुरु है। उसे मेरी राय से फ़र्क नहीं पड़ता। वो सिर्फ़ अनुशासन का इनाम देता है।',
+    short: ['मैं नियमों पर बने सिस्टम से ट्रेड करता हूँ, जिन्हें मैं खुद बनाता और बैकटेस्ट करता हूँ।', 'भावना नहीं: फ़ैसला नियम करते हैं, मूड नहीं।', 'ट्रेडिंग एक हुनर है, और सबसे मुश्किल हिस्सा अहंकार है।', 'ये मेरा निजी सफ़र है। ये वित्तीय सलाह नहीं है।'],
+    skillH: 'ट्रेडिंग एक हुनर है',
+    skill: ['ज़्यादातर लोग ट्रेडिंग को किस्मत या पैसे का शॉर्टकट समझते हैं। मैं इसे कराटे या संगीत जैसा हुनर मानता हूँ। इसमें अभ्यास, ढाँचा और सालों का धैर्य चाहिए। और हर असली हुनर की तरह, ज़्यादातर लोग या तो छोड़ देते हैं या पैसे गँवाते हैं।', 'जो कुछ लोग टिकते हैं, उनमें फ़र्क किसी गुप्त इंडिकेटर का नहीं होता। फ़र्क उस स्वभाव का होता है जो वे बनाते हैं: शांत, धैर्यवान और खुद से ईमानदार।'],
+    howH: 'मैं कैसे ट्रेड करता हूँ',
+    rules: [['पहले सिस्टम बनाओ', 'हर ट्रेड एक तय, लिखे हुए सिस्टम से आता है: एंट्री, एग्ज़िट और रिस्क की साफ़ शर्तें। जो सिस्टम में नहीं, वो ट्रेड मैं नहीं लेता।'], ['भरोसे से पहले बैकटेस्ट', 'असली पैसा लगाने से पहले सिस्टम को पुराने डेटा पर खुद को साबित करना होता है। ज़्यादातर आइडिया यहीं फ़ेल हो जाते हैं, और यही इसका मकसद है।'], ['मूड नहीं, नियम मानो', 'सिस्टम चालू होने के बाद फ़ैसला नियम करते हैं। डर, उम्मीद और जोश को वोट नहीं मिलता।'], ['नुकसान को सीमित रखो', 'नुकसान खेल का हिस्सा है। काम है उसे छोटा और पहले से तय रखना, ताकि एक बुरा दिन कभी पूरा सफ़र ख़त्म न कर सके।']],
+    egoH: 'असली विरोधी अहंकार है',
+    ego: ['ट्रेडिंग का सबसे मुश्किल हिस्सा चार्ट नहीं, मैं खुद हूँ। अहंकार सही साबित होना चाहता है। वो नुकसान तुरंत वापस जीतना चाहता है, बुरे ट्रेड को पकड़े रहना चाहता है क्योंकि उसे बंद करना गलती मानने जैसा लगता है, और किस्मत से जीतने के बाद बड़ा दाँव लगाना चाहता है।', 'बाज़ार में जीतने के लिए दो चीज़ें हरानी पड़ती हैं: भावना और अहंकार। या तो अहंकार को छोटा करो, या उसे इतनी देर चुप रखो कि अपने नियम मान सको। ये आसान नहीं है, और इसी वजह से बहुत कम ट्रेडर सफल होते हैं।'],
+    quote: '\u201cबाज़ार गलत होने की सज़ा नहीं देता। वो गलती न मानने की सज़ा देता है।\u201d',
+    philo: 'यही सीख मेरा दर्शन भी बार-बार देता है: छोटा अहंकार, शांत और साफ़ मन। ट्रेडिंग बस रोज़ इसकी परीक्षा लेती है, स्कोरबोर्ड के साथ।', philoLink: 'मेरा दर्शन पढ़ें',
+    workH: 'ट्रेडिंग ने मेरे काम में क्या बदला',
+    work: [['नतीजे से ज़्यादा प्रक्रिया।', 'एक अच्छा या बुरा नतीजा ज़्यादा मायने नहीं रखता। अच्छी प्रक्रिया समय के साथ जीतती है। SEO भी ऐसे ही काम करता है।'], ['भरोसे से पहले टेस्ट।', 'मैं सिस्टम बैकटेस्ट करता हूँ; उसी तरह पेज, टाइटल और ऐड भी बढ़ाने से पहले टेस्ट करता हूँ।'], ['छोटे नुकसान जल्दी मानो।', 'ट्रेडिंग हो या प्रोजेक्ट, गलत आइडिया को जल्दी रोकना एक हुनर है।']],
+    shareH: 'मैं यहाँ क्या बताता हूँ, और क्या नहीं',
+    share: 'मैं अपना सफ़र, सोच और सीख बताता हूँ। स्टॉक टिप्स, कॉल, टारगेट या तैयार स्ट्रैटेजी नहीं देता। भारत में दूसरों को ट्रेड की सलाह देने या फ़ीस लेकर ट्रेडिंग स्ट्रैटेजी देने के लिए SEBI में रिसर्च एनालिस्ट रजिस्ट्रेशन ज़रूरी है, और मैं रजिस्टर्ड नहीं हूँ। अगर कभी आगे कुछ दूँगा, तो सही और कानूनी तरीके से।',
+    disc: 'डिस्क्लेमर: ये पेज सीखने और सोचने के लिए एक निजी डायरी है। ये निवेश सलाह, रिसर्च या कुछ खरीदने-बेचने की सिफ़ारिश नहीं है। ट्रेडिंग में जोखिम है, और ज़्यादातर ट्रेडर पैसे गँवाते हैं। ट्रेड करने से पहले खुद रिसर्च करें और SEBI-रजिस्टर्ड प्रोफ़ेशनल से बात करें।',
+  },
+  gu: {
+    title: 'ટ્રેડિંગની સફર - નિયમ, શિસ્ત અને અહંકાર - કંદર્પ રાવલ', life: 'જીવન', crumb: 'ટ્રેડિંગની સફર', eyebrow: 'જીવન · ટ્રેડિંગ', back: 'જીવન પર પાછા', inShort: 'ટૂંકમાં',
+    desc: 'કંદર્પ રાવલ ટ્રેડિંગને એક કૌશલ્ય માને છે: નિયમો પર બનેલી સિસ્ટમ, બૅકટેસ્ટિંગ, લાગણી વગર ટ્રેડ, અને પોતાના અહંકારને હરાવવો. આ નાણાકીય સલાહ નથી.',
+    h1: 'ટ્રેડિંગે મને મારો અહંકાર હરાવતા શીખવ્યું', lead: 'બજાર સૌથી પ્રામાણિક ગુરુ છે. એને મારા મતથી ફરક નથી પડતો. એ ફક્ત શિસ્તનું ઇનામ આપે છે.',
+    short: ['હું નિયમો પર બનેલી સિસ્ટમથી ટ્રેડ કરું છું, જે હું જાતે બનાવું અને બૅકટેસ્ટ કરું છું.', 'લાગણી નહીં: નિર્ણય નિયમો કરે, મૂડ નહીં.', 'ટ્રેડિંગ એક કૌશલ્ય છે, અને સૌથી અઘરો ભાગ અહંકાર છે.', 'આ મારી અંગત સફર છે. આ નાણાકીય સલાહ નથી.'],
+    skillH: 'ટ્રેડિંગ એક કૌશલ્ય છે',
+    skill: ['મોટા ભાગના લોકો ટ્રેડિંગને નસીબ કે પૈસાનો શૉર્ટકટ સમજે છે. હું એને કરાટે કે સંગીત જેવું કૌશલ્ય માનું છું. એમાં અભ્યાસ, માળખું અને વર્ષોની ધીરજ જોઈએ. અને દરેક સાચા કૌશલ્યની જેમ, મોટા ભાગના લોકો કાં તો છોડી દે છે કે પૈસા ગુમાવે છે.', 'જે થોડા લોકો ટકે છે, તેમનામાં ફરક કોઈ ગુપ્ત ઇન્ડિકેટરનો નથી. ફરક એ સ્વભાવનો છે જે તેઓ ઘડે છે: શાંત, ધીરજવાળો અને પોતાની સાથે પ્રામાણિક.'],
+    howH: 'હું કેવી રીતે ટ્રેડ કરું છું',
+    rules: [['પહેલા સિસ્ટમ બનાવો', 'દરેક ટ્રેડ એક ચોક્કસ, લખેલી સિસ્ટમમાંથી આવે છે: એન્ટ્રી, એક્ઝિટ અને રિસ્કની સ્પષ્ટ શરતો. જે સિસ્ટમમાં નથી, એ ટ્રેડ હું નથી લેતો.'], ['વિશ્વાસ પહેલાં બૅકટેસ્ટ', 'સાચા પૈસા લગાવતા પહેલાં સિસ્ટમે જૂના ડેટા પર પોતાને સાબિત કરવી પડે. મોટા ભાગના આઇડિયા અહીં જ નિષ્ફળ જાય છે, અને એ જ એનો હેતુ છે.'], ['મૂડ નહીં, નિયમ માનો', 'સિસ્ટમ ચાલુ થયા પછી નિર્ણય નિયમો કરે. ડર, આશા અને ઉત્સાહને મત નથી મળતો.'], ['નુકસાનને મર્યાદિત રાખો', 'નુકસાન રમતનો ભાગ છે. કામ એને નાનું અને પહેલેથી નક્કી રાખવાનું છે, જેથી એક ખરાબ દિવસ ક્યારેય આખી સફર પૂરી ન કરી દે.']],
+    egoH: 'સાચો વિરોધી અહંકાર છે',
+    ego: ['ટ્રેડિંગનો સૌથી અઘરો ભાગ ચાર્ટ નથી, હું પોતે છું. અહંકાર સાચો સાબિત થવા માગે છે. એ નુકસાન તરત પાછું જીતવા માગે છે, ખરાબ ટ્રેડ પકડી રાખવા માગે છે કારણ કે એને બંધ કરવું ભૂલ સ્વીકારવા જેવું લાગે છે, અને નસીબથી જીત્યા પછી મોટો દાવ લગાવવા માગે છે.', 'બજારમાં જીતવા બે વસ્તુ હરાવવી પડે: લાગણી અને અહંકાર. કાં તો અહંકારને નાનો કરો, કાં તો એને એટલો સમય શાંત રાખો કે પોતાના નિયમ પાળી શકો. આ સહેલું નથી, અને એટલે જ બહુ ઓછા ટ્રેડર સફળ થાય છે.'],
+    quote: '\u201cબજાર ખોટા હોવાની સજા નથી આપતું. એ ભૂલ ન સ્વીકારવાની સજા આપે છે.\u201d',
+    philo: 'આ જ શીખ મારું તત્વજ્ઞાન પણ વારંવાર આપે છે: નાનો અહંકાર, શાંત અને સ્પષ્ટ મન. ટ્રેડિંગ બસ રોજ એની પરીક્ષા લે છે, સ્કોરબોર્ડ સાથે.', philoLink: 'મારું તત્વજ્ઞાન વાંચો',
+    workH: 'ટ્રેડિંગે મારા કામમાં શું બદલ્યું',
+    work: [['પરિણામ કરતાં પ્રક્રિયા.', 'એક સારું કે ખરાબ પરિણામ બહુ મહત્ત્વનું નથી. સારી પ્રક્રિયા સમય સાથે જીતે છે. SEO પણ એ જ રીતે કામ કરે છે.'], ['વિશ્વાસ પહેલાં ટેસ્ટ.', 'હું સિસ્ટમ બૅકટેસ્ટ કરું છું; એ જ રીતે પેજ, ટાઇટલ અને ઍડ પણ વધારતા પહેલાં ટેસ્ટ કરું છું.'], ['નાનાં નુકસાન વહેલાં સ્વીકારો.', 'ટ્રેડિંગ હોય કે પ્રોજેક્ટ, ખોટા આઇડિયાને જલ્દી રોકવો એક કૌશલ્ય છે.']],
+    shareH: 'હું અહીં શું કહું છું, અને શું નહીં',
+    share: 'હું મારી સફર, વિચાર અને શીખ કહું છું. સ્ટૉક ટિપ્સ, કૉલ, ટાર્ગેટ કે તૈયાર સ્ટ્રેટેજી નથી આપતો. ભારતમાં બીજાને ટ્રેડની સલાહ આપવા કે ફી લઈને ટ્રેડિંગ સ્ટ્રેટેજી આપવા માટે SEBIમાં રિસર્ચ એનાલિસ્ટ રજિસ્ટ્રેશન જરૂરી છે, અને હું રજિસ્ટર્ડ નથી. જો ક્યારેય આગળ કંઈ આપીશ, તો સાચી અને કાયદેસર રીતે.',
+    disc: 'ડિસ્ક્લેમર: આ પેજ શીખવા અને વિચારવા માટેની અંગત ડાયરી છે. આ રોકાણ સલાહ, રિસર્ચ કે કંઈ ખરીદવા-વેચવાની ભલામણ નથી. ટ્રેડિંગમાં જોખમ છે, અને મોટા ભાગના ટ્રેડર પૈસા ગુમાવે છે. ટ્રેડ કરતા પહેલાં જાતે રિસર્ચ કરો અને SEBI-રજિસ્ટર્ડ પ્રોફેશનલ સાથે વાત કરો.',
+  },
+}[lang];
+const path = lp(lang, '/life/trading-journey');
+const crumbs = [{ name: T.life, path: lp(lang, '/life') }, { name: T.crumb, path }];
+---
+<Base lang={lang} alternates={alts('/life/trading-journey')} publishedTime={new Date('2026-12-19')} rawTitle={lang !== 'en'} next={{ label: T.back, href: lp(lang, '/life') }} progress title={T.title} description={T.desc}
+  schema={[breadcrumbSchema(crumbs), articleSchema({ path, title: T.h1, description: T.desc, pubDate: new Date('2026-12-19'), lang: LANGS[lang].htmlLang })]}>
+  <PageHeader lang={lang} tone="life" eyebrow={T.eyebrow} title={T.h1} lead={T.lead} crumbs={crumbs} />
+  <section class="section">
+    <div class="narrow prose">
+      <InShort items={T.short} label={T.inShort} />
+      <h2>{T.skillH}</h2>
+      {T.skill.map((p) => <p>{p}</p>)}
+      <h2>{T.howH}</h2>
+    </div>
+    <div class="narrow">
+      <ol class="rules">{T.rules.map(([h, d], i) => <li><span class="n">{i + 1}</span><div><h3>{h}</h3><p>{d}</p></div></li>)}</ol>
+    </div>
+    <div class="narrow prose">
+      <h2>{T.egoH}</h2>
+      {T.ego.map((p) => <p>{p}</p>)}
+      <blockquote>{T.quote}</blockquote>
+      <p>{T.philo} <a href={lp(lang, '/life/philosophy')}>{T.philoLink} →</a></p>
+      <h2>{T.workH}</h2>
+      <ul>{T.work.map(([b, d]) => <li><strong>{b}</strong> {d}</li>)}</ul>
+      <h2>{T.shareH}</h2>
+      <p>{T.share}</p>
+      <p class="note">{T.disc}</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .rules { list-style: none; padding: 0; margin-block: var(--space-5); border-top: 1px solid var(--ink); }
+  .rules li { display: grid; grid-template-columns: 2.5rem 1fr; gap: var(--space-4); padding-block: var(--space-5); border-bottom: 1px solid var(--line); }
+  .n { font-size: var(--step-2); font-weight: 500; color: var(--accent); }
+  .rules h3 { font-size: var(--step-1); }
+  .rules p { margin-top: var(--space-2); color: var(--ink-2); }
+  :lang(hi) blockquote, :lang(gu) blockquote { font-family: var(--font-sans); font-style: normal; }
+</style>

@@ -1,0 +1,67 @@
+---
+/**
+ * WORK ARCHIVE - har domain jis pe KD ne content, SEO aur design ka kaam kiya.
+ * Data: src/data/archive.json
+ * Link sirf tab dikhta hai jab "verified": true ho (KD ne khud check kiya ki
+ * site live hai aur us pe abhi bhi uska kaam hai). Baaki sirf naam.
+ * Live check:  npm run check-archive
+ */
+import Base from '@/layouts/Base.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import { breadcrumbSchema } from '@/lib/schema';
+import archive from '@/data/archive.json';
+
+type Item = { domain: string; industry: string; category: string; area: string; verified: boolean; url?: string };
+const items = archive as Item[];
+const crumbs = [{ name: 'Work', path: '/work' }, { name: 'Archive', path: '/work/archive' }];
+
+const groups = Object.entries(
+  items.reduce<Record<string, Item[]>>((acc, it) => { (acc[it.industry] ??= []).push(it); return acc; }, {}),
+).sort((a, b) => b[1].length - a[1].length);
+const live = items.filter((i) => i.verified).length;
+---
+<Base next={{ label: 'Life beyond work', href: '/life' }} title="240 Websites I Worked On - Work Archive" description={`An archive of ${items.length} website domains Kandarp Raval worked on: content, SEO and design across healthcare, real estate, rentals, rehab and more.`} schema={[breadcrumbSchema(crumbs)]}>
+  <PageHeader eyebrow="Work · Archive" title="Every website I worked on" lead={`${items.length} domains across ${groups.length} industries, built between 2023 and 2026. I wrote the content, did the SEO and handled the styling.`} crumbs={crumbs} />
+
+  <section class="section">
+    <div class="container">
+      <div class="sum">
+        <div><b>{items.length}</b><span>domains</span></div>
+        <div><b>{groups.length}</b><span>industries</span></div>
+        <div><b>{live}</b><span>verified live today</span></div>
+      </div>
+      <p class="note" style="margin-top:2rem">Many of these sites belonged to company networks that are no longer running, so most are listed by name only. Sites I have checked are still live are linked.</p>
+
+      {groups.map(([name, list]) => (
+        <details class="grp" open={list.length < 12}>
+          <summary><h2>{name}</h2><span class="n">{list.length}</span></summary>
+          <ul>
+            {list.map((it) => (
+              <li>
+                {it.verified ? <a href={it.url ?? `https://${it.domain}`} rel="nofollow noopener" target="_blank">{it.domain} ↗</a> : <span>{it.domain}</span>}
+                <span class="c">{it.category}{it.area && ` · ${it.area}`}</span>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); border-block: 1px solid var(--line); }
+  .sum div { padding: 1.5rem 0; }
+  .sum b { display: block; font-size: var(--step-3); font-weight: 500; letter-spacing: -.03em; }
+  .sum span { color: var(--ink-2); font-size: .92rem; }
+  .grp { border-top: 1px solid var(--ink); margin-top: var(--space-6); }
+  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: baseline; padding-block: var(--space-4); }
+  summary::-webkit-details-marker { display: none; }
+  summary h2 { font-size: var(--step-2); }
+  .n { color: var(--ink-3); }
+  ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 0 var(--space-6); }
+  li { padding-block: .6rem; border-top: 1px solid var(--line); display: grid; }
+  li a { font-weight: 500; }
+  li a:hover { color: var(--accent); }
+  .c { color: var(--ink-3); font-size: .85rem; }
+</style>

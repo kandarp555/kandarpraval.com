@@ -1,0 +1,41 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import { breadcrumbSchema, faqSchema } from '@/lib/schema';
+import { getFaq } from '@/lib/content';
+import { FAQ_L } from '@/i18n/faq';
+import { type Lang, lp, alts } from '@/i18n/langs';
+
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const M = {
+  en: { title: 'FAQ - Who Is Kandarp Raval?', desc: "Frequently asked questions about Kandarp Raval (KD): who he is, where he's from, what he does and how to work with him.", crumb: 'FAQ', h1: 'Questions people ask' },
+  hi: { title: 'कंदर्प रावल कौन हैं? - सवाल-जवाब', desc: 'कंदर्प रावल (KD) के बारे में आम सवाल: वे कौन हैं, कहाँ से हैं, क्या करते हैं और उनके साथ कैसे काम करें।', crumb: 'सवाल-जवाब', h1: 'लोग जो पूछते हैं' },
+  gu: { title: 'કંદર્પ રાવલ કોણ છે? - પ્રશ્નોત્તરી', desc: 'કંદર્પ રાવલ (KD) વિશે સામાન્ય પ્રશ્નો: તેઓ કોણ છે, ક્યાંના છે, શું કરે છે અને તેમની સાથે કેવી રીતે કામ કરવું.', crumb: 'પ્રશ્નોત્તરી', h1: 'લોકો જે પૂછે છે' },
+}[lang];
+const faqs = lang === 'en' ? await getFaq() : FAQ_L[lang];
+const crumbs = [{ name: M.crumb, path: lp(lang, '/faq') }];
+---
+<Base lang={lang} alternates={alts('/faq')} rawTitle={lang !== 'en'} title={M.title} description={M.desc} schema={[breadcrumbSchema(crumbs), faqSchema(faqs)]}>
+  <PageHeader lang={lang} eyebrow={M.crumb} title={M.h1} crumbs={crumbs} />
+  <section class="section">
+    <div class="narrow">
+      {faqs.map((f) => (
+        <details class="qa">
+          <summary><h2>{f.q}</h2></summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .qa { border-bottom: 1px solid var(--line); padding-block: var(--space-4); }
+  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; color: var(--accent); font-size: 1.4rem; line-height: 1; }
+  details[open] summary::after { content: '-'; }
+  h2 { font-size: var(--step-1); }
+  p { margin-top: var(--space-3); color: var(--ink-2); max-width: var(--measure); }
+</style>

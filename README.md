@@ -1,107 +1,59 @@
 # kandarpraval.com
 
-Personal site of **Kandarp Raval (KD)**. Built with Astro and hosted on Cloudflare. Every page is plain, fast HTML with full SEO.
+Source code of [kandarpraval.com](https://kandarpraval.com), the personal site of Kandarp Raval, an SEO specialist from Gujarat, India.
 
----
+The site is also an open experiment: how fast can a brand-new name get found and understood by Google and by AI assistants, using only on-page work done right? Every step is written down in [`research/`](research/) and shown live at [kandarpraval.com/research](https://kandarpraval.com/research).
 
-## 1. Kaun si file kya karti hai (editing map)
+## Results so far
 
-| Kya badalna hai | File |
+| Check | Result |
 |---|---|
-| Naam, tagline, email, social links, menu | `src/site.config.ts` |
-| Rang, fonts, spacing (poori site ka look) | `src/styles/global.css` (top pe tokens) |
-| Naya article / thought | `src/content/writings/<slug>.md` (nayi file) |
-| Naya case study | `src/content/work/<slug>.md` |
-| Naya Lab project | `src/content/lab/<slug>.md` |
-| FAQ (Google + AI ke liye) | `src/data/faq.json` |
-| Dashboard numbers (speed, Search Console) | `src/data/metrics.json` (ya `npm run metrics`) |
-| Philosophy points | `src/pages/life/philosophy.astro` (top pe list) |
-| Now page | `src/pages/now.astro` |
-| Homepage photo | `src/assets/portrait.jpg` daal do, baaki apne aap ho jayega |
-| Schema photo | `public/images/kandarp-raval.jpg` |
-| Media/press photos | `public/images/media/` + list in `src/pages/media.astro` |
+| PageSpeed Insights, mobile | 100 / 100 / 100 / 100, LCP 0.9 s |
+| Google, "Kandarp Raval" | #1 about 4.5 hours after the sitemap was submitted |
+| Ahrefs Site Audit | Health Score 100, 0 errors |
+| Ahrefs AI Discoverability | 94 |
+| Languages | English, Hindi, Gujarati (hreflang on every translated page) |
 
-**Draft:** kisi bhi `.md` mein `draft: true` likho to wo sirf tumhare computer pe dikhega, live site pe nahi.
+Weekly numbers: [`research/weekly-tracker.csv`](research/weekly-tracker.csv). Every bug and decision: [`research/log.md`](research/log.md).
 
-**Safety net:** title 70 chars se lamba ho ya description 50 se chhoti / 160 se lambi ho, to build fail hoga aur galti live nahi jayegi.
+## How it is built
 
-`[KD: ...]` aur peele "todo" box wali jagahon pe tumhe apna sach likhna hai. Search karo: `KD:`
+- **Astro, fully static.** Every page is plain HTML. CSS is inlined, there is almost no JavaScript, and the only script that blocks is a tiny language-memory check.
+- **Cloudflare Workers (static assets).** Deployed on every push to `main`. `wrangler.jsonc` turns off the workers.dev and preview URLs, so only one copy of the site exists.
+- **Structured data as one graph.** `src/lib/schema.ts` builds a single JSON-LD `@graph` per page: Person, WebSite, WebPage, plus ProfilePage, Article, CollectionPage, FAQPage, BreadcrumbList where they fit. All nodes point to the same Person `@id`.
+- **Three languages without a framework.** `src/i18n/` holds the strings, `src/views/` holds one view per page that takes a `lang` prop, and `src/pages/hi/` and `src/pages/gu/` are thin wrappers. The chosen language is remembered and only applied where a translation exists.
+- **Clean URLs everywhere.** One helper turns `/index.html`, `/about.html` and `/hi/` into `/`, `/about` and `/hi`, and the canonical, hreflang, social image and sitemap all use it. (This helper exists because a crawler found that the home page canonical pointed to `/index`. Lighthouse did not catch it. See the log for 21 Dec 2026.)
+- **Content rules enforced at build time.** `src/content.config.ts` fails the build if a title is over 70 characters or a description is outside 50 to 160.
+- **For AI crawlers.** `robots.txt` allows the major AI bots, and `/llms.txt` gives a plain-text summary of the site.
 
----
+## Folder map
 
-## 2. Pehli baar setup (ek baar, ~30 min)
+```
+src/
+  pages/        routes (thin wrappers for /hi and /gu)
+  views/        page layouts shared by all three languages
+  layouts/      Base.astro: head, canonical, hreflang, JSON-LD, social tags
+  lib/schema.ts structured data builders
+  i18n/         translations and language helpers
+  content/      case studies, lab projects, essays (Markdown)
+  data/         FAQ, metrics, work archive (JSON)
+research/       research questions, log, weekly tracker, tools
+scripts/        PageSpeed fetch, archive link checker, CV generator
+docs/           working notes
+```
 
-1. **Node.js 22+** install karo: https://nodejs.org (LTS)
-2. **VS Code** install karo, phir extension **"Astro"**
-3. Is folder mein terminal kholo:
-   ```bash
-   npm install
-   npm run dev
-   ```
-4. Browser mein `http://localhost:4321` kholo. File save karte hi page refresh hota hai.
+## Run it locally
 
----
+```bash
+npm install
+npm run dev        # http://localhost:4321
+npm run build      # type-check and build to dist/
+```
 
-## 3. Launch checklist (step by step)
+Other scripts: `npm run metrics` (PageSpeed numbers into the dashboard), `npm run check-archive` (live check of every archive link).
 
-### A. Domain (₹, tumhara decision)
-- [ ] Cloudflare account banao: https://dash.cloudflare.com
-- [ ] **Domain Registration → Register Domains** → `kandarpraval.com` search karo aur kharido. Cloudflare at-cost price leta hai, renewal pe bhi markup nahi hota.
-- [ ] Bonus: `kandarpraval.in` bhi le lo aur `.com` pe redirect kar do, taaki naam pe koi aur na baithe (optional)
+## License
 
-### B. Code GitHub pe (backup + version history)
-- [ ] GitHub account banao, naya **private** repo `kandarpraval.com`
-- [ ] Is folder se:
-  ```bash
-  git init && git add . && git commit -m "Initial site"
-  git branch -M main
-  git remote add origin https://github.com/<username>/kandarpraval.com.git
-  git push -u origin main
-  ```
-  Har change ka record Git mein rehta hai. Kuch bhi galat hua to purane version pe wapas ja sakte ho. Yahi tumhara backup hai.
+Code is MIT. Writing, photos, the CV and research notes are all rights reserved. See [LICENSE](LICENSE).
 
-### C. Hosting (free, Cloudflare)
-- [ ] Cloudflare → **Workers & Pages → Create → Import a repository** → GitHub repo chuno
-- [ ] Framework: **Astro**, build command `npm run build`, output `dist`
-- [ ] Deploy hone ke baad **Custom domains** → `kandarpraval.com` aur `www.kandarpraval.com` add karo (www → root redirect)
-- [ ] Ab har `git push` pe site apne aap ~1 minute mein update hogi
-
-### D. Email
-- [ ] Cloudflare → **Email → Email Routing** → `hello@kandarpraval.com` ko apne Gmail pe forward karo (free)
-
-### E. Google
-- [ ] **Search Console** → Domain property `kandarpraval.com` (DNS verify, Cloudflare mein 1 click)
-- [ ] Sitemap submit: `https://kandarpraval.com/sitemap-index.xml`
-- [ ] URL Inspection → homepage + about → "Request indexing"
-- [ ] **Bing Webmaster Tools** → Search Console se import (ChatGPT search Bing index bhi use karta hai)
-- [ ] Cloudflare → **Web Analytics** on karo (free, bina cookie ke)
-
-### F. Identity signals (sabse important for "Kandarp Raval" search)
-- [ ] LinkedIn, GitHub, Instagram, YouTube, X: har profile pe **same naam "Kandarp Raval"**, same photo, aur website link `kandarpraval.com`
-- [ ] Wahi profile URLs `src/site.config.ts` → `sameAs` mein daalo
-- [ ] `public/images/kandarp-raval.jpg` mein asli photo
-- [ ] 1-2 short YouTube videos (intro, ya ek SEO walkthrough) → `/media` pe embed karo
-
-### G. Launch ke baad har hafte
-- [ ] 1 naya thought ya case study
-- [ ] `PSI_KEY=... npm run metrics` → dashboard update → commit
-- [ ] Search Console numbers `metrics.json` mein (sirf asli)
-- [ ] `/now` update
-
----
-
-## 4. Commands
-
-| Command | Kya karta hai |
-|---|---|
-| `npm run dev` | Local preview, live reload |
-| `npm run build` | Type-check + production build in `dist/` |
-| `npm run preview` | Built site ko locally chalao |
-| `npm run metrics` | PageSpeed scores laake dashboard update |
-
-## 5. Rules (website ki integrity)
-1. Koi fake number nahi. Data nahi hai to "Pending".
-2. Purane employer ka private data ya permission ke bina naam nahi.
-3. Trading pe sirf journey. Tips, calls, targets, paid strategy nahi (SEBI registration ke bina illegal).
-4. AI images sirf abstract visuals ke liye. Tumhari apni photo hamesha asli.
-5. Backlinks sirf genuine (profiles, guest posts, interviews, directories). Paid link schemes nahi.
+Contact: hello@kandarpraval.com

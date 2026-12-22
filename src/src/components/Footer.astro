@@ -1,0 +1,38 @@
+---
+import { FOOTER_LINKS, PERSON, SITE } from '@/site.config';
+import { UI } from '@/i18n/ui';
+import { lp, type Lang } from '@/i18n/langs';
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const u = UI[lang];
+const year = new Date().getFullYear();
+const label = (url: string) => {
+  const h = new URL(url).hostname.replace('www.', '');
+  const map: Record<string, string> = { 'linkedin.com': 'LinkedIn', 'github.com': 'GitHub', 'instagram.com': 'Instagram', 'youtube.com': 'YouTube', 'x.com': 'X' };
+  return map[h] ?? h;
+};
+---
+<footer class="site-footer">
+  <div class="container">
+    <p class="big">{u.footBig} <em>{u.footEm}</em></p>
+    <a class="mail" href={`mailto:${PERSON.email}`}>{PERSON.email}</a>
+    <div class="fl">
+      <span>© {year} {SITE.name} · {u.legal}</span>
+      <nav aria-label="Footer">
+        {PERSON.sameAs.map((url) => <Fragment><a href={url} rel="me noopener" target="_blank">{label(url)}</a>{' '}</Fragment>)}
+        {FOOTER_LINKS.map((n) => <Fragment><a href={lp(lang, n.href)}>{u.links[n.href] ?? n.label}</a>{' '}</Fragment>)}
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--ink); color: var(--bg); padding-block: var(--space-8) 2rem; margin-top: var(--space-8); }
+  .big { font-size: clamp(2rem, 1.3rem + 3vw, 3.8rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.05; max-width: 14em; }
+  .big em { font-family: var(--font-serif); font-style: italic; font-weight: 400; opacity: .7; }
+  .mail { display: inline-block; margin-top: 2rem; font-size: clamp(1.1rem, 1rem + .6vw, 1.5rem); border-bottom: 1px solid currentColor; padding-bottom: .2rem; word-break: break-all; }
+  .mail:hover { color: var(--accent); }
+  .fl { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem; margin-top: 5rem; padding-top: 1.5rem; border-top: 1px solid color-mix(in srgb, var(--bg) 20%, transparent); font-size: .88rem; opacity: .75; }
+  .fl nav { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+  .fl a:hover { opacity: 1; text-decoration: underline; }
+</style>

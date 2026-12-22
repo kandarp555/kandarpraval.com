@@ -1,0 +1,34 @@
+---
+/**
+ * PORTRAIT - pehle se optimise ki hui photo (AVIF + WebP + JPG), public/images/portrait/ mein.
+ * Isme koi build tool (sharp) nahi lagta, isliye har computer aur Cloudflare pe ek jaisa chalta hai.
+ * Photo badalni ho to Claude se nayi sizes banwa lo (320, 460, 640, 920).
+ */
+interface Props { size?: number; eager?: boolean; }
+const { size = 360, eager = false } = Astro.props;
+
+const W = [320, 460, 640, 920];
+const set = (ext: string) => W.map((w) => `/images/portrait/kandarp-raval-${w}.${ext} ${w}w`).join(', ');
+const sizes = `(max-width: 640px) 80vw, ${size}px`;
+---
+<picture class="portrait-wrap">
+  <source type="image/avif" srcset={set('avif')} sizes={sizes} />
+  <source type="image/webp" srcset={set('webp')} sizes={sizes} />
+  <img
+    class="portrait"
+    src="/images/portrait/kandarp-raval-460.jpg"
+    srcset={set('jpg')}
+    sizes={sizes}
+    alt="Kandarp Raval"
+    width="460"
+    height="575"
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'auto'}
+    decoding="async"
+  />
+</picture>
+
+<style>
+  .portrait-wrap { display: block; }
+  .portrait { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; background: var(--soft); }
+</style>

@@ -1,0 +1,64 @@
+---
+/**
+ * PHOTOS & MEDIA KIT - teeno bhashaon mein. Google Images ke liye asli photos.
+ * Nayi photo: public/images/media/ mein daalo (naam: kandarp-raval-....jpg) aur neeche list mein add karo.
+ */
+import Base from '@/layouts/Base.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import { breadcrumbSchema, imageGallerySchema } from '@/lib/schema';
+import { type Lang, lp, alts } from '@/i18n/langs';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const base = [
+  { src: '/images/media/kandarp-raval-portrait-white-shirt.jpg', w: 960, h: 1280 },
+  { src: '/images/media/kandarp-raval-traditional-kurta.jpg', w: 576, h: 1280 },
+  { src: '/images/media/kandarp-raval-by-the-sea.jpg', w: 576, h: 1280 },
+  { src: '/images/media/kandarp-raval-at-home.jpg', w: 959, h: 1280 },
+  { src: '/images/media/kandarp-raval-on-the-road.jpg', w: 960, h: 1280 },
+];
+const M = {
+  en: { title: 'Photos & Media Kit', desc: 'Official photos and short bio of Kandarp Raval (KD), SEO specialist from Kalol, Gujarat. Free to use with credit.', crumb: 'Photos', h1: 'Photos & media kit', lead: 'Official photos and a short bio. Free to use with credit: \u201cPhoto: Kandarp Raval\u201d.', bioH: 'Short bio', photosH: 'Photos',
+    bio: 'Kandarp Raval (KD) is an SEO specialist from Kalol, Gujarat, India. He has built and ranked 100+ websites across 10+ industries, ran lead generation networks that brought in close to 100 calls a day, and holds a B.Tech in ICT from Adani Institute of Infrastructure Engineering.',
+    caps: ['Kandarp Raval, portrait', 'Kandarp Raval in a traditional Gujarati kurta', 'Kandarp Raval by the sea', 'Kandarp Raval at home', 'Kandarp Raval on the road'],
+    lic: 'License: free for editorial use with credit. For commercial use, please', ask: 'ask first' },
+  hi: { title: 'फ़ोटो और मीडिया किट - कंदर्प रावल', desc: 'कलोल, गुजरात के SEO स्पेशलिस्ट कंदर्प रावल (KD) की आधिकारिक फ़ोटो और छोटा परिचय। क्रेडिट के साथ मुफ़्त इस्तेमाल।', crumb: 'फ़ोटो', h1: 'फ़ोटो और मीडिया किट', lead: 'आधिकारिक फ़ोटो और छोटा परिचय। क्रेडिट के साथ मुफ़्त इस्तेमाल करें: \u201cफ़ोटो: कंदर्प रावल\u201d।', bioH: 'छोटा परिचय', photosH: 'फ़ोटो',
+    bio: 'कंदर्प रावल (KD) कलोल, गुजरात, भारत के SEO स्पेशलिस्ट हैं। उन्होंने 10+ इंडस्ट्री में 100+ वेबसाइट बनाईं और रैंक कराईं, ऐसे लीड जनरेशन नेटवर्क चलाए जिनसे रोज़ लगभग 100 कॉल आती थीं, और अदाणी इंस्टिट्यूट ऑफ़ इंफ्रास्ट्रक्चर इंजीनियरिंग से ICT में B.Tech किया है।',
+    caps: ['कंदर्प रावल, पोर्ट्रेट', 'पारंपरिक गुजराती कुर्ते में कंदर्प रावल', 'समुद्र किनारे कंदर्प रावल', 'घर पर कंदर्प रावल', 'सफ़र में कंदर्प रावल'],
+    lic: 'लाइसेंस: क्रेडिट के साथ एडिटोरियल इस्तेमाल मुफ़्त। कमर्शियल इस्तेमाल के लिए कृपया', ask: 'पहले पूछें' },
+  gu: { title: 'ફોટો અને મીડિયા કિટ - કંદર્પ રાવલ', desc: 'કલોલ, ગુજરાતના SEO સ્પેશિયાલિસ્ટ કંદર્પ રાવલ (KD)ના સત્તાવાર ફોટો અને ટૂંકો પરિચય. ક્રેડિટ સાથે મફત ઉપયોગ.', crumb: 'ફોટો', h1: 'ફોટો અને મીડિયા કિટ', lead: 'સત્તાવાર ફોટો અને ટૂંકો પરિચય. ક્રેડિટ સાથે મફત ઉપયોગ કરો: \u201cફોટો: કંદર્પ રાવલ\u201d.', bioH: 'ટૂંકો પરિચય', photosH: 'ફોટો',
+    bio: 'કંદર્પ રાવલ (KD) કલોલ, ગુજરાત, ભારતના SEO સ્પેશિયાલિસ્ટ છે. તેમણે 10+ ઉદ્યોગોમાં 100+ વેબસાઇટ બનાવી અને રેન્ક કરાવી, એવા લીડ જનરેશન નેટવર્ક ચલાવ્યા જેમાંથી રોજ લગભગ 100 કૉલ આવતા, અને અદાણી ઇન્સ્ટિટ્યૂટ ઑફ ઇન્ફ્રાસ્ટ્રક્ચર એન્જિનિયરિંગમાંથી ICTમાં B.Tech કર્યું છે.',
+    caps: ['કંદર્પ રાવલ, પોર્ટ્રેટ', 'પરંપરાગત ગુજરાતી કુર્તામાં કંદર્પ રાવલ', 'દરિયા કિનારે કંદર્પ રાવલ', 'ઘરે કંદર્પ રાવલ', 'સફરમાં કંદર્પ રાવલ'],
+    lic: 'લાઇસન્સ: ક્રેડિટ સાથે એડિટોરિયલ ઉપયોગ મફત. કમર્શિયલ ઉપયોગ માટે કૃપા કરીને', ask: 'પહેલાં પૂછો' },
+}[lang];
+const photos = base.map((p, i) => ({ ...p, caption: M.caps[i] }));
+const crumbs = [{ name: M.crumb, path: lp(lang, '/media') }];
+---
+<Base lang={lang} alternates={alts('/media')} rawTitle={lang !== 'en'} title={M.title} description={M.desc} schema={[breadcrumbSchema(crumbs), imageGallerySchema(photos)]}>
+  <PageHeader lang={lang} eyebrow={M.crumb} title={M.h1} lead={M.lead} crumbs={crumbs} />
+  <section class="section">
+    <div class="narrow"><h2>{M.bioH}</h2><p class="bio">{M.bio}</p></div>
+  </section>
+  <section class="section band">
+    <div class="container">
+      <h2>{M.photosH}</h2>
+      <div class="gallery">
+        {photos.map((p) => (
+          <figure>
+            <a href={p.src}><img src={p.src} alt={p.caption} width={p.w} height={p.h} loading="lazy" decoding="async" /></a>
+            <figcaption>{p.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <p id="license" class="muted small">{M.lic} <a class="ul" href={lp(lang, '/contact')}>{M.ask}</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .bio { margin-top: var(--space-4); font-size: var(--step-1); color: var(--ink-2); }
+  .gallery { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin-top: var(--space-5); }
+  figure img { aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
+  figcaption { font-size: var(--step--1); color: var(--ink-3); margin-top: .4rem; }
+  .small { font-size: var(--step--1); margin-top: var(--space-5); }
+</style>

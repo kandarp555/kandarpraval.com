@@ -1,4 +1,4 @@
-# Cloudflare headers — security + caching
+# Cloudflare headers: security + caching
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY

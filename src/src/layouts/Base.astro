@@ -1,0 +1,143 @@
+---
+/**
+ * BASE LAYOUT - har page isi ke andar banta hai.
+ * Saara SEO (title, description, canonical, Open Graph, schema) yahin handle hota hai.
+ * Page sirf title + description deta hai, baaki sab automatic.
+ */
+import '@/styles/global.css';
+import fs from 'node:fs';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { SITE } from '@/site.config';
+import { graph, personSchema, websiteSchema, webPageSchema } from '@/lib/schema';
+import { LANGS, type Lang } from '@/i18n/langs';
+import { UI } from '@/i18n/ui';
+
+interface Props {
+  title: string;              // page title (brand automatic jud jayega)
+  description: string;
+  image?: string;             // OG image path
+  type?: 'website' | 'article' | 'profile';
+  schema?: object[];          // extra JSON-LD nodes
+  noindex?: boolean;
+  publishedTime?: Date;
+  modifiedTime?: Date;
+  rawTitle?: boolean;         // true = title as-is (homepage)
+  next?: { label: string; href: string }; // page ke end mein 'Next' link
+  progress?: boolean;         // lambe pages pe upar reading progress line
+  lang?: Lang;                // 'en' | 'hi' | 'gu'
+  alternates?: Partial<Record<Lang, string>>; // same page in other languages (hreflang)
+}
+
+const {
+  title,
+  description,
+  image = SITE.defaultOgImage,
+  type = 'website',
+  schema = [],
+  noindex = false,
+  publishedTime,
+  modifiedTime,
+  rawTitle = false,
+  next,
+  progress = false,
+  lang = 'en',
+  alternates = {},
+} = Astro.props;
+const L = LANGS[lang];
+
+const fullTitle = rawTitle ? title : `${title} - ${SITE.name}`;
+// Clean path: /index.html -> /, /about.html -> /about, /hi/ -> /hi
+// (format 'file' mein home ka pathname /index.html hota hai, isliye /index hatana zaroori hai)
+const cleanPath = Astro.url.pathname.replace(/\.html$/, '').replace(/(^|\/)index$/, '').replace(/\/$/, '') || '/';
+const canonical = new URL(cleanPath, SITE.url).toString();
+// Har page ki apni preview image: public/og/<path>.png (jaise /work/archive -> og/work-archive.png).
+// Hindi/Gujarati pages English wali image use karte hain. Na mile to default.
+const ogSlug = (cleanPath.replace(/^\/(hi|gu)(?=\/|$)/, '').replace(/^\/|\/$/g, '').replace(/\//g, '-')) || 'home';
+const ogPath = fs.existsSync(`public/og/${ogSlug}.png`) ? `/og/${ogSlug}.png` : image;
+const ogImage = new URL(ogPath, SITE.url).toString();
+const jsonLd = graph(personSchema(), websiteSchema(), webPageSchema({ url: canonical, name: fullTitle, description, lang: L.htmlLang, image: ogImage, published: publishedTime, modified: modifiedTime ?? publishedTime }), ...schema);
+---
+<!doctype html>
+<html lang={L.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {(noindex || !SITE.indexable) ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />}
+    <meta name="author" content={SITE.name} />
+    <meta name="theme-color" content={SITE.themeColor} />
+
+    <!-- Open Graph (WhatsApp, LinkedIn, Facebook preview) -->
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content={L.ogLocale} />
+    {Object.entries(alternates).map(([k, path]) => <link rel="alternate" hreflang={LANGS[k as Lang].htmlLang} href={new URL(path!, SITE.url).toString()} />)}
+    {alternates.en && <link rel="alternate" hreflang="x-default" href={new URL(alternates.en, SITE.url).toString()} />}
+    <!-- Chuni hui bhasha yaad rakho: agar is page ka us bhasha mein version hai, wahi kholo. Google pe asar nahi (bots storage use nahi karte). -->
+    <script is:inline>
+      (function () {
+        try {
+          var K = 'kd-lang', cur = document.documentElement.lang.slice(0, 2);
+          document.addEventListener('click', function (e) {
+            var a = e.target.closest && e.target.closest('[data-lang]');
+            if (a) localStorage.setItem(K, a.getAttribute('data-lang'));
+          });
+          var want = localStorage.getItem(K);
+          if (want && want !== cur) {
+            var l = document.querySelector('link[rel="alternate"][hreflang^="' + want + '-"]');
+            if (l) { var u = new URL(l.href); if (u.pathname !== location.pathname) location.replace(u.pathname + location.hash); }
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={fullTitle} />
+    {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+    {modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}
+
+    <!-- X / Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    {SITE.twitterHandle && <meta name="twitter:creator" content={SITE.twitterHandle} />}
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} - Writing`} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    {progress && <div class="read-progress" aria-hidden="true"></div>}
+    <Header lang={lang} alternates={alternates} />
+    {lang === 'en' && !alternates.hi && (
+      <Fragment>
+      <p class="lang-note" hidden data-hi={UI.hi.notTranslated} data-gu={UI.gu.notTranslated}></p>
+      <script is:inline>
+        (function () { try { var w = localStorage.getItem('kd-lang'), n = document.currentScript.previousElementSibling;
+          if ((w === 'hi' || w === 'gu') && n) { n.textContent = n.getAttribute('data-' + w); n.lang = w; n.hidden = false; } } catch (e) {} })();
+      </script>
+      </Fragment>
+    )}
+    <main id="main">
+      <slot />
+    </main>
+    {next && (
+      <nav class="container next-page" aria-label="Next page">
+        <a href={next.href}><span class="eyebrow">{UI[lang].next}</span><span class="t">{next.label} →</span></a>
+      </nav>
+    )}
+    <Footer lang={lang} />
+  </body>
+</html>

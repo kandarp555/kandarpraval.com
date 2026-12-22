@@ -1,0 +1,64 @@
+---
+import { NAV, SITE } from '@/site.config';
+import { LANGS, lp, type Lang } from '@/i18n/langs';
+interface Props { lang?: Lang; alternates?: Partial<Record<Lang, string>> }
+const { lang = 'en', alternates = {} } = Astro.props;
+const NAV_L: Record<Lang, typeof NAV> = {
+  en: NAV,
+  hi: [{ label: 'काम', href: '/hi/work' }, { label: 'मेरे बारे में', href: '/hi/about' }, { label: 'जीवन', href: '/hi/life' }],
+  gu: [{ label: 'કામ', href: '/gu/work' }, { label: 'મારા વિશે', href: '/gu/about' }, { label: 'જીવન', href: '/gu/life' }],
+};
+const CONTACT_L: Record<Lang, string> = { en: 'Contact', hi: 'संपर्क', gu: 'સંપર્ક' };
+const nav = NAV_L[lang];
+const homeHref = LANGS[lang].home;
+const langLinks = (Object.keys(LANGS) as Lang[]).map((k) => ({ k, label: LANGS[k].short, href: alternates[k] ?? LANGS[k].home }));
+const path = Astro.url.pathname;
+const isActive = (href: string) => path.startsWith(href.split('#')[0]) && href !== '/';
+---
+<header class="site-header">
+  <div class="container bar">
+    <a href={homeHref} class="logo" aria-label={`${SITE.name} - home`}>{SITE.name}<i aria-hidden="true"></i></a>
+
+    <nav class="desktop" aria-label="Main">
+      {nav.map((item) => <Fragment><a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>{' '}</Fragment>)}
+      <a href={lp(lang, '/contact')} class="ct ul">{CONTACT_L[lang]} ↗</a>
+      <span class="langs">{langLinks.map((l) => <a href={l.href} data-lang={l.k} hreflang={LANGS[l.k].htmlLang} aria-current={l.k === lang ? 'true' : undefined}>{l.label}</a>)}</span>
+    </nav>
+
+    <!-- Mobile: language switch seedha bar mein, menu bina JavaScript -->
+    <div class="mbar">
+    <span class="langs mlangs">{langLinks.map((l) => <a href={l.href} data-lang={l.k} hreflang={LANGS[l.k].htmlLang} aria-current={l.k === lang ? 'true' : undefined}>{l.label}</a>)}</span>
+    <details class="mobile">
+      <summary aria-label="Menu">Menu</summary>
+      <nav aria-label="Mobile">
+        {nav.map((item) => <Fragment><a href={item.href}>{item.label}</a>{' '}</Fragment>)}
+        <a href={lp(lang, '/contact')}>{CONTACT_L[lang]} ↗</a>
+      </nav>
+    </details>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 1rem; }
+  .logo { font-weight: 600; letter-spacing: -.01em; }
+  .logo i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-left: 3px; vertical-align: 2px; }
+  .desktop { display: none; gap: 2rem; font-size: .94rem; color: var(--ink-2); }
+  .desktop a:hover, .desktop a[aria-current='page'] { color: var(--ink); }
+  .desktop .ct { color: var(--ink); font-weight: 500; }
+  .mobile summary { list-style: none; cursor: pointer; font-size: .94rem; font-weight: 500; padding: .6rem 0 .6rem 1rem; }
+  .mobile summary::-webkit-details-marker { display: none; }
+  .mobile[open] summary { color: var(--accent); }
+  .mobile nav { position: absolute; left: 0; right: 0; top: 68px; background: var(--bg); border-bottom: 1px solid var(--line); padding: .5rem 1.25rem 1.5rem; display: grid; }
+  .mobile nav a { padding: .9rem 0; border-top: 1px solid var(--line); font-size: 1.1rem; font-weight: 500; }
+  .langs { display: flex; gap: .2rem; font-size: .85rem; border-left: 1px solid var(--line); padding-left: 1.2rem; }
+  /* System font: sirf 2 akshron ke liye Hindi/Gujarati font (~265 KB) download na ho */
+  .langs a { font-family: system-ui, -apple-system, 'Segoe UI', 'Nirmala UI', sans-serif; padding: .15rem .4rem; border-radius: 4px; color: var(--ink-3); }
+  .langs a[aria-current='true'] { color: var(--ink); background: var(--soft); }
+  .langs.m { border: 0; padding: 1rem 0 0; gap: .6rem; }
+  .langs.m a { border: 0; font-size: 1rem; padding: .3rem .7rem; }
+  .mbar { display: flex; align-items: center; gap: .25rem; }
+  .mlangs { border-left: 0; padding-left: 0; }
+  @media (min-width: 860px) { .desktop { display: flex; } .mbar { display: none; } }
+</style>

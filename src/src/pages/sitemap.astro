@@ -1,0 +1,41 @@
+---
+/** HTML sitemap - insaan ke liye poori site ek nazar mein. (Google ke liye XML: /sitemap-index.xml) */
+import Base from '@/layouts/Base.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import { breadcrumbSchema } from '@/lib/schema';
+import { getWork, getLab, getWritings } from '@/lib/content';
+
+const [work, lab, writing] = await Promise.all([getWork(), getLab(), getWritings()]);
+const live = <T extends { data: { draft: boolean } }>(a: T[]) => a.filter((x) => !x.data.draft);
+
+const groups = [
+  { name: 'Start here', links: [['Home', '/'], ['About me', '/about'], ['Contact', '/contact']] },
+  { name: 'Work', links: [['Skills & experience', '/work'], ['Every website I worked on', '/work/archive'], ['This site, measured live', '/work/this-site'], ['Research: how a new name gets found', '/research'], ...live(work).map((w) => [w.data.title, `/work/${w.id}`])] },
+  { name: 'Life', links: [['Life overview', '/life'], ['Philosophy', '/life/philosophy'], ['Trading journey', '/life/trading-journey'], ...live(writing).map((w) => [w.data.title, `/life/thoughts/${w.id}`])] },
+  { name: 'Lab', links: [['All projects', '/lab'], ...live(lab).map((l) => [l.data.title, `/lab/${l.id}`])] },
+  { name: 'More', links: [['Now', '/now'], ['Photos & media kit', '/media'], ['FAQ', '/faq'], ['Privacy', '/privacy'], ['RSS feed', '/rss.xml'], ['हिंदी', '/hi'], ['ગુજરાતી', '/gu']] },
+] as { name: string; links: string[][] }[];
+
+const crumbs = [{ name: 'Sitemap', path: '/sitemap' }];
+---
+<Base title="Sitemap - every page" description="Every page on kandarpraval.com in one place: Kandarp Raval's work, case studies, life, philosophy, Lab projects and contact." schema={[breadcrumbSchema(crumbs)]}>
+  <PageHeader eyebrow="Sitemap" title="Every page, in one place" crumbs={crumbs} />
+  <section class="section">
+    <div class="container cols">
+      {groups.map((g) => (
+        <div>
+          <h2>{g.name}</h2>
+          <ul>{g.links.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cols { display: grid; gap: var(--space-7); grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+  h2 { font-size: var(--step-1); border-top: 1px solid var(--ink); padding-top: var(--space-4); }
+  ul { list-style: none; padding: 0; margin-top: var(--space-3); }
+  li a { display: block; padding-block: .45rem; border-bottom: 1px solid var(--line); }
+  li a:hover { color: var(--accent); }
+</style>
