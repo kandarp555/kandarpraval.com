@@ -30,7 +30,7 @@ const PROFILE_DESC = 'Kandarp Raval, SEO Specialist from Gujarat, India';
 // GitHub profile ke fields (bio max 160 characters)
 const PROFILE = {
   name: 'Kandarp Raval',
-  bio: 'SEO Specialist from Gujarat, India. 100+ websites built and ranked. Running an open SEO experiment on my own site.',
+  bio: 'SEO Specialist from Gujarat, India. 100+ websites built and managed. Running an open SEO experiment on my own site.',
   blog: 'https://kandarpraval.com',
   location: 'Gujarat, India',
   hireable: true,

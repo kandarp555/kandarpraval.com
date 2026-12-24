@@ -17,8 +17,8 @@ export const WORK = {
     ],
     expH: 'Experience',
     job: { when: 'Dec 2023 - Aug 2026', role: 'Digital Marketing & Growth Executive', org: 'NoovaTek, Ahmedabad · US-based startup', points: [
-      'Built and managed 100+ websites, including networks of 30+ sites each, bringing in close to 100 inbound calls a day.',
-      'Grew partner networks of 100+ rehabilitation centres and 800+ car rental partners across India.',
+      'Built and managed 100+ websites, including networks of 30+ sites each. The car rental network earned 2.2 million Google impressions in six months and 1,500+ calls a month, with no ads.',
+      'Signed up 700+ car rental partners and 65+ rehabilitation centres across India, and built the CRM that managed them.',
       'Mapped customer searches to service and location pages; refined titles and internal links; tracked results in Search Console.',
       'Wrote content, turned client briefs into landing pages and working enquiry forms.',
       'Signed local clients on the ground and handled revisions and support directly.',
@@ -45,8 +45,8 @@ export const WORK = {
     ],
     expH: 'अनुभव',
     job: { when: 'दिसं 2023 - अगस्त 2026', role: 'Digital Marketing & Growth Executive', org: 'NoovaTek, अहमदाबाद · अमेरिका की स्टार्टअप', points: [
-      '100+ वेबसाइट बनाईं और संभालीं, जिनमें 30+ साइट वाले नेटवर्क भी थे, जिनसे रोज़ लगभग 100 कॉल आती थीं।',
-      'पूरे भारत में 100+ नशा मुक्ति केंद्रों और 800+ कार रेंटल पार्टनर्स का नेटवर्क बनाया।',
+      '100+ वेबसाइट बनाईं और संभालीं, जिनमें 30+ साइट वाले नेटवर्क भी थे। कार रेंटल नेटवर्क को छह महीने में Google पर 22 लाख इम्प्रेशन मिले और हर महीने 1,500+ कॉल आईं, बिना किसी विज्ञापन के।',
+      'पूरे भारत में 700+ कार रेंटल पार्टनर और 65+ नशा मुक्ति केंद्र जोड़े, और उन्हें संभालने वाला CRM बनाया।',
       'ग्राहकों की सर्च को सर्विस और लोकेशन पेज से जोड़ा; टाइटल और इंटरनल लिंक सुधारे; Search Console में नतीजे देखे।',
       'कंटेंट लिखा, क्लाइंट की ज़रूरत को लैंडिंग पेज और चालू इन्क्वायरी फ़ॉर्म में बदला।',
       'ज़मीन पर जाकर लोकल क्लाइंट बनाए और बदलाव व सपोर्ट खुद संभाला।',
@@ -73,8 +73,8 @@ export const WORK = {
     ],
     expH: 'અનુભવ',
     job: { when: 'ડિસે 2023 - ઑગસ્ટ 2026', role: 'Digital Marketing & Growth Executive', org: 'NoovaTek, અમદાવાદ · અમેરિકાની સ્ટાર્ટઅપ', points: [
-      '100+ વેબસાઇટ બનાવી અને સંભાળી, જેમાં 30+ સાઇટવાળા નેટવર્ક પણ હતા, જેમાંથી રોજ લગભગ 100 કૉલ આવતા.',
-      'આખા ભારતમાં 100+ વ્યસનમુક્તિ કેન્દ્રો અને 800+ કાર રેન્ટલ પાર્ટનર્સનું નેટવર્ક બનાવ્યું.',
+      '100+ વેબસાઇટ બનાવી અને સંભાળી, જેમાં 30+ સાઇટવાળા નેટવર્ક પણ હતા. કાર રેન્ટલ નેટવર્કને છ મહિનામાં Google પર 22 લાખ ઇમ્પ્રેશન મળ્યા અને દર મહિને 1,500+ કૉલ આવ્યા, કોઈ જાહેરાત વગર.',
+      'આખા ભારતમાં 700+ કાર રેન્ટલ પાર્ટનર અને 65+ વ્યસનમુક્તિ કેન્દ્રો જોડ્યાં, અને તેમને સંભાળતું CRM બનાવ્યું.',
       'ગ્રાહકોની સર્ચને સર્વિસ અને લોકેશન પેજ સાથે જોડી; ટાઇટલ અને ઇન્ટરનલ લિંક સુધાર્યા; Search Consoleમાં પરિણામ જોયા.',
       'કન્ટેન્ટ લખ્યું, ક્લાયન્ટની જરૂરિયાતને લેન્ડિંગ પેજ અને ચાલુ ઇન્ક્વાયરી ફૉર્મમાં ફેરવી.',
       'જમીન પર જઈને લોકલ ક્લાયન્ટ બનાવ્યા અને ફેરફાર તથા સપોર્ટ જાતે સંભાળ્યા.',

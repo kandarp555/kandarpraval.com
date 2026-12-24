@@ -162,3 +162,52 @@ a.card:hover h2, a.card:hover h3 { color: var(--accent); }
 
 /* "Ye page abhi English mein hai" note (Hindi/Gujarati visitors) */
 .lang-note { background: var(--soft); color: var(--ink-2); font-size: var(--step--1); text-align: center; padding: .6rem 1.25rem; border-bottom: 1px solid var(--line); }
+
+/* ── Case study charts: scripts/make-charts.mjs banata hai. Zero JavaScript. ── */
+.chart { margin-block: 2.6em !important; font-size: var(--step--1); line-height: 1.45; }
+.chart figcaption { display: grid; gap: .15rem; margin-bottom: 2rem; }
+.chart figcaption strong { font-size: 1rem; font-weight: 600; }
+.chart figcaption span, .chart-src, .chart-key, .panel p span { color: var(--ink-3); }
+.chart-src { margin-top: .8rem; font-size: .8rem; }
+.chart .bars { list-style: none; padding: 0; margin: 0 0 1.9rem; display: flex; align-items: stretch; gap: 2px; height: 190px; border-bottom: 1px solid var(--ink-3); }
+.chart .bars li { flex: 1; margin: 0; position: relative; display: flex; align-items: flex-end; justify-content: center; }
+.chart .bars span { display: block; width: 100%; max-width: 44px; background: var(--ink); border-radius: 4px 4px 0 0; position: relative; }
+.chart .bars li:hover span { opacity: .7; }
+.chart .bars .hot span { background: var(--accent); }
+.chart .bars b { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); font-weight: 600; font-variant-numeric: tabular-nums; }
+.chart .bars li:first-child b { left: 0; transform: none; }
+.chart .bars li:last-child b { left: auto; right: 0; transform: none; }
+.chart .bars i { position: absolute; top: calc(100% + 6px); left: 0; font-style: normal; color: var(--ink-3); white-space: nowrap; font-size: .8rem; }
+.chart .bars li:last-child i { left: auto; right: 0; }
+.chart .hbars { list-style: none; padding: 0; margin: 0; display: grid; gap: .55rem; }
+.chart .hbars li { margin: 0; display: grid; grid-template-columns: 9.5rem 1fr 3.4rem; gap: .8rem; align-items: center; }
+.chart .hbars b { font-weight: 500; }
+@media (max-width: 480px) { .chart .hbars li { grid-template-columns: 7.9rem 1fr 3rem; gap: .5rem; } }
+.chart .hbars s { display: block; height: 16px; min-width: 2px; background: var(--ink); border-radius: 0 4px 4px 0; }
+.chart .hbars em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; }
+.chart .panels { display: grid; gap: 1.5rem; }
+.panel p { display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 .35rem; }
+.panel p b { font-weight: 600; }
+.panel .plot { position: relative; height: 78px; border-bottom: 1px solid var(--line); }
+.panel svg { width: 100%; height: 100%; overflow: visible; }
+.panel polyline { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.panel .max { position: absolute; right: 0; top: 0; font-style: normal; font-size: .8rem; color: var(--ink-3); background: var(--bg); padding-left: .3rem; font-variant-numeric: tabular-nums; }
+.panel .plot s, .chart-key s { border-left: 2px dashed var(--accent); text-decoration: none; }
+.panel .plot s { position: absolute; top: 0; bottom: 0; }
+.chart .axis div { position: relative; height: 1.5rem; margin-top: .4rem; }
+.chart .axis i { position: absolute; font-style: normal; font-size: .8rem; color: var(--ink-3); }
+.chart .axis i:last-child:not(:first-child) { transform: none; }
+.chart-key { display: flex; align-items: center; gap: .6rem; margin-top: .4rem; }
+.chart-key s { height: 1.1em; }
+.chart-data { margin-top: 1rem; }
+.chart-data summary { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--ink-3); width: max-content; }
+.chart-scroll, .prose .table-scroll { overflow-x: auto; }
+.prose table { border-collapse: collapse; width: 100%; font-size: .95rem; font-variant-numeric: tabular-nums; }
+.chart-data table { margin-top: .8rem; font-size: .85rem; }
+.prose th, .prose td { text-align: right; padding: .5rem .8rem; border-bottom: 1px solid var(--line); font-weight: 400; }
+.prose thead th { font-weight: 600; border-bottom-color: var(--ink); vertical-align: bottom; }
+.prose th:first-child, .prose td:first-child { text-align: left; padding-left: 0; }
+.prose td:last-child, .prose th:last-child { padding-right: 0; }
+.shot { margin-block: 2.6em !important; }
+.shot img { width: 100%; border: 1px solid var(--line); }
+.shot figcaption { margin-top: .6rem; font-size: var(--step--1); color: var(--ink-3); }

@@ -2,11 +2,12 @@
 title: What programmatic SEO taught me about quality
 description: "Generating lakhs of pages from templates taught me why Google rewards a few useful pages over thousands of near-duplicates."
 pubDate: 2026-12-15
+updatedDate: 2026-12-24
 role: Digital Marketing & Growth Executive, NoovaTek
 period: 2023-2026
 skills: [Programmatic SEO, Canonicals, Indexing, Content quality]
 results: []
-order: 2
+order: 5
 summary:
   - "Our platform could create lakhs of pages in one click."
   - "Out of every ten sites, only three or four kept performing."
@@ -23,10 +24,14 @@ One click could create **lakhs of pages**.
 
 It worked, but not the way you'd expect. If we launched ten sites this way, only three or four kept performing. Google stopped showing the rest, because most of their pages were near-duplicates of each other. Canonical tags became a constant fight.
 
+The numbers show it clearly. In [one network of nine car rental sites](/work/carrentals91), three sites brought 78% of all the clicks.
+
 ## What I took from it
 
 - **Pages need a reason to exist.** A page that only swaps a city name gives a reader nothing new.
 - **Fewer, better pages win.** A small set of genuinely useful pages beats a huge set of thin ones.
 - **Indexing is earned.** Google decides what to keep. Your job is to make every page worth keeping.
 
-This is why my own site is built the opposite way: every page is written by hand, and every page has a job.
+In August 2026 this stopped being a theory: [three of these sites lost about 97% of their Google visibility in one day](/work/google-spam-update-august-2026).
+
+This is why my own site is built the opposite way. It is small, every page was planned on its own, and every page has a job.

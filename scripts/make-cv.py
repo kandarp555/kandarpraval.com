@@ -18,15 +18,16 @@ def row(l,r,w='74%'):
     t.setStyle(TableStyle([('LEFTPADDING',(0,0),(-1,-1),0),('RIGHTPADDING',(0,0),(-1,-1),0),('BOTTOMPADDING',(0,0),(-1,-1),2)])); return t
 st=[Paragraph('Kandarp Raval',name), Paragraph('SEO Specialist',sub), Spacer(1,3),
  Paragraph('Kalol, Gujarat, India &nbsp;·&nbsp; hello@kandarpraval.com &nbsp;·&nbsp; kandarpraval.com &nbsp;·&nbsp; linkedin.com/in/kandarp-raval',contact)]
-st+=H('Summary')+[Paragraph('SEO specialist with almost three years of hands-on work. Built and ranked 100+ websites across 10+ industries, ran multi-site lead generation networks that brought in close to 100 inbound calls a day at peak and connected 100+ rehabilitation centres and 800+ car rental partners across India. Adapted content for AI search (AEO and GEO). Comfortable owning the full chain: content, design, SEO, client work and call quality.',body)]
+st+=H('Summary')+[Paragraph('SEO specialist with almost three years of hands-on work. Built and managed 100+ websites across 10+ industries, including lead generation networks that ran on organic search alone. One car rental network earned 2.2 million Google impressions in six months and brought 1,500+ calls a month, with no ads. Adapted content for AI search (AEO and GEO). Comfortable owning the full chain: content, design, SEO, client work and call quality.',body)]
 st+=H('Experience')+[row('<b>Digital Marketing &amp; Growth Executive</b>, NoovaTek, Ahmedabad (US-based startup)','Dec 2023 - Aug 2026'),B([
- 'Built and managed 100+ websites, including networks of 30+ sites each (CarRentals91, BrokerSampark), bringing in close to 100 inbound calls a day at peak.',
- 'Grew partner networks of 100+ rehabilitation centres and 800+ car rental partners across India.',
+ 'Built and managed 100+ websites, including networks of 30+ sites each (CarRentals91, BrokerSampark). Nine car rental sites earned 36,500 clicks from Google in six months.',
+ 'Signed up 700+ car rental partners and 65+ rehabilitation centres across India, and built the CRM that managed them (PHP, with AI assistance).',
  'Ran a two-month lead generation pilot with Astral: 6+ plumbing websites led by plumber91.com, delivering 20+ calls a day.',
+ 'Built the website and SEO for JP Hospital, Ahmedabad: 90% of pages indexed, Google impressions up 2.2x in a year.',
  'Mapped customer searches to service and location pages, refined titles and internal links, and tracked results in Google Search Console.',
  'Signed local clients on the ground, wrote content, handled revisions and support, and tested Meta ad creatives on small budgets.'])]
 st+=H('Industries')+[Paragraph('Car rentals, real estate, hospitals and clinics (orthopaedics, dental, IVF, eye care and more), addiction rehab, plumbing, electricians, manufacturing and packaging, astrology, insurance and legal.',body)]
-st+=H('Projects')+[B(['<b>kandarpraval.com</b>: my own site and open SEO experiment. Built by hand with Astro on Cloudflare; 100 on all four PageSpeed categories; English, Hindi and Gujarati. Ranked #1 for my name within hours of launch.',
+st+=H('Projects')+[B(['<b>kandarpraval.com</b>: my own site and open SEO experiment. Custom-built with Astro on Cloudflare; 100 on all four PageSpeed categories; English, Hindi and Gujarati. Ranked #1 for my name within hours of launch.',
  '<b>Nityamani B2B ordering system</b>: dealer app (Android and web) and admin panel for a family business. Live and in use.',
  '<b>Kalol King</b>: a digital map game for my hometown, launching January 2027.'])]
 sk=Table([[Paragraph('<b>SEO</b><br/>Technical &amp; local SEO, keyword research, on-page, schema, AEO / GEO, Search Console',body),

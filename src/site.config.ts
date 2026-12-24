@@ -13,7 +13,7 @@ export const SITE = {
   // Google title ke liye: "Kandarp Raval - <tagline>"
   tagline: 'SEO Specialist from Gujarat, India',
   description:
-    'Kandarp Raval (KD) is an SEO specialist from Kalol, Gujarat. 100+ websites built and ranked, with up to 100 inbound calls a day from organic search.',
+    'Kandarp Raval (KD) is an SEO specialist from Kalol, Gujarat. 100+ websites built, and a car rental network that brought 1,500+ calls a month.',
   locale: 'en_IN',
   lang: 'en',
   twitterHandle: '', // e.g. '@kandarpraval' - khali chhodo agar nahi hai

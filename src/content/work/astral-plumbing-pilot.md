@@ -9,7 +9,7 @@ results:
   - { label: "Plumbing websites in the network", value: "6+", source: "Project records" }
   - { label: "Inbound calls per day during the pilot", value: "20+", source: "Pilot call reports" }
   - { label: "Pilot length", value: "2 months", source: "Pilot records" }
-order: 3
+order: 6
 summary:
   - "A two-month lead generation pilot with Astral."
   - "6+ plumbing websites, led by plumber91.com."

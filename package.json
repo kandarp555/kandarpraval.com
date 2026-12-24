@@ -12,7 +12,8 @@
     "metrics": "node scripts/fetch-pagespeed.mjs",
     "check": "astro check",
     "check-archive": "node scripts/check-archive.mjs",
-    "github": "node scripts/github-setup.mjs"
+    "github": "node scripts/github-setup.mjs",
+    "charts": "node scripts/make-charts.mjs"
   },
   "dependencies": {
     "astro": "^6.0.0",

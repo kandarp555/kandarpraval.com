@@ -2,8 +2,9 @@
 
 SEO specialist from Gujarat, India. I build websites that get found, and I measure what works.
 
-- Built and ranked **100+ websites** for local businesses: healthcare, car rental, real estate, home services
-- Lead-generation networks that brought **up to 100 inbound calls a day** from organic search, and grew partner networks of **100+ rehab centres** and **800+ car rental partners**
+- Built and managed **100+ websites** for local businesses: healthcare, car rental, real estate, home services
+- One car rental network earned **2.2 million Google impressions** in six months and **1,500+ calls a month** with no ads, and signed up **700+ partners**
+- Wrote up, with data, [the day three of my sites vanished from Google](https://kandarpraval.com/work/google-spam-update-august-2026)
 - Technical SEO, structured data, multilingual sites (English, Hindi, Gujarati), Core Web Vitals
 
 **Now:** running an open SEO experiment on my own site: how fast can a brand-new name get found by Google and by AI assistants? Every bug, fix and weekly number is public.
