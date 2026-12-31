@@ -11,7 +11,9 @@ import { Content as Questions } from '../../research/README.md';
 import { Content as Log } from '../../research/log.md';
 import csv from '../../research/weekly-tracker.csv?raw';
 
-const rows = csv.trim().split(/\r?\n/).map((l) => l.split(','));
+// Quotes ke andar ka comma column nahi todta
+const cells = (l: string) => [...l.matchAll(/(?:^|,)(?:"((?:[^"]|"")*)"|([^,]*))/g)].map((m) => (m[1] ?? m[2] ?? '').replace(/""/g, '"'));
+const rows = csv.trim().split(/\r?\n/).map(cells);
 const head = rows[0];
 const data = rows.slice(1);
 const show = ['week', 'date', 'indexed_urls', 'gsc_impressions_7d', 'brand_position_en', 'knowledge_panel', 'ai_chatgpt', 'ai_perplexity', 'psi_mobile_perf', 'notes'];
@@ -19,7 +21,7 @@ const label: Record<string, string> = { week: 'Week', date: 'Date', indexed_urls
 const idx = show.map((k) => head.indexOf(k));
 const crumbs = [{ name: 'Research', path: '/research' }];
 ---
-<Base publishedTime={new Date('2026-12-19')} modifiedTime={new Date('2026-12-21')} progress next={{ label: 'How this site is built', href: '/work/this-site' }} title="Research - How a New Name Gets Found by Google and AI" description="An open SEO experiment by Kandarp Raval: how long until a new person is indexed, ranked and recognised by Google and AI assistants. Hypotheses written on Day 0."
+<Base publishedTime={new Date('2026-12-19')} modifiedTime={new Date('2026-12-31')} progress next={{ label: 'How this site is built', href: '/work/this-site' }} title="Research - How a New Name Gets Found by Google and AI" description="An open SEO experiment by Kandarp Raval: how long until a new person is indexed, ranked and recognised by Google and AI assistants. Hypotheses written on Day 0."
   schema={[breadcrumbSchema(crumbs), articleSchema({ path: '/research', title: 'How a new name gets found by Google and AI', description: 'An open SEO experiment, measured weekly from Day 0.', pubDate: new Date('2026-12-19') })]}>
   <PageHeader eyebrow="Research · Day 0: 19 December 2026" title="How does a new name get found?" lead="An open experiment: how long it takes Google and AI assistants to find, rank and recognise a new person, and which actions actually move that." crumbs={crumbs} />
 
@@ -39,11 +41,11 @@ const crumbs = [{ name: 'Research', path: '/research' }];
       <h2>Weekly numbers</h2>
       <div class="scroll">
         <table>
-          <thead><tr>{idx.map((i, n) => <th>{label[show[n]]}</th>)}</tr></thead>
+          <thead><tr>{idx.map((_, n) => <th>{label[show[n]]}</th>)}</tr></thead>
           <tbody>{data.map((r) => <tr>{idx.map((i) => <td>{(r[i] ?? '').trim() || '-'}</td>)}</tr>)}</tbody>
         </table>
       </div>
-      <p class="muted small">A new row every Friday. Rows marked "Day" are extra checks between weeks. Raw data, log and code: <a class="ul" href="https://github.com/kandarp555/kandarpraval.com/tree/main/research" rel="noopener">GitHub</a>.</p>
+      <p class="muted small">A new row on Fridays. 25 December was missed. Rows marked "Day" are extra checks between weeks. Raw data, log and code: <a class="ul" href="https://github.com/kandarp555/kandarpraval.com/tree/main/research" rel="noopener">GitHub</a>.</p>
     </div>
   </section>
 

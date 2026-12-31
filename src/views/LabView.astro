@@ -21,7 +21,7 @@ const M = {
 const crumbs = [{ name: M.crumb, path: lp(lang, '/lab') }];
 const projects = await getLab();
 ---
-<Base lang={lang} alternates={alts('/lab')} rawTitle={lang !== 'en'} next={{ label: M.next, href: lp(lang, '/contact') }} title={M.title} description={M.desc} schema={[breadcrumbSchema(crumbs)]}>
+<Base modifiedTime={new Date('2026-12-19')} lang={lang} alternates={alts('/lab')} rawTitle={lang !== 'en'} next={{ label: M.next, href: lp(lang, '/contact') }} title={M.title} description={M.desc} schema={[breadcrumbSchema(crumbs)]}>
   <PageHeader lang={lang} tone="lab" eyebrow={M.crumb} title={M.h1} lead={M.lead} crumbs={crumbs} />
   <section class="section">
     <div class="container grid grid-2">

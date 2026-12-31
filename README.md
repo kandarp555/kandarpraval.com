@@ -26,6 +26,10 @@ Weekly numbers: [`research/weekly-tracker.csv`](research/weekly-tracker.csv). Ev
 - **Content rules enforced at build time.** `src/content.config.ts` fails the build if a title is over 70 characters or a description is outside 50 to 160.
 - **For AI crawlers.** `robots.txt` allows the major AI bots, and `/llms.txt` gives a plain-text summary of the site.
 
+## AI Search Checker
+
+[kandarpraval.com/ai-search-checker](https://kandarpraval.com/ai-search-checker) is a free tool that shows whether AI assistants can open, read and understand a page. The rules are pure functions in [`worker/check.js`](worker/check.js) with tests next to them (`npm test`). A small Cloudflare Worker serves `/api/check`; every page of the site is still a static file.
+
 ## Folder map
 
 ```
@@ -37,9 +41,9 @@ src/
   i18n/         translations and language helpers
   content/      case studies, lab projects, essays (Markdown)
   data/         FAQ, metrics, work archive (JSON)
+worker/         AI Search Checker: rules, tests, API
 research/       research questions, log, weekly tracker, tools
 scripts/        PageSpeed fetch, archive link checker, CV generator
-docs/           working notes
 ```
 
 ## Run it locally

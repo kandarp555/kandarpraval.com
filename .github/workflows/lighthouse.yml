@@ -22,6 +22,7 @@ jobs:
             https://kandarpraval.com/about
             https://kandarpraval.com/work
             https://kandarpraval.com/gu
+            https://kandarpraval.com/ai-search-checker
           configPath: ./lighthouserc.json
           uploadArtifacts: true
           temporaryPublicStorage: true

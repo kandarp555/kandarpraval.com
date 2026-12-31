@@ -18,6 +18,7 @@ export const GET: APIRoute = async () => {
 ## Key pages
 - [About](${u('/about')}): story, background and timeline
 - [Work](${u('/work')}): SEO and web skills, industries, case studies
+- [AI Search Checker](${u('/ai-search-checker')}): free tool that shows whether AI assistants can open, read and understand a page
 - [This site, live SEO case study](${u('/work/this-site')})
 - [Life](${u('/life')}): philosophy, essays, trading journey (no financial advice)
 - [Lab](${u('/lab')}): products and experiments

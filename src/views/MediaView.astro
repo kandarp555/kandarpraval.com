@@ -34,7 +34,7 @@ const M = {
 const photos = base.map((p, i) => ({ ...p, caption: M.caps[i] }));
 const crumbs = [{ name: M.crumb, path: lp(lang, '/media') }];
 ---
-<Base lang={lang} alternates={alts('/media')} rawTitle={lang !== 'en'} title={M.title} description={M.desc} schema={[breadcrumbSchema(crumbs), imageGallerySchema(photos)]}>
+<Base modifiedTime={new Date('2026-12-24')} lang={lang} alternates={alts('/media')} rawTitle={lang !== 'en'} title={M.title} description={M.desc} schema={[breadcrumbSchema(crumbs), imageGallerySchema(photos)]}>
   <PageHeader lang={lang} eyebrow={M.crumb} title={M.h1} lead={M.lead} crumbs={crumbs} />
   <section class="section">
     <div class="narrow"><h2>{M.bioH}</h2><p class="bio">{M.bio}</p></div>

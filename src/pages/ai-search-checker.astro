@@ -1,0 +1,170 @@
+---
+/**
+ * /ai-search-checker - free tool. Rules: worker/check.js. API: worker/index.js (/api/check).
+ */
+import Base from '@/layouts/Base.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import { breadcrumbSchema } from '@/lib/schema';
+import { SITE } from '@/site.config';
+
+const title = 'AI Search Checker: Can AI Assistants Read Your Site?';
+const description = 'Free tool. Enter a web address and see if ChatGPT, Claude, Perplexity and Google can open, read and understand the page, and what to fix first.';
+const crumbs = [{ name: 'AI Search Checker', path: '/ai-search-checker' }];
+const app = {
+  '@type': 'WebApplication', '@id': `${SITE.url}/ai-search-checker#app`, name: 'AI Search Checker', url: `${SITE.url}/ai-search-checker`, description,
+  applicationCategory: 'BusinessApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' }, author: { '@id': `${SITE.url}/#person` }, creator: { '@id': `${SITE.url}/#person` },
+};
+const rows = [
+  ['Can they get in?', 40, 'The page opens over HTTPS (10). The five bots that feed AI answers are allowed in robots.txt (20). No noindex, no blocked snippets (10).'],
+  ['Can they read it?', 30, 'The words are in the HTML before any JavaScript runs (15). A title (5), one main heading (5) and a description (5).'],
+  ['Can they tell what it is?', 30, 'A canonical address that really opens (12). Structured data that says who is behind the page (8). The right language (4), a date (3) and a sitemap (3).'],
+];
+---
+<Base title={title} rawTitle description={description} publishedTime={new Date('2026-12-31')} modifiedTime={new Date('2026-12-31')} schema={[app, breadcrumbSchema(crumbs)]} next={{ label: 'The research behind it', href: '/research' }}>
+  <PageHeader eyebrow="Free tool" title="Can AI assistants read your site?" lead="Enter a page. In a few seconds you'll see whether ChatGPT, Claude, Perplexity and Google can open it, read it and understand it, and what to fix first." crumbs={crumbs} />
+
+  <section class="section">
+    <div class="narrow">
+      <form id="f" class="ask" action="/ai-search-checker" method="get">
+        <label for="u">Web address</label>
+        <div><input id="u" name="url" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="example.com" required /><button class="btn" type="submit">Check</button></div>
+        <p class="muted small">Or try <a class="ul" href="/ai-search-checker?url=kandarpraval.com">this site</a>. I don't keep a list of what people check.</p>
+      </form>
+      <noscript><p>This tool needs JavaScript. The rules it uses are written out below.</p></noscript>
+      <div id="r" class="result" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="narrow prose">
+      <h2>How the score works</h2>
+      <p>There are 100 points. Most of them are for getting in and being read, because nothing else matters until those work.</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th scope="col">Question</th><th scope="col">What is checked</th><th scope="col">Points</th></tr></thead>
+        <tbody>{rows.map(([q, p, d]) => <tr><th scope="row">{q}</th><td>{d}</td><td>{p}</td></tr>)}</tbody>
+      </table></div>
+
+      <h2>Search bots and training bots are different</h2>
+      <p>It is easy to block "AI bots" in one go and leave AI answers by accident. The companies use separate bots for separate jobs. <a href="https://developers.openai.com/api/docs/bots" rel="noopener">OpenAI</a> uses OAI-SearchBot for ChatGPT search and GPTBot for training. <a href="https://support.claude.com/en/articles/8896518" rel="noopener">Anthropic</a> uses Claude-SearchBot for search and ClaudeBot for training.</p>
+      <p>Blocking a training bot is your choice and costs no points here. Blocking a search bot does.</p>
+
+      <h2>Two things this tool does differently</h2>
+      <ul>
+        <li><strong>llms.txt gets zero points.</strong> <a href="https://developers.google.com/search/docs/appearance/ai-features" rel="noopener">Google says</a> it ignores the file. I have one, and I still won't give you points for it.</li>
+        <li><strong>It opens your canonical address.</strong> My own home page once told Google that its real address was a page that redirects. Lighthouse still gave that page 100 for SEO. This check would have caught it.</li>
+      </ul>
+
+      <h2>What it can't see</h2>
+      <ul>
+        <li><strong>Firewalls.</strong> A security service can block AI bots even when robots.txt allows them. This tool doesn't pretend to be those bots, so check your firewall too.</li>
+        <li><strong>Whether an assistant will mention you.</strong> A high score means nothing is in the way. Being chosen depends on your content and on what other sites say about you. In <a href="/research">my own experiment</a>, Claude's bot visited over 100 times while Claude still named someone else.</li>
+        <li><strong>The rest of the site.</strong> It checks one page at a time.</li>
+      </ul>
+      <p>The rules and their tests are public: <a href="https://github.com/kandarp555/kandarpraval.com/tree/main/worker" rel="noopener">read the code</a>. Found a mistake? Write to <a href={`mailto:hello@kandarpraval.com`}>hello@kandarpraval.com</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ask, .result { font-size: 1.1rem; max-width: var(--measure); margin-inline: auto; }
+  .ask label { display: block; font-weight: 600; margin-bottom: .5rem; }
+  .ask div { display: flex; gap: .6rem; }
+  .ask input { flex: 1; min-width: 0; font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--ink-3); border-radius: 4px; padding: .7rem .9rem; }
+  .ask input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ask button { cursor: pointer; font: inherit; border: 0; }
+  .ask button[disabled] { opacity: .55; cursor: progress; }
+  .ask .small { margin-top: .7rem; }
+  @media (max-width: 420px) { .ask div { flex-direction: column; } .ask button { justify-content: center; text-align: center; } }
+  .result:not(:empty) { margin-top: 2.6rem; }
+  .prose td:nth-child(2), .prose th:nth-child(2) { text-align: left; }
+  .prose tbody th { min-width: 7.5rem; font-weight: 600; }
+  .prose tr > * { vertical-align: top; }
+</style>
+<style is:global>
+  .result .total { display: flex; align-items: baseline; gap: .9rem; flex-wrap: wrap; border-top: 1px solid var(--ink); padding-top: 1.2rem; }
+  .result .total b { font-size: 3.4rem; line-height: 1; font-weight: 500; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .result .total span { color: var(--ink-3); }
+  .result .say { font-size: 1.15rem; margin-top: .9rem; }
+  .result .where { color: var(--ink-3); overflow-wrap: anywhere; margin-top: .3rem; font-size: .95rem; }
+  .result h2 { font-size: 1.15rem; margin: 2.2rem 0 .3rem; font-weight: 600; letter-spacing: 0; }
+  .result ul, .result ol { list-style: none; padding: 0; margin: 0; }
+  .result li { padding: .9rem 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 4.2rem 1fr auto; gap: .2rem .9rem; margin: 0; }
+  .result li > i { font-style: normal; font-weight: 600; font-size: .9rem; line-height: 1.7; }
+  .result li > strong { font-weight: 600; }
+  .result li > em { font-style: normal; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .result li > p { grid-column: 2 / -1; margin: 0; overflow-wrap: anywhere; color: var(--ink-2); font-size: .97rem; }
+  .result li > p.fix { color: var(--ink); }
+  .result .pass > i { color: #23693f; }
+  .result .warn > i { color: #8a5a00; }
+  .result .fail > i { color: #b3261e; }
+  .result .err { border-left: 3px solid var(--accent); padding-left: 1rem; }
+</style>
+
+<script>
+  type Check = { id: string; group: string; label: string; max: number; got: number; state: 'pass' | 'warn' | 'fail'; found: string; fix: string };
+  type Result = { error?: string; url: string; score: number; checks: Check[]; info: { label: string; found: string }[] };
+
+  const form = document.querySelector<HTMLFormElement>('#f')!;
+  const input = document.querySelector<HTMLInputElement>('#u')!;
+  const out = document.querySelector<HTMLElement>('#r')!;
+  const button = form.querySelector('button')!;
+  const word = { pass: 'Good', warn: 'Improve', fail: 'Fix' };
+
+  // Results are written as text, never as HTML, because they contain words from other people's pages.
+  const el = (tag: string, text = '', cls = '') => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+  const row = (c: Check) => {
+    const li = el('li', '', c.state);
+    li.append(el('i', word[c.state]), el('strong', c.label), el('em', `${c.got}/${c.max}`), el('p', c.found));
+    if (c.fix) li.append(el('p', c.fix, 'fix'));
+    return li;
+  };
+  const list = (items: Check[]) => { const ul = el('ul'); ul.append(...items.map(row)); return ul; };
+  const verdict = (r: Result) => {
+    const id = (x: string) => r.checks.find((c) => c.id === x)!;
+    if (id('index').state === 'fail') return 'This page asks search engines to leave it out, so AI answers will leave it out too.';
+    if (id('bots').got === 0) return 'AI search bots are locked out. Start there.';
+    if (id('text').state === 'fail') return 'Bots can open the page, but they find almost nothing to read.';
+    if (r.score >= 90) return 'Nothing important is in the way. From here it is about content and reputation.';
+    if (r.score >= 70) return 'AI assistants can use this page. A few fixes would make it clearer.';
+    return 'AI assistants will struggle with this page. Start at the top of this list.';
+  };
+
+  function show(r: Result) {
+    out.replaceChildren();
+    if (r.error) { out.append(el('p', r.error, 'err')); return; }
+    const total = el('div', '', 'total');
+    total.append(el('b', String(r.score)), el('span', 'out of 100'));
+    out.append(total, el('p', verdict(r), 'say'), el('p', r.url, 'where'));
+    const todo = r.checks.filter((c) => c.state !== 'pass').sort((a, b) => b.max - b.got - (a.max - a.got));
+    if (todo.length) out.append(el('h2', 'Fix first'), list(todo));
+    const good = r.checks.filter((c) => c.state === 'pass');
+    if (good.length) out.append(el('h2', 'Already good'), list(good));
+    out.append(el('h2', 'Also worth knowing'));
+    const ul = el('ul');
+    for (const i of r.info) { const li = el('li'); li.append(el('i', 'Info'), el('strong', i.label), el('em'), el('p', i.found)); ul.append(li); }
+    out.append(ul);
+  }
+
+  async function run(url: string) {
+    button.disabled = true;
+    out.replaceChildren(el('p', 'Opening the page and reading it the way a bot would...', 'where'));
+    try {
+      const res = await fetch(`/api/check?url=${encodeURIComponent(url)}`);
+      show(await res.json());
+    } catch {
+      show({ error: 'The checker did not answer. Please try again in a moment.' } as Result);
+    }
+    button.disabled = false;
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const url = input.value.trim();
+    if (!url) return;
+    history.replaceState(null, '', `?url=${encodeURIComponent(url)}`);
+    run(url);
+  });
+  const first = new URLSearchParams(location.search).get('url');
+  if (first) { input.value = first; run(first); }
+</script>

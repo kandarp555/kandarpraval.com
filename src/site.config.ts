@@ -34,7 +34,7 @@ export const PERSON = {
   familyName: 'Raval',
   jobTitle: 'SEO Specialist',
   description:
-    'SEO specialist from Gujarat, India. Built and ranked 100+ websites across 10+ industries, from multi-site lead generation networks to local clinics. B.Tech in ICT from Adani Institute of Infrastructure Engineering.',
+    'SEO specialist from Gujarat, India. Built and managed 100+ websites across 10+ industries, from multi-site lead generation networks to local clinics. B.Tech in ICT from Adani Institute of Infrastructure Engineering.',
   image: '/images/kandarp-raval.jpg', // public/images/ mein apni asli photo isi naam se daalo
   homeLocation: { city: 'Kalol', region: 'Gujarat', country: 'IN' },
   alumniOf: ['Adani Institute of Infrastructure Engineering', 'Joyful International Learning Academy'],
@@ -73,6 +73,7 @@ export const NAV: NavItem[] = [
 
 export const FOOTER_LINKS: NavItem[] = [
   { label: 'Research', href: '/research' },
+  { label: 'AI Search Checker', href: '/ai-search-checker' },
   { label: 'Lab', href: '/lab' },
   { label: 'All websites', href: '/work/archive' },
   { label: 'Writing', href: '/life#thoughts' },

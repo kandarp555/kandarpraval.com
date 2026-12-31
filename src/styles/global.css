@@ -115,6 +115,7 @@ a.card:hover h2, a.card:hover h3 { color: var(--accent); }
 .prose ul, .prose ol { padding-left: 1.3em; }
 .prose li + li { margin-top: .4em; }
 .prose blockquote { font-family: var(--font-serif); font-style: italic; font-size: var(--step-2); line-height: 1.4; color: var(--ink); border: 0; padding: 0; }
+.prose li, .prose p { overflow-wrap: anywhere; }
 .prose code { font-size: .9em; background: var(--soft); padding: .1em .35em; }
 .prose hr { border: 0; border-top: 1px solid var(--line); margin-block: 3em; }
 

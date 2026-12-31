@@ -51,6 +51,14 @@
     {
       "date": "2026-12-21",
       "event": "First full crawler audit (Ahrefs): Health Score 80 to 100 after fixing a home page canonical bug that Lighthouse did not catch"
+    },
+    {
+      "date": "2026-12-24",
+      "event": "Three case studies published with daily Search Console data, including the day three of my sites vanished from Google"
+    },
+    {
+      "date": "2026-12-31",
+      "event": "AI Search Checker published: a free tool built from the bugs found on this site"
     }
   ]
 }

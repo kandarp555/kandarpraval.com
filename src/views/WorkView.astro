@@ -14,7 +14,7 @@ const path = lp(lang, '/work');
 const crumbs = [{ name: t.crumb, path }];
 const cases = await getWork();
 ---
-<Base lang={lang} alternates={alts('/work')} rawTitle={lang !== 'en'} next={{ label: t.next, href: '/work/archive' }} title={t.title} description={t.desc} schema={[breadcrumbSchema(crumbs)]}>
+<Base modifiedTime={new Date('2026-12-24')} lang={lang} alternates={alts('/work')} rawTitle={lang !== 'en'} next={{ label: t.next, href: '/work/archive' }} title={t.title} description={t.desc} schema={[breadcrumbSchema(crumbs)]}>
   <PageHeader lang={lang} tone="work" eyebrow={t.eyebrow} title={t.h1} lead={t.lead} crumbs={crumbs} />
 
   <section class="section">

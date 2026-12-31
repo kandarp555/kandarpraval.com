@@ -21,7 +21,7 @@ const collection = collectionPageSchema({
   ],
 });
 ---
-<Base lang={lang} alternates={alts('/life')} rawTitle={lang !== 'en'} next={{ label: t.next, href: '/lab' }} title={t.title} description={t.desc} schema={[collection, breadcrumbSchema(crumbs)]}>
+<Base modifiedTime={new Date('2026-12-21')} lang={lang} alternates={alts('/life')} rawTitle={lang !== 'en'} next={{ label: t.next, href: '/lab' }} title={t.title} description={t.desc} schema={[collection, breadcrumbSchema(crumbs)]}>
   <PageHeader lang={lang} tone="life" eyebrow={t.eyebrow} title={t.h1} lead={t.lead} crumbs={crumbs} />
 
   <section class="section">

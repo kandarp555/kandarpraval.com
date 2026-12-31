@@ -3,9 +3,9 @@
   "type": "module",
   "version": "1.0.0",
   "private": true,
-  "description": "Personal website of Kandarp Raval (KD) \u2014 kandarpraval.com",
+  "description": "Personal website of Kandarp Raval (KD), kandarpraval.com",
   "scripts": {
-    "ship": "git add . && git commit -m \"update\" && git push",
+    "ship": "node scripts/ship.mjs",
     "dev": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
@@ -13,7 +13,8 @@
     "check": "astro check",
     "check-archive": "node scripts/check-archive.mjs",
     "github": "node scripts/github-setup.mjs",
-    "charts": "node scripts/make-charts.mjs"
+    "charts": "node scripts/make-charts.mjs",
+    "test": "node --test \"worker/*.test.js\""
   },
   "dependencies": {
     "astro": "^6.0.0",

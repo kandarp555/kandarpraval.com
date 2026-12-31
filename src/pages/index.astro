@@ -24,10 +24,11 @@ const fallbackWork = [
 ];
 const workRows = [
   ...(cases.length ? cases.map((c) => ({ t: c.data.title, d: c.data.skills.slice(0, 3).join(' · '), y: c.data.period, href: `/work/${c.id}` })) : fallbackWork),
+  { t: 'AI Search Checker', d: 'Free tool: can AI assistants read your site?', y: '2026', href: '/ai-search-checker' },
   { t: 'kandarpraval.com', d: 'This site: speed, schema, rankings, live', y: '2026', href: '/work/this-site' },
 ];
 ---
-<Base alternates={{ en: '/', hi: '/hi', gu: '/gu' }} title={`${SITE.name} - ${SITE.tagline}`} rawTitle description={SITE.description} modifiedTime={new Date('2026-12-24')}>
+<Base alternates={{ en: '/', hi: '/hi', gu: '/gu' }} title={`${SITE.name} - ${SITE.tagline}`} rawTitle description={SITE.description} modifiedTime={new Date('2026-12-31')}>
   <section class="hero">
     <div class="container hg">
       <div>
