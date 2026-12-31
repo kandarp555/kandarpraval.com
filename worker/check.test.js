@@ -65,6 +65,16 @@ test('blocking training bots costs nothing, blocking a search bot does', () => {
   assert.equal(training.score, free.score);
   assert.equal(search.score, free.score - 4);
 });
+test('every bot is listed, with the rule that blocks it and lines to paste', () => {
+  const r = score(facts(page(), { robotsStatus: 200, robots: parseRobots('User-agent: *\nDisallow: /') }));
+  assert.equal(r.bots.length, 13);
+  assert.equal(r.bots[0].rule, 'Disallow: /');
+  assert.match(r.paste, /User-agent: OAI-SearchBot\nAllow: \//);
+  // The pasted lines must really fix it
+  const fixed = parseRobots('User-agent: *\nDisallow: /\n\n' + r.paste);
+  assert.equal(isAllowed(fixed, 'OAI-SearchBot', '/a').allowed, true);
+  assert.equal(score(facts(page())).paste, '');
+});
 test('only public addresses are opened', () => {
   for (const bad of ['', 'localhost', 'http://127.0.0.1', 'http://[::1]/', 'http://10.0.0.1', 'file:///etc/passwd', 'javascript:alert(1)', 'http://a.internal', 'https://u:p@x.com', 'https://x.com:8443', 'http://2130706433', 'intranet']) assert.equal(cleanUrl(bad), null, bad);
   assert.equal(cleanUrl('example.com').href, 'https://example.com/');

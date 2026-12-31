@@ -5,7 +5,7 @@ pubDate: 2026-12-15
 updatedDate: 2026-12-19
 status: idea
 stack: [Landing page, Waitlist, Shareable pages]
-order: 2
+order: 4
 tags: [product, gifting]
 summary:
   - "Dedicate one exact second to someone you love."

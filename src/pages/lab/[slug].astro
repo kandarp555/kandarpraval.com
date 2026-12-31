@@ -19,7 +19,7 @@ const crumbs = [{ name: 'Lab', path: '/lab' }, { name: item.data.title, path }];
 ---
 <Base next={{ label: 'More from the Lab', href: '/lab' }} progress title={item.data.title} description={item.data.description} type="article" publishedTime={item.data.pubDate} modifiedTime={item.data.updatedDate} noindex={item.data.draft}
   schema={[articleSchema({ path, title: item.data.title, description: item.data.description, pubDate: item.data.pubDate, updatedDate: item.data.updatedDate }), breadcrumbSchema(crumbs)]}>
-  <PageHeader tone="lab" eyebrow={`Lab · ${item.data.status}`} title={item.data.title} lead={item.data.description} crumbs={crumbs}>
+  <PageHeader tone="lab" eyebrow={`Lab · ${{ idea: 'Idea', prototype: 'In testing', live: 'Live', paused: 'Paused', archived: 'Archived' }[item.data.status]}`} title={item.data.title} lead={item.data.description} crumbs={crumbs}>
     {item.data.url && <p style="margin-top:1.25rem"><a class="btn" href={item.data.url} rel="nofollow noopener" target="_blank">Open {item.data.title} →</a></p>}
   </PageHeader>
   <section class="section"><article class="narrow prose"><InShort items={item.data.summary} /><Content /></article></section>
@@ -39,3 +39,8 @@ const crumbs = [{ name: 'Lab', path: '/lab' }, { name: item.data.title, path }];
     </section>
   )}
 </Base>
+
+<style>
+  /* Lab ki tables mein shabd hote hain, numbers nahi */
+  .prose :global(td), .prose :global(th) { text-align: left; vertical-align: top; }
+</style>

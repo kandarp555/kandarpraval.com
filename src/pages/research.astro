@@ -15,9 +15,13 @@ import csv from '../../research/weekly-tracker.csv?raw';
 const cells = (l: string) => [...l.matchAll(/(?:^|,)(?:"((?:[^"]|"")*)"|([^,]*))/g)].map((m) => (m[1] ?? m[2] ?? '').replace(/""/g, '"'));
 const rows = csv.trim().split(/\r?\n/).map(cells);
 const head = rows[0];
-const data = rows.slice(1);
-const show = ['week', 'date', 'indexed_urls', 'gsc_impressions_7d', 'brand_position_en', 'knowledge_panel', 'ai_chatgpt', 'ai_perplexity', 'psi_mobile_perf', 'notes'];
-const label: Record<string, string> = { week: 'Week', date: 'Date', indexed_urls: 'Indexed', gsc_impressions_7d: 'Impressions (7d)', brand_position_en: 'Rank for name', knowledge_panel: 'Knowledge panel', ai_chatgpt: 'ChatGPT', ai_perplexity: 'Perplexity', psi_mobile_perf: 'Speed', notes: 'Notes' };
+const data = rows.slice(1).reverse();
+// GitHub har Friday ye file khud likhta hai (scripts/weekly.mjs). Pehli baar chalne se pehle file nahi hoti.
+const autoFile = Object.values(import.meta.glob('../../research/auto-weekly.csv', { eager: true, query: '?raw', import: 'default' }))[0] as string | undefined;
+const auto = autoFile ? autoFile.trim().split(/\r?\n/).slice(1).map(cells).reverse() : [];
+const autoHead = ['Date', 'Pages in sitemap', 'Pages checked', 'Average score', 'Pages at 100', 'PageSpeed (mobile)', 'PageSpeed SEO'];
+const show = ['week', 'date', 'indexed_urls', 'gsc_impressions_7d', 'brand_position_en', 'knowledge_panel', 'ai_chatgpt', 'ai_claude', 'ai_perplexity', 'psi_mobile_perf'];
+const label: Record<string, string> = { week: 'Week', date: 'Date', indexed_urls: 'Indexed', gsc_impressions_7d: 'Impressions (7d)', brand_position_en: 'Rank for name', knowledge_panel: 'Knowledge panel', ai_chatgpt: 'ChatGPT', ai_claude: 'Claude', ai_perplexity: 'Perplexity', psi_mobile_perf: 'Speed', };
 const idx = show.map((k) => head.indexOf(k));
 const crumbs = [{ name: 'Research', path: '/research' }];
 ---
@@ -42,10 +46,21 @@ const crumbs = [{ name: 'Research', path: '/research' }];
       <div class="scroll">
         <table>
           <thead><tr>{idx.map((_, n) => <th>{label[show[n]]}</th>)}</tr></thead>
-          <tbody>{data.map((r) => <tr>{idx.map((i) => <td>{(r[i] ?? '').trim() || '-'}</td>)}</tr>)}</tbody>
+          <tbody>{data.map((r) => <><tr class="n">{idx.map((i) => <td>{(r[i] ?? '').trim() || '-'}</td>)}</tr><tr class="note"><td colspan={idx.length}><p>{r[head.indexOf('notes')]}</p></td></tr></>)}</tbody>
         </table>
       </div>
       <p class="muted small">A new row on Fridays. 25 December was missed. Rows marked "Day" are extra checks between weeks. Raw data, log and code: <a class="ul" href="https://github.com/kandarp555/kandarpraval.com/tree/main/research" rel="noopener">GitHub</a>.</p>
+
+      <h2 style="margin-top:var(--space-8)">Site health, measured by a robot</h2>
+      <p style="margin-top:var(--space-3)">Every Friday a script on GitHub opens every page of this site, runs the <a class="ul" href="/ai-search-checker">AI Search Checker</a> rules on it and adds a row here. Nobody edits it by hand.</p>
+      {auto.length > 0 ? (
+        <div class="scroll">
+          <table>
+            <thead><tr>{autoHead.map((h) => <th>{h}</th>)}</tr></thead>
+            <tbody>{auto.map((r) => <tr>{autoHead.map((_, i) => <td>{r[i] || '-'}</td>)}</tr>)}</tbody>
+          </table>
+        </div>
+      ) : <p class="muted small">The first row appears after the first run.</p>}
     </div>
   </section>
 
@@ -64,6 +79,10 @@ const crumbs = [{ name: 'Research', path: '/research' }];
   th, td { text-align: left; padding: .6rem .8rem; border-bottom: 1px solid var(--line); vertical-align: top; }
   th { font-weight: 600; border-bottom: 1px solid var(--ink); white-space: nowrap; }
   td:nth-child(-n+2) { white-space: nowrap; }
+  tr.n, tr.n td { border-bottom: 0 !important; }
+  tr.n td { padding-bottom: .1rem; }
+  .note td { padding-top: 0; padding-bottom: .9rem; color: var(--ink-3); white-space: normal !important; }
+  .note p { position: sticky; left: .8rem; width: min(70ch, 100vw - 4.5rem); }
   .small { font-size: var(--step--1); margin-top: var(--space-4); }
   .wide { max-width: 100%; }
   .research :global(table) { border-collapse: collapse; width: 100%; font-size: .92rem; display: block; overflow-x: auto; }

@@ -32,11 +32,17 @@ if (bad.length) { say(`✗ Placeholder [KD] mila, ruk gaya:\n  ${bad.join('\n  '
 
 // 5. Commit aur push
 git('add', '.');
-if (!git('status', '--porcelain')) { say('Kuch naya nahi hai. Site already up to date.'); process.exit(0); }
-const last = readFileSync('research/log.md', 'utf8').trim().split('\n').filter((l) => /^- \d{4}-/.test(l)).pop() ?? '';
-const [, kind = 'Update', text = 'site'] = last.replace(/^- /, '').split(' | ');
-const auto = `${kind[0]}${kind.slice(1).toLowerCase()}: ${text.replace(/[`*]/g, '').split(/[.:] /)[0]}`;
-const msg = process.argv[2] ?? (auto.length > 72 ? `${auto.slice(0, 69)}...` : auto);
-git('commit', '-q', '-m', msg);
+if (git('status', '--porcelain')) {
+  const last = readFileSync('research/log.md', 'utf8').trim().split('\n').filter((l) => /^- \d{4}-/.test(l)).pop() ?? '';
+  const [, kind = 'Update', text = 'site'] = last.replace(/^- /, '').split(' | ');
+  const auto = `${kind[0]}${kind.slice(1).toLowerCase()}: ${text.replace(/[`*]/g, '').split(/[.:] /)[0]}`;
+  git('commit', '-q', '-m', process.argv[2] ?? (auto.length > 72 ? `${auto.slice(0, 69)}...` : auto));
+} else if (git('rev-list', '--count', '@{u}..HEAD') === '0') { say('Kuch naya nahi hai. Site already up to date.'); process.exit(0); }
+// Har Friday GitHub khud ek row commit karta hai, isliye push se pehle use le aao
+try { git('pull', '--rebase', '-q'); } catch {
+  try { git('rebase', '--abort'); } catch { /* rebase shuru hi nahi hua */ }
+  say('✗ GitHub pe kuch aisa hai jo yahan se nahi mil raha. Kuch kharab nahi hua, bas is message ka screenshot Claude ko bhejo.');
+  process.exit(1);
+}
 execFileSync('git', ['push'], { stdio: 'inherit' });
-say(`✓ Ship ho gaya: ${msg}`);
+say(`✓ Ship ho gaya: ${git('log', '-1', '--format=%s')}`);

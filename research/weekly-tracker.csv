@@ -2,3 +2,4 @@ week,date,indexed_urls,sitemap_urls,gsc_impressions_7d,gsc_clicks_7d,brand_posit
 0,2026-12-19,0,43,0,0,,,,,no,no,0,,,,,,,0,100,100,Day 0: opened to Google
 0,2026-12-20,5,43,,,1,,,/,no,,yes,correct,unknown,partial,unknown,correct,,0,100,100,Day 1 (4.5 h after sitemap): #1 organic + first in Google AI Overview; photo in Google Images
 0,2026-12-21,,43,,,,,,,,,,,,,,,Google 113; Anthropic 111; Apple 77; OpenAI 16; Microsoft 8; Perplexity 0,0,,,"Day 2 (partial, not a weekly row): AI crawler counts from Cloudflare (first ~2 days); Ahrefs shows 888 referring domains but all spam/nofollow, so real = 0; Ahrefs Health 100, AI Discoverability 94"
+1,2026-12-31,,50,,,,,,,,,,,other people,,,,,,,,"Day 12 (partial, not a weekly row): Claude's web search finds other people for the bare name. With job and town added, my GitHub profile comes first. All pages score 100 in my own AI Search Checker"

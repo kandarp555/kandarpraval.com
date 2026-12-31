@@ -14,7 +14,8 @@
     "check-archive": "node scripts/check-archive.mjs",
     "github": "node scripts/github-setup.mjs",
     "charts": "node scripts/make-charts.mjs",
-    "test": "node --test \"worker/*.test.js\""
+    "test": "node --test \"worker/*.test.js\"",
+    "weekly": "node scripts/weekly.mjs"
   },
   "dependencies": {
     "astro": "^6.0.0",

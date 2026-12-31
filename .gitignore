@@ -9,3 +9,5 @@ scripts/archive-report.csv
 
 # Apne notes, public repo mein nahi
 docs/working-notes.md
+
+.wrangler/

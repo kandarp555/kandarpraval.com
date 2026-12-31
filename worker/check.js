@@ -12,6 +12,13 @@ export const ANSWER_BOTS = [
   { ua: 'Bingbot', who: 'Bing and Copilot' },
 ];
 
+/** Bots that open one page because a person asked for it in a chat. Shown, not scored. */
+export const USER_BOTS = [
+  { ua: 'ChatGPT-User', who: 'ChatGPT' },
+  { ua: 'Claude-User', who: 'Claude' },
+  { ua: 'Perplexity-User', who: 'Perplexity' },
+];
+
 /** Bots that collect training data. Blocking them is a choice, not a mistake, so no points. */
 export const TRAINING_BOTS = [
   { ua: 'GPTBot', who: 'OpenAI' },
@@ -177,7 +184,11 @@ export function score(f) {
     ? item('open', 'access', 'The page opens', 10, 10, 'pass', `Answered 200 over HTTPS${f.hops ? `, after ${f.hops} redirect${f.hops > 1 ? 's' : ''}` : ''}.`)
     : item('open', 'access', 'The page opens', 10, 5, 'warn', 'Answered 200, but over plain HTTP.', 'Serve the site over HTTPS and redirect HTTP to it.'));
 
-  const bots = ANSWER_BOTS.map((b) => ({ ...b, ...(f.robots ? isAllowed(f.robots, b.ua, path) : { allowed: f.robotsStatus < 500, rule: null }) }));
+  const ask = (b, job) => {
+    const r = f.robots ? isAllowed(f.robots, b.ua, path) : { allowed: f.robotsStatus < 500, rule: null };
+    return { ua: b.ua, who: b.who, job, allowed: r.allowed, rule: r.rule && !r.allowed ? `Disallow: ${r.rule.path.slice(0, 80)}` : '' };
+  };
+  const bots = ANSWER_BOTS.map((b) => ask(b, 'search'));
   const shut = bots.filter((b) => !b.allowed);
   out.push(item('bots', 'access', 'AI search bots are allowed', 20, 20 - shut.length * 4, shut.length ? 'fail' : 'pass',
     f.robotsStatus >= 500 ? `robots.txt answered ${f.robotsStatus}. Crawlers may treat that as "keep out".`
@@ -229,9 +240,16 @@ export function score(f) {
   out.push(f.sitemap ? item('sitemap', 'know', 'Sitemap', 3, 3, 'pass', f.sitemap) : item('sitemap', 'know', 'Sitemap', 3, 0, 'warn', 'Not listed in robots.txt and not found at /sitemap.xml.', 'Publish a sitemap and list it in robots.txt.'));
 
   const info = [
-    { label: 'Training bots', found: TRAINING_BOTS.map((b) => `${b.ua} (${b.who}): ${(f.robots ? isAllowed(f.robots, b.ua, path).allowed : true) ? 'allowed' : 'blocked'}`).join(', ') + '. Your choice. It does not change the score.' },
     { label: 'llms.txt', found: `${f.llms ? 'Found' : 'Not found'}. Google says it ignores this file, so it gets no points here.` },
   ];
   const total = out.reduce((s, x) => s + x.got, 0);
-  return { score: noindex ? Math.min(total, 40) : total, checks: out, info };
+  // Lines the owner can paste into robots.txt. Only for search bots that a rule really blocks.
+  const paste = f.robots && shut.length ? shut.map((b) => `User-agent: ${b.ua}\nAllow: /`).join('\n\n') : '';
+  return {
+    score: noindex ? Math.min(total, 40) : total,
+    checks: out,
+    bots: [...bots, ...USER_BOTS.map((b) => ask(b, 'user')), ...TRAINING_BOTS.map((b) => ask(b, 'training'))],
+    paste,
+    info,
+  };
 }
