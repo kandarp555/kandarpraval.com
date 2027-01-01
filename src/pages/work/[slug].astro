@@ -34,7 +34,7 @@ const crumbs = [{ name: 'Work', path: '/work' }, { name: item.data.title, path }
     </section>
   )}
   <section class="section">
-    <article class="narrow prose"><InShort items={item.data.summary} /><Content /></article>
+    <article class:list={['narrow prose', { words: item.id === 'meta-ads-for-local-businesses' }]}><InShort items={item.data.summary} /><Content /></article>
   </section>
   {related.length > 0 && (
     <section class="section band">
@@ -54,6 +54,8 @@ const crumbs = [{ name: 'Work', path: '/work' }, { name: item.data.title, path }
 </Base>
 
 <style>
+  /* Is page ki tables mein shabd hain, numbers nahi */
+  .words :global(td), .words :global(th) { text-align: left; vertical-align: top; }
   .value { font-family: var(--font-serif); font-size: var(--step-3); color: var(--indigo); font-weight: 600; }
   .src { font-size: var(--step--1); margin-top: var(--space-2); }
 </style>

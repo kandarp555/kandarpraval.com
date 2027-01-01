@@ -27,23 +27,29 @@
     "id": "what",
     "order": 5,
     "q": "What does Kandarp Raval do?",
-    "a": "He works on SEO: local and technical SEO, content, structured data, AI-search visibility (AEO and GEO) and organic lead generation. He also builds fast websites."
+    "a": "He works on SEO: local and technical SEO, content, structured data, AI-search visibility (AEO and GEO) and organic lead generation. He also builds fast websites and runs Meta ads."
+  },
+  {
+    "id": "ads",
+    "order": 6,
+    "q": "Does Kandarp Raval run Meta ads?",
+    "a": "Yes. At NoovaTek he ran Facebook and Instagram ads for clients, mostly lead campaigns on small budgets, and made the creatives himself. He has used Google Ads too, but less than Meta."
   },
   {
     "id": "hire",
-    "order": 6,
+    "order": 7,
     "q": "Is Kandarp Raval available for work?",
     "a": "Yes. He is open to remote SEO roles and freelance SEO projects. The best way to reach him is hello@kandarpraval.com."
   },
   {
     "id": "kd",
-    "order": 7,
+    "order": 8,
     "q": "What does KD stand for?",
     "a": "KD is the short name Kandarp Raval goes by."
   },
   {
     "id": "trading",
-    "order": 8,
+    "order": 9,
     "q": "Does Kandarp Raval give trading tips?",
     "a": "No. He writes about his personal trading journey and what it taught him, but he does not give stock tips, calls or investment advice."
   }

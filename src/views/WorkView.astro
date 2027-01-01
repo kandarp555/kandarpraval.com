@@ -14,24 +14,25 @@ const path = lp(lang, '/work');
 const crumbs = [{ name: t.crumb, path }];
 const cases = await getWork();
 ---
-<Base modifiedTime={new Date('2026-12-24')} lang={lang} alternates={alts('/work')} rawTitle={lang !== 'en'} next={{ label: t.next, href: '/work/archive' }} title={t.title} description={t.desc} schema={[breadcrumbSchema(crumbs)]}>
+<Base modifiedTime={new Date('2027-01-01')} lang={lang} alternates={alts('/work')} rawTitle={lang !== 'en'} next={{ label: t.next, href: '/work/archive' }} title={t.title} description={t.desc} schema={[breadcrumbSchema(crumbs)]}>
   <PageHeader lang={lang} tone="work" eyebrow={t.eyebrow} title={t.h1} lead={t.lead} crumbs={crumbs} />
 
   <section class="section">
-    <div class="container grid grid-3">
+    <div class="container grid skills">
       {t.skills.map((s) => (
         <div class="card skill"><h2>{s.group}</h2><ul>{s.items.map((i) => <li>{i}</li>)}</ul></div>
       ))}
     </div>
+    <div class="container"><p class="links"><a class="ul" href="/work/meta-ads-for-local-businesses">{t.adsLink} →</a></p></div>
   </section>
 
   <section class="section band">
     <div class="container">
       <h2>{t.expH}</h2>
-      {[t.job, t.edu].map((j) => (
+      {[t.now, t.job, t.edu].map((j) => (
         <div class="job">
           <div><p class="eyebrow">{j.when}</p><h3>{j.role}</h3><p class="muted">{j.org}</p></div>
-          <ul>{j.points.map((p) => <li>{p}</li>)}</ul>
+          <ul class={j.points.length === 1 ? 'one' : ''}>{j.points.map(([k, v]) => <li>{k && <strong>{k}</strong>}{v}</li>)}</ul>
         </div>
       ))}
     </div>
@@ -72,14 +73,17 @@ const cases = await getWork();
 </Base>
 
 <style>
+  .skills { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  @media (min-width: 900px) { .skills { grid-template-columns: repeat(3, 1fr); } }
   .skill h2 { font-size: var(--step-2); }
   .skill ul { margin-top: var(--space-3); padding-left: 1.1em; color: var(--ink-2); }
   .skill li + li { margin-top: .3rem; }
   .job { display: grid; gap: var(--space-4); padding-block: var(--space-5); border-top: 1px solid var(--line); margin-top: var(--space-5); }
   @media (min-width: 860px) { .job { grid-template-columns: 1fr 1.4fr; gap: var(--space-7); } }
   .job h3 { font-size: var(--step-1); margin-top: .3rem; }
-  .job ul { padding-left: 1.1em; color: var(--ink-2); }
-  .job li + li { margin-top: .4rem; }
+  .job ul { padding: 0; list-style: none; color: var(--ink-2); }
+  .job li + li { margin-top: .9rem; }
+  .job li strong { display: block; color: var(--ink); font-weight: 600; }
   .tags { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin-top: var(--space-4); }
   .tags .tag { font-size: 1rem; color: var(--ink); }
   .links { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: var(--space-4); font-weight: 500; }

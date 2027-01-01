@@ -19,13 +19,14 @@ const data = rows.slice(1).reverse();
 // GitHub har Friday ye file khud likhta hai (scripts/weekly.mjs). Pehli baar chalne se pehle file nahi hoti.
 const autoFile = Object.values(import.meta.glob('../../research/auto-weekly.csv', { eager: true, query: '?raw', import: 'default' }))[0] as string | undefined;
 const auto = autoFile ? autoFile.trim().split(/\r?\n/).slice(1).map(cells).reverse() : [];
-const autoHead = ['Date', 'Pages in sitemap', 'Pages checked', 'Average score', 'Pages at 100', 'PageSpeed (mobile)', 'PageSpeed SEO'];
+const autoAll = ['Date', 'Pages in sitemap', 'Pages checked', 'Average score', 'Pages at 100', 'PageSpeed (mobile)', 'PageSpeed SEO'];
+const autoCols = autoAll.map((_, i) => i).filter((i) => auto.some((r) => r[i]));
 const show = ['week', 'date', 'indexed_urls', 'gsc_impressions_7d', 'brand_position_en', 'knowledge_panel', 'ai_chatgpt', 'ai_claude', 'ai_perplexity', 'psi_mobile_perf'];
 const label: Record<string, string> = { week: 'Week', date: 'Date', indexed_urls: 'Indexed', gsc_impressions_7d: 'Impressions (7d)', brand_position_en: 'Rank for name', knowledge_panel: 'Knowledge panel', ai_chatgpt: 'ChatGPT', ai_claude: 'Claude', ai_perplexity: 'Perplexity', psi_mobile_perf: 'Speed', };
 const idx = show.map((k) => head.indexOf(k));
 const crumbs = [{ name: 'Research', path: '/research' }];
 ---
-<Base publishedTime={new Date('2026-12-19')} modifiedTime={new Date('2026-12-31')} progress next={{ label: 'How this site is built', href: '/work/this-site' }} title="Research - How a New Name Gets Found by Google and AI" description="An open SEO experiment by Kandarp Raval: how long until a new person is indexed, ranked and recognised by Google and AI assistants. Hypotheses written on Day 0."
+<Base publishedTime={new Date('2026-12-19')} modifiedTime={new Date('2027-01-01')} progress next={{ label: 'How this site is built', href: '/work/this-site' }} title="Research - How a New Name Gets Found by Google and AI" description="An open SEO experiment by Kandarp Raval: how long until a new person is indexed, ranked and recognised by Google and AI assistants. Hypotheses written on Day 0."
   schema={[breadcrumbSchema(crumbs), articleSchema({ path: '/research', title: 'How a new name gets found by Google and AI', description: 'An open SEO experiment, measured weekly from Day 0.', pubDate: new Date('2026-12-19') })]}>
   <PageHeader eyebrow="Research · Day 0: 19 December 2026" title="How does a new name get found?" lead="An open experiment: how long it takes Google and AI assistants to find, rank and recognise a new person, and which actions actually move that." crumbs={crumbs} />
 
@@ -56,8 +57,8 @@ const crumbs = [{ name: 'Research', path: '/research' }];
       {auto.length > 0 ? (
         <div class="scroll">
           <table>
-            <thead><tr>{autoHead.map((h) => <th>{h}</th>)}</tr></thead>
-            <tbody>{auto.map((r) => <tr>{autoHead.map((_, i) => <td>{r[i] || '-'}</td>)}</tr>)}</tbody>
+            <thead><tr>{autoCols.map((i) => <th>{autoAll[i]}</th>)}</tr></thead>
+            <tbody>{auto.map((r) => <tr>{autoCols.map((i) => <td>{r[i] || '-'}</td>)}</tr>)}</tbody>
           </table>
         </div>
       ) : <p class="muted small">The first row appears after the first run.</p>}

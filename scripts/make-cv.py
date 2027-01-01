@@ -48,20 +48,22 @@ ul = lambda items, cls='': f'<ul class="{cls}">' + ''.join(f'<li>{i}</li>' for i
 section = lambda title, body: f'<section><h2>{title}</h2>{body}</section>'
 
 BODY = ''.join([
- section('Summary', '<p>SEO specialist who builds websites from scratch, writes the content and manages SEO across travel, healthcare, real estate, manufacturing and local services. Built and managed 100+ websites in almost three years. One car rental network brought <b>1,500+ calls a month</b> from organic search, with no ads. Works directly with clients and adapts content for AI search.</p>'),
- section('Experience', '<p class="job"><b>DIGITAL MARKETING &amp; GROWTH EXECUTIVE</b> | 12/2023 - 08/2026<br><b>NoovaTek - Ahmedabad</b></p>' + ul([
+ section('Summary', '<p>SEO specialist who builds websites from scratch, writes the content and manages SEO across travel, healthcare, real estate, manufacturing and local services. Built and managed 100+ websites in almost three years. One car rental network brought <b>1,500+ calls a month</b> from organic search, with no ads. Also runs Meta ads, makes the creatives, and works face to face with clients.</p>'),
+ section('Experience', '<p class="job"><b>FREELANCE SEO &amp; WEB CONSULTANT</b> | 09/2026 - Present</p>' + ul([
+  f'Nityamani: built a wholesale ordering app, now designing its online shop. Built {link(SITE, "kandarpraval.com")} in three languages and a free {link(SITE + "/ai-search-checker", "AI Search Checker")}, with AI assistance.']) + '<p class="job" style="margin-top:5pt"><b>DIGITAL MARKETING &amp; GROWTH EXECUTIVE</b> | 12/2023 - 08/2026<br><b>NoovaTek - Ahmedabad</b></p>' + ul([
   'Built and managed <b>100+ local lead-gen websites</b> end to end: content, on-page and technical SEO, AEO/GEO and client handling.',
-  'Mapped customer searches to service and location pages, refined titles and internal links, and tracked results in Google Search Console.',
+  'Matched customer searches to service and location pages, and tracked results in Google Search Console.',
   'Built the CRM that matched callers to partners (PHP, with AI assistance), and signed up 700+ car rental partners.',
-  'Turned client briefs into page layouts, landing-page copy and working enquiry forms, and handled revisions directly with clients.',
-  'Tested Meta ad creatives on small budgets and used the results to decide which ads to keep.'])),
+  'Ran <b>Meta ads</b> for clients, mostly lead campaigns on small budgets: audience, form, copy and creatives. Some Google Ads work.',
+  'Visited shops, offices and clinics, handed out pamphlets, pitched, negotiated and signed new clients.',
+  'Handled client briefs, changes and support, assigned tasks to the team and followed them through.'])),
  section('Key Work', ul([
   f'<b>{link(SITE + "/work/carrentals91", "CarRentals91")}:</b> nine car rental sites earned 2.2 million Google impressions and 36,500 clicks in six months.',
   f'<b>{link(SITE + "/work/jp-hospital", "JP Hospital, Ahmedabad")}:</b> website and SEO. 90% of pages indexed, and Google impressions up 2.2x in a year.',
   f'<b>{link(SITE + "/work/google-spam-update-august-2026", "Traffic drop analysis")}:</b> why three large sites lost 97% of their Google visibility in one day, and a fourth did not.',
   f'<b>{link(SITE + "/work/lead-generation-website-networks", "Multi-site networks")}:</b> 30+ car rental sites, 30+ real estate sites (BrokerSampark), a 10-site rehab network and 6+ plumbing sites, including a pilot with Astral.',
-  f'<b>{link(SITE + "/research", "kandarpraval.com")}:</b> my own site and open SEO experiment in three languages. 100 on all four PageSpeed scores.'])),
- section('Skills', ul(['Technical, on-page and local SEO', 'Keyword research', 'AEO and GEO (AI search)', 'Structured data and Core Web Vitals', 'Organic lead generation', 'Landing page optimisation', 'Google Search Console, Ahrefs', 'HTML, CSS, JavaScript, Astro, Meta Ads'], 'two')),
+  f'<b>{link(SITE + "/work/meta-ads-for-local-businesses", "Meta ads")}:</b> how I set up lead campaigns and fix poor-quality leads.'])),
+ section('Skills', ul(['Technical, on-page and local SEO', 'Keyword research', 'AEO and GEO (AI search)', 'Structured data and Core Web Vitals', 'Meta Ads, Google Ads', 'Ad creatives (Canva, AI tools)', 'Landing pages and lead generation', 'Google Search Console, Ahrefs', 'HTML, CSS, JavaScript, Astro', 'Client pitching and negotiation'], 'two')),
  section('Education', '<p><b>Adani Institute of Infrastructure Engineering - Ahmedabad | B.Tech</b><br>Information &amp; Communication Technology, 2020 - 2024 | GPA: 7.46/10</p>'),
  '<p class="langs"><b>Languages:</b> Gujarati, Hindi, English</p>',
 ])

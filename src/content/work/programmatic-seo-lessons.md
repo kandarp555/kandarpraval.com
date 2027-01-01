@@ -7,7 +7,7 @@ role: Digital Marketing & Growth Executive, NoovaTek
 period: 2023-2026
 skills: [Programmatic SEO, Canonicals, Indexing, Content quality]
 results: []
-order: 5
+order: 6
 summary:
   - "Our platform could create lakhs of pages in one click."
   - "Out of every ten sites, only three or four kept performing."
