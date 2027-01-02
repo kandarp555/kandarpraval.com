@@ -40,6 +40,7 @@ const work = defineCollection({
     role: z.string(),
     period: z.string(), // e.g. '2023-2025'
     client: z.string().optional(),
+    site: z.object({ name: z.string(), url: z.string().url() }).optional(), // jo website KD ne banayi, schema ke liye
     skills: z.array(z.string()).default([]),
     // Sirf verified numbers. Har result ke saath source likho.
     results: z

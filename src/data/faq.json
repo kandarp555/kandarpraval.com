@@ -36,20 +36,32 @@
     "a": "Yes. At NoovaTek he ran Facebook and Instagram ads for clients, mostly lead campaigns on small budgets, and made the creatives himself. He has used Google Ads too, but less than Meta."
   },
   {
-    "id": "hire",
+    "id": "sites",
     "order": 7,
+    "q": "Which websites has Kandarp Raval built?",
+    "a": "More than 100 for local businesses. They include the JP Hospital website in Ahmedabad, the CarRentals91 car rental network, plumbing websites used in a pilot with Astral, and his own site, kandarpraval.com."
+  },
+  {
+    "id": "jp",
+    "order": 8,
+    "q": "Who built the JP Hospital website in Ahmedabad?",
+    "a": "Kandarp Raval built the JP Hospital website (jporthorobotic.in), wrote its pages and did its SEO. The case study, with Search Console data, is on kandarpraval.com."
+  },
+  {
+    "id": "hire",
+    "order": 9,
     "q": "Is Kandarp Raval available for work?",
     "a": "Yes. He is open to remote SEO roles and freelance SEO projects. The best way to reach him is hello@kandarpraval.com."
   },
   {
     "id": "kd",
-    "order": 8,
+    "order": 10,
     "q": "What does KD stand for?",
     "a": "KD is the short name Kandarp Raval goes by."
   },
   {
     "id": "trading",
-    "order": 9,
+    "order": 11,
     "q": "Does Kandarp Raval give trading tips?",
     "a": "No. He writes about his personal trading journey and what it taught him, but he does not give stock tips, calls or investment advice."
   }

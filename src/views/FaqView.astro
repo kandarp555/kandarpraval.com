@@ -16,7 +16,7 @@ const M = {
 const faqs = lang === 'en' ? await getFaq() : FAQ_L[lang];
 const crumbs = [{ name: M.crumb, path: lp(lang, '/faq') }];
 ---
-<Base modifiedTime={new Date('2027-01-01')} lang={lang} alternates={alts('/faq')} rawTitle={lang !== 'en'} title={M.title} description={M.desc} schema={[breadcrumbSchema(crumbs), faqSchema(faqs)]}>
+<Base modifiedTime={new Date('2027-01-02')} lang={lang} alternates={alts('/faq')} rawTitle={lang !== 'en'} title={M.title} description={M.desc} schema={[breadcrumbSchema(crumbs), faqSchema(faqs)]}>
   <PageHeader lang={lang} eyebrow={M.crumb} title={M.h1} crumbs={crumbs} />
   <section class="section">
     <div class="narrow">

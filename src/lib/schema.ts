@@ -117,6 +117,11 @@ export function articleSchema(opts: {
 }
 
 /** Hub pages (jaise Life): ek collection jiske andar articles hain */
+/** Client ki website jo KD ne banayi: "ye site kisne banayi?" ka machine-readable jawab */
+export function builtSiteSchema(site: { name: string; url: string }) {
+  return { '@type': 'WebSite', '@id': `${site.url}/#website`, name: site.name, url: site.url, creator: { '@id': PERSON_ID } };
+}
+
 export function collectionPageSchema(opts: { path: string; name: string; description: string; lang: string; parts: { name: string; path: string }[] }) {
   return {
     '@type': 'CollectionPage',

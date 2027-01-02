@@ -1,8 +1,10 @@
 ---
-title: "JP Hospital: local SEO for a joint replacement centre"
-description: "Website and SEO for an orthopaedic hospital in Ahmedabad: 220 pages, 90% of them indexed, and more than double the Google impressions in a year."
+title: "JP Hospital, Ahmedabad: website and local SEO"
+description: "Kandarp Raval built the JP Hospital website in Ahmedabad and did its SEO: 220 pages, 90% indexed, and 2.2x the Google impressions in a year."
 pubDate: 2026-12-24
+updatedDate: 2027-01-02
 client: JP Hospital, Ahmedabad
+site: { name: "JP Hospital, Ahmedabad", url: "https://www.jporthorobotic.in" }
 role: Website and SEO
 period: 2025-2026
 skills: [Healthcare SEO, Local SEO, Indexing, Search Console]
@@ -18,6 +20,10 @@ summary:
   - "Impressions more than doubled in a year. Clicks grew 59%."
   - "Published with the hospital's permission."
 ---
+
+## Who built the JP Hospital website?
+
+I did. I'm Kandarp Raval, an SEO specialist from Kalol, Gujarat. I built the JP Hospital website, jporthorobotic.in, wrote its pages and did its SEO. It runs on a publishing system owned by NoovaTek, the company I worked for.
 
 ## The job
 
